@@ -47,6 +47,17 @@ def test_expurger_retire_les_coordonnees_et_garde_le_reste():
     assert offre["work"] == OFFRE["work"]
 
 
+def test_expurger_retire_un_email_saisi_ailleurs():
+    offre = {
+        **OFFRE,
+        "company": {"id": 9, "sigle": "pdg.exemple@yahoo.fr"},
+        "motivations": "Écrire à rh@exemple.co.bj ou passer au bureau",
+    }
+    (propre,) = lire_offres(expurger(page_avec([offre])))
+    assert propre["company"]["sigle"] == "[e-mail retiré]"
+    assert propre["motivations"] == "Écrire à [e-mail retiré] ou passer au bureau"
+
+
 def test_expurger_laisse_une_page_illisible_intacte():
     assert expurger("<html>autre chose</html>") == "<html>autre chose</html>"
 
