@@ -28,6 +28,17 @@ TELEPHONE = re.compile(
     r"|\d{2}([ .-])\d{2}\1\d{2}\1\d{2}"  # XX XX XX XX, même séparateur partout (pas une date)
     r")(?!\w)"
 )
+# Dans le nom et le sigle de l'entreprise seulement : toute suite d'au moins 8 chiffres
+# (séparateurs espace, point ou tiret, préfixe + permis) est un numéro, pas un nom.
+CHAMPS_NOM = ("name", "sigle")
+LONG_NUMERO = re.compile(r"(?<!\w)\+?\d(?:[ .-]?\d){7,}(?!\w)")
+
+
+def masquer_nom(entreprise: dict) -> dict:
+    return {
+        k: LONG_NUMERO.sub("[téléphone retiré]", v) if k in CHAMPS_NOM and isinstance(v, str) else v
+        for k, v in entreprise.items()
+    }
 
 
 def masquer(x):
@@ -81,7 +92,9 @@ def expurger(page: str) -> str:
         return page
     for offre in offres:
         if isinstance(offre, dict) and isinstance(offre.get("company"), dict):
-            offre["company"] = {k: v for k, v in offre["company"].items() if k in ENTREPRISE_GARDEE}
+            offre["company"] = masquer_nom(
+                {k: v for k, v in offre["company"].items() if k in ENTREPRISE_GARDEE}
+            )
     donnees["props"]["offers"] = masquer(donnees["props"]["offers"])
     attribut = html.escape(json.dumps(donnees, ensure_ascii=False, separators=(",", ":")))
     return page[: m.start(1)] + attribut + page[m.end(1) :]

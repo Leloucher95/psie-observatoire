@@ -24,6 +24,15 @@ def test_page_non_expurgee_refusee_sans_citer_les_valeurs():
     assert not any("exemple.bj" in p or "97 12" in p for p in problemes)
 
 
+def test_numero_dans_le_sigle_refuse():
+    offre = {**OFFRE, "company": {"id": 1, "code": "E124447", "sigle": "SIGLE 97123456"}}
+    assert controler_page(page_avec([offre]), "x.html") == [
+        "x.html : offre 0, numéro dans le nom ou le sigle de l'entreprise"
+    ]
+    sain = {**OFFRE, "company": {"id": 1, "code": "E124447", "sigle": "SOGEC.COM"}}
+    assert controler_page(page_avec([sain]), "x.html") == []
+
+
 def test_page_expurgee_acceptee():
     offre = {**OFFRE, "motivations": "Joindre le 97 12 34 56"}
     assert controler_page(expurger(page_avec([offre])), "x.html") == []

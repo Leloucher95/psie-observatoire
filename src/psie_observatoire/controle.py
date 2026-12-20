@@ -7,7 +7,15 @@ champ d'entreprise hors de la liste blanche. Les messages ne citent jamais la va
 
 from pathlib import Path
 
-from .parse import EMAIL, ENTREPRISE_GARDEE, TELEPHONE, ErreurParsing, lire_offres
+from .parse import (
+    CHAMPS_NOM,
+    EMAIL,
+    ENTREPRISE_GARDEE,
+    LONG_NUMERO,
+    TELEPHONE,
+    ErreurParsing,
+    lire_offres,
+)
 
 
 def _textes(x):
@@ -32,6 +40,11 @@ def controler_page(page: str, nom: str) -> list[str]:
         if isinstance(entreprise, dict) and set(entreprise) - ENTREPRISE_GARDEE:
             interdits = sorted(set(entreprise) - ENTREPRISE_GARDEE)
             problemes.append(f"{nom} : offre {i}, champs d'entreprise interdits {interdits}")
+        if isinstance(entreprise, dict) and any(
+            isinstance(entreprise.get(k), str) and LONG_NUMERO.search(entreprise[k])
+            for k in CHAMPS_NOM
+        ):
+            problemes.append(f"{nom} : offre {i}, numéro dans le nom ou le sigle de l'entreprise")
         textes = list(_textes(offre))
         if any(EMAIL.search(t) for t in textes):
             problemes.append(f"{nom} : offre {i}, adresse e-mail")

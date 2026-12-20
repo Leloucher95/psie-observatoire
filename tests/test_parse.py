@@ -114,6 +114,25 @@ def test_expurger_masque_un_telephone_dans_une_offre():
     assert propre["published_at"] == OFFRE["published_at"]
 
 
+@pytest.mark.parametrize(
+    ("brut", "attendu"),
+    [
+        ("SIGLE 97123456", "SIGLE [téléphone retiré]"),
+        ("ETS +229 01 97 12 34 56", "ETS [téléphone retiré]"),
+        ("SOGEC 97-12-34-56-78", "SOGEC [téléphone retiré]"),
+        ("SOGEC.COM", "SOGEC.COM"),
+        ("E124447", "E124447"),
+        ("GEOTECH IT 2021", "GEOTECH IT 2021"),
+    ],
+)
+def test_numeros_longs_masques_dans_nom_et_sigle(brut, attendu):
+    entreprise = {"id": 1, "code": "E124447", "name": brut, "sigle": brut}
+    offre = {**OFFRE, "company": entreprise, "motivations": "Réf. 12345678"}
+    (propre,) = lire_offres(expurger(page_avec([offre])))
+    assert propre["company"] == {"id": 1, "code": "E124447", "name": attendu, "sigle": attendu}
+    assert propre["motivations"] == "Réf. 12345678"  # les autres champs ne sont pas touchés
+
+
 def test_expurger_laisse_une_page_illisible_intacte():
     assert expurger("<html>autre chose</html>") == "<html>autre chose</html>"
 
