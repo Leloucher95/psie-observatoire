@@ -5,7 +5,8 @@ de GitHub Actions sont parfois filtrées, celles d'un VPS ordinaire beaucoup moi
 contourne rien : même requête, même User-Agent, depuis une autre machine.
 
 Ce script fait la même chose que `.github/workflows/scrape.yml` : un seul run à la fois,
-relevé, commit du HTML brut même si le parsing échoue, push.
+relevé (page illisible en quarantaine, pas de commit), contrôle des coordonnées, puis commit et
+push par `scripts/publier.sh`, qui reconstruit la base en cas de conflit sur `data/psie.sqlite`.
 
 ## Mise en place (une fois)
 
@@ -25,17 +26,11 @@ relevé, commit du HTML brut même si le parsing échoue, push.
 ```bash
 #!/usr/bin/env bash
 # Relevé psie.bj depuis un VPS : équivalent du workflow GitHub Actions « scrape ».
-set -u
-cd "$HOME/psie-observatoire" || exit 1
+set -euo pipefail
+cd "$HOME/psie-observatoire"
 
-git pull --rebase --quiet || exit 1
+git pull --rebase --quiet
 uv run --locked python -m psie_observatoire run
-statut=$?
-
-git add data/
-if ! git diff --cached --quiet; then
-  git commit --quiet -m "data: relevé du $(date -u +'%Y-%m-%d %H:%M') UTC"
-  git pull --rebase --quiet && git push --quiet
-fi
-exit "$statut"
+uv run --locked python -m psie_observatoire controle
+bash scripts/publier.sh
 ```

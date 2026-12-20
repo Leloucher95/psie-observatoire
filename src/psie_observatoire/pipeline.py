@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .db import connecter, enregistrer
 from .normalise import normaliser
-from .parse import expurger, lire_offres
+from .parse import ErreurParsing, expurger, lire_offres
 from .scrape import sauver_brut, telecharger
 
 
@@ -15,15 +15,23 @@ def offres_de(html: str) -> list[dict]:
     return [normaliser(o) for o in lire_offres(html)]
 
 
-def executer(base: Path, dossier_brut: Path) -> int:
-    """Télécharge, garde le HTML brut, puis enregistre le relevé. Renvoie le nombre d'offres."""
+def executer(base: Path, dossier_brut: Path, quarantaine: Path | None = None) -> int:
+    """Télécharge, lit, garde le HTML brut expurgé, puis enregistre le relevé.
+
+    Une page illisible ou de forme inattendue n'entre pas dans data/raw/ (donc jamais commitée) :
+    elle va dans data/quarantaine/ (ignoré par git) et le run échoue.
+    """
     moment = datetime.now(UTC)
     statut, corps = telecharger()
     page = expurger(corps.decode("utf-8", "replace"))
+    try:
+        offres = offres_de(page)
+    except ErreurParsing as e:
+        dossier = quarantaine or dossier_brut.parent / "quarantaine"
+        chemin = sauver_brut(page.encode("utf-8"), dossier, moment)
+        raise ErreurParsing(f"{e} ; page mise en quarantaine : {chemin.as_posix()}") from e
     fichier = sauver_brut(page.encode("utf-8"), dossier_brut, moment)
     print(f"HTML brut : {fichier.as_posix()}")
-    # Le brut est écrit avant le parsing : s'il échoue, le fichier reste pour un reprocess.
-    offres = offres_de(page)
     with closing(connecter(base)) as conn:
         enregistrer(conn, moment, statut, fichier.as_posix(), offres)
     return len(offres)

@@ -1,7 +1,7 @@
 import pytest
 from conftest import OFFRE, page_avec
 
-from psie_observatoire.parse import ErreurParsing, expurger, lire_offres
+from psie_observatoire.parse import ErreurParsing, expurger, lire_offres, masquer
 
 
 def test_vraie_page_vide(page_vide):
@@ -56,6 +56,62 @@ def test_expurger_retire_un_email_saisi_ailleurs():
     (propre,) = lire_offres(expurger(page_avec([offre])))
     assert propre["company"]["sigle"] == "[e-mail retiré]"
     assert propre["motivations"] == "Écrire à [e-mail retiré] ou passer au bureau"
+
+
+@pytest.mark.parametrize(
+    "numero",
+    [
+        "22966692200",
+        "+229 97 12 34 56",
+        "+229 01 97 12 34 56",
+        "00229 97123456",
+        "229-01-97-12-34-56",
+        "0197123456",
+        "01 97 12 34 56",
+        "97 12 34 56",
+        "97.12.34.56",
+        "97-12-34-56",
+    ],
+)
+def test_telephones_masques(numero):
+    assert masquer(f"Appeler le {numero}, merci") == "Appeler le [téléphone retiré], merci"
+
+
+@pytest.mark.parametrize(
+    "texte",
+    [
+        "2026-03-16 01:09:39",
+        "2026-03-20T16:30:00.000000Z",
+        "16/03/2026",
+        "16-03-2026",
+        "10 octobre 2025 18:33",
+        "01:09:39",
+        "D125081/GCTP-04",
+        "GCTP 04",
+        "25081",
+        "112099659",
+        "BAC+2/3",
+        "1 000 000 FCFA",
+        "8h00-12h30",
+        "bf8a2c0009038409d2546d18049c9cc4",
+    ],
+)
+def test_faux_positifs_intacts(texte):
+    assert masquer(texte) == texte
+
+
+def test_nombres_et_cles_intacts():
+    assert masquer({"company_id": 22966692200, "97 12 34 56": 1}) == {
+        "company_id": 22966692200,
+        "97 12 34 56": 1,
+    }
+
+
+def test_expurger_masque_un_telephone_dans_une_offre():
+    offre = {**OFFRE, "motivations": "Contact : +229 01 97 12 34 56"}
+    (propre,) = lire_offres(expurger(page_avec([offre])))
+    assert propre["motivations"] == "Contact : [téléphone retiré]"
+    assert propre["published_at"] == OFFRE["published_at"]
 
 
 def test_expurger_laisse_une_page_illisible_intacte():

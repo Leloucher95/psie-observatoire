@@ -39,6 +39,12 @@ uv run ruff check . && uv run ruff format --check .
 
 ## Données
 
+> **Avant le 20/12/2026, les données sont partielles.** Elles viennent de copies de la page faites
+> par la Wayback Machine (archive.org), espacées de plusieurs jours à plusieurs mois : des vagues
+> entières peuvent manquer, et les dates de première et de dernière détection ne sont pas fiables
+> pour cette période (utiliser la date de publication). Les relevés réguliers commencent le
+> 20/12/2026.
+
 - Données publiques d'un programme gouvernemental. Les coordonnées des entreprises que la page
   contient (e-mail, téléphone, adresse, numéros d'identification) sont retirées avant
   l'archivage : aucune donnée personnelle n'est gardée.

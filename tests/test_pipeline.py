@@ -24,6 +24,15 @@ def test_run_archive_une_page_expurgee(tmp_path, monkeypatch):
     assert "contact@exemple.bj" not in fichier.read_text("utf-8")
 
 
+def test_page_illisible_en_quarantaine(tmp_path, monkeypatch):
+    monkeypatch.setattr(pipeline, "telecharger", lambda: (200, b"<html>autre site</html>"))
+    with pytest.raises(ErreurParsing, match="quarantaine"):
+        executer(tmp_path / "psie.sqlite", tmp_path / "raw")
+    assert not (tmp_path / "raw").exists() or not list((tmp_path / "raw").iterdir())
+    assert len(list((tmp_path / "quarantaine").glob("*.html"))) == 1
+    assert not (tmp_path / "psie.sqlite").exists()
+
+
 def test_reconstruction_garde_les_notifications(tmp_path, brut):
     base = tmp_path / "psie.sqlite"
     reconstruire(base, brut)

@@ -2,3 +2,5 @@
 data/raw/*.html -text
 tests/fixtures/*.html -text
 *.sqlite binary
+# Scripts shell toujours en LF (bash refuse les fins de ligne CRLF)
+*.sh text eol=lf

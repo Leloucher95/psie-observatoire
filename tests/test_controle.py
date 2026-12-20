@@ -1,0 +1,36 @@
+from pathlib import Path
+
+from conftest import OFFRE, page_avec
+
+from psie_observatoire.controle import controler, controler_page
+from psie_observatoire.parse import expurger
+
+RACINE = Path(__file__).parents[1]
+
+
+def test_donnees_publiees_sans_coordonnees():
+    """Garde-fou : tout ce qui est versionné (data/raw et fixtures) passe le contrôle."""
+    assert controler([RACINE / "data" / "raw", RACINE / "tests" / "fixtures"]) == []
+
+
+def test_page_non_expurgee_refusee_sans_citer_les_valeurs():
+    offre = {**OFFRE, "motivations": "Joindre le 97 12 34 56"}
+    problemes = controler_page(page_avec([offre]), "x.html")
+    assert problemes == [
+        "x.html : offre 0, champs d'entreprise interdits ['email', 'mobile_phone']",
+        "x.html : offre 0, adresse e-mail",
+        "x.html : offre 0, numéro de téléphone",
+    ]
+    assert not any("exemple.bj" in p or "97 12" in p for p in problemes)
+
+
+def test_page_expurgee_acceptee():
+    offre = {**OFFRE, "motivations": "Joindre le 97 12 34 56"}
+    assert controler_page(expurger(page_avec([offre])), "x.html") == []
+
+
+def test_page_illisible_refusee(tmp_path):
+    (tmp_path / "a.html").write_text("<html>rien</html>", "utf-8")
+    assert controler([tmp_path]) == [
+        f"{(tmp_path / 'a.html').as_posix()} : illisible (attribut data-page introuvable)"
+    ]

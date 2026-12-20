@@ -7,10 +7,14 @@ SQLite. Les deux sont commitées : le dépôt est l'archive, chaque commit est l
 et rien n'est hébergé ni payé.
 
 ```
-psie.bj ──► scrape ──► expurger ──► data/raw/AAAA-MM-JJ-HHMM.html ──► parse ──► normalise ──► db ──► data/psie.sqlite
-  (HTML)    (réseau)   (coordonnées      (écrit avant le parsing)       (purs, sans réseau ni base)     (SQLite)
-                        des entreprises ôtées)
+psie.bj ──► scrape ──► expurger ──► parse ──► normalise ──┬─► data/raw/AAAA-MM-JJ-HHMM.html ──► db ──► data/psie.sqlite
+  (HTML)    (réseau)   (e-mails,       (purs, sans réseau  │       (page lisible seulement)            (SQLite)
+                        téléphones,     ni base)           └─► data/quarantaine/ (illisible, jamais commitée)
+                        fiche entreprise)
 ```
+
+Avant tout commit, `controle` revérifie `data/raw/` et `tests/fixtures/` : ni e-mail, ni
+téléphone, ni champ d'entreprise hors de la liste blanche.
 
 ### Données personnelles
 
@@ -18,7 +22,10 @@ Le JSON de psie.bj contient, pour chaque offre, la fiche complète de l'entrepri
 téléphone, adresse, numéros fiscal, RCCM et social. Pour une entreprise individuelle, ce sont les
 coordonnées d'une personne. Le dépôt est public et l'historique git est permanent : `expurger`
 ne garde de l'entreprise que son identifiant, son code, son nom, son sigle, sa forme juridique,
-sa nature, son secteur et son état, **avant** l'écriture du fichier brut.
+sa nature, son secteur et son état, **avant** l'écriture du fichier brut. Comme des entreprises
+saisissent aussi leurs coordonnées dans d'autres champs, tout e-mail et tout numéro de téléphone
+béninois trouvé dans les textes des offres est remplacé par `[e-mail retiré]` ou
+`[téléphone retiré]`.
 
 Le réseau et la base sont aux deux bouts ; `parse` et `normalise` ne font que transformer des
 données, ce qui permet de les tester sur des fichiers et de retraiter tout l'historique.
@@ -31,8 +38,11 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
 | `parse.py` | Lit le JSON Inertia de l'attribut `data-page` (`props.offers`). Liste vide = résultat normal. `expurger` retire les coordonnées des entreprises. |
 | `normalise.py` | `offer_code`, métier, secteur, diplôme, nombre de postes, lieu, dates de publication et de clôture en heure du Bénin. |
 | `db.py` | Connexion, migrations numérotées, enregistrement d'un relevé en une transaction. |
-| `pipeline.py` | `executer` (relevé du jour) et `reconstruire` (reprocess). |
-| `__main__.py` | `python -m psie_observatoire run` ou `reprocess`. |
+| `pipeline.py` | `executer` (relevé du jour, quarantaine des pages illisibles) et `reconstruire` (reprocess). |
+| `controle.py` | Contrôle avant publication, sans jamais citer la valeur trouvée. |
+| `wayback.py` | Import des anciennes vagues (backfill). |
+| `__main__.py` | `python -m psie_observatoire run`, `reprocess`, `backfill` ou `controle`. |
+| `scripts/publier.sh` | Commit et push du relevé ; reconstruit la base en cas de conflit sur `data/psie.sqlite`. |
 
 ## Base de données
 
@@ -60,9 +70,10 @@ arrêt après 3 refus, cache local `.cache/wayback/` : on peut le relancer sans 
 ## Automatisation (`.github/workflows/`)
 
 - `scrape.yml` : cron `0 8,16 * * *` (9 h et 17 h au Bénin) et lancement manuel
-  (`workflow_dispatch`). Un seul run à la fois (`concurrency`), `contents: write`. Le commit est
-  fait même si le relevé est vide, et le HTML brut est commité même si le parsing échoue (le run
-  reste alors en échec, visible dans Actions).
+  (`workflow_dispatch`). Un seul run à la fois (`concurrency`), `contents: write`. Étapes :
+  `run`, puis `controle`, puis `scripts/publier.sh`. Le commit est fait même si le relevé est
+  vide ; si `run` ou `controle` échoue, rien n'est commité et le run reste en échec. Si le rebase
+  bute sur `data/psie.sqlite`, la base est reconstruite par `reprocess` avant le push.
 - `ci.yml` : formatage, lint (ruff) et tests (pytest) à chaque push sur `main` et à chaque PR.
 
 Si Cloudflare bloque GitHub Actions : voir [decisions/repli-vps.md](decisions/repli-vps.md).

@@ -18,17 +18,26 @@ DATA_PAGE = re.compile(r'data-page="([^"]*)"')
 # Seuls ces champs de l'entreprise sont archivés : le reste (e-mail, téléphone, adresse, numéros
 # fiscal, RCCM et social) peut désigner une personne et ne doit pas finir dans un dépôt public.
 ENTREPRISE_GARDEE = {"id", "code", "name", "sigle", "legal_form", "nature", "sector_id", "state"}
-# Des entreprises saisissent leur e-mail ailleurs (vu dans « sigle », 09/2025) : ôté partout.
+# Des entreprises saisissent leurs coordonnées ailleurs (e-mail vu dans « sigle », 09/2025) :
+# e-mails et téléphones sont donc masqués dans tous les textes des offres.
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+TELEPHONE = re.compile(
+    r"(?<![\w+])(?:"
+    r"(?:\+|00)?229[ .-]?(?:01[ .-]?)?\d{2}(?:[ .-]?\d{2}){3}"  # 229XXXXXXXX, +229 01 XX XX XX XX
+    r"|01[ .-]?\d{2}(?:[ .-]?\d{2}){3}"  # 01XXXXXXXX, 01 XX XX XX XX
+    r"|\d{2}([ .-])\d{2}\1\d{2}\1\d{2}"  # XX XX XX XX, même séparateur partout (pas une date)
+    r")(?!\w)"
+)
 
 
-def _sans_email(x):
+def masquer(x):
+    """Remplace e-mails et téléphones dans toutes les chaînes ; nombres et clés intacts."""
     if isinstance(x, str):
-        return EMAIL.sub("[e-mail retiré]", x)
+        return TELEPHONE.sub("[téléphone retiré]", EMAIL.sub("[e-mail retiré]", x))
     if isinstance(x, list):
-        return [_sans_email(v) for v in x]
+        return [masquer(v) for v in x]
     if isinstance(x, dict):
-        return {k: _sans_email(v) for k, v in x.items()}
+        return {k: masquer(v) for k, v in x.items()}
     return x
 
 
@@ -73,6 +82,6 @@ def expurger(page: str) -> str:
     for offre in offres:
         if isinstance(offre, dict) and isinstance(offre.get("company"), dict):
             offre["company"] = {k: v for k, v in offre["company"].items() if k in ENTREPRISE_GARDEE}
-    donnees["props"]["offers"] = _sans_email(donnees["props"]["offers"])
+    donnees["props"]["offers"] = masquer(donnees["props"]["offers"])
     attribut = html.escape(json.dumps(donnees, ensure_ascii=False, separators=(",", ":")))
     return page[: m.start(1)] + attribut + page[m.end(1) :]

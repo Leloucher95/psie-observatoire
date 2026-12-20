@@ -11,5 +11,8 @@ __pycache__/
 # Copies Wayback téléchargées (non expurgées : ne jamais commiter)
 .cache/
 
+# Pages illisibles mises de côté par « run » (jamais commitées)
+data/quarantaine/
+
 # Base temporaire du reprocess
 data/*.tmp
