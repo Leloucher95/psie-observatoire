@@ -32,13 +32,16 @@ Il faut [uv](https://docs.astral.sh/uv/).
 uv sync
 uv run python -m psie_observatoire run        # un relevé
 uv run python -m psie_observatoire reprocess  # reconstruit la base depuis data/raw/
+uv run python -m psie_observatoire backfill   # importe les anciennes vagues (Wayback Machine)
 uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
 
 ## Données
 
-- Données publiques d'un programme gouvernemental, sans donnée personnelle.
+- Données publiques d'un programme gouvernemental. Les coordonnées des entreprises que la page
+  contient (e-mail, téléphone, adresse, numéros d'identification) sont retirées avant
+  l'archivage : aucune donnée personnelle n'est gardée.
 - Une requête par relevé, deux relevés par jour, User-Agent qui nomme ce projet.
 
 ## Licence

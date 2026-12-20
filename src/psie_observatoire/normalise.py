@@ -1,69 +1,48 @@
-"""Mise au propre d'une offre brute : champs, dates ISO, lieux harmonisés, clé unique."""
+"""Mise au propre d'une offre brute de psie.bj : champs, dates ISO, lieux, clé unique.
+
+Champs utilisés (vérifiés sur 86 offres publiées le 16/03/2026) : offer_code, title (toujours
+vide, repli sur work.name), number_of_position, location.display_name, expired_at,
+published_at, work.code, work.degree, work.sector.name.
+"""
 
 import hashlib
 import re
 import sys
 from datetime import date, datetime
 
+from . import BENIN
 from .parse import ErreurParsing
-
-# shortcut: les noms des champs JSON sont devinés (aucune offre publiée au 20/12/2026) ;
-# à confirmer à la première vague, puis réduire chaque liste au vrai nom.
-CHAMPS = {
-    "code": ("code", "reference", "ref", "code_offre"),
-    "poste": ("poste", "intitule", "intitule_poste", "titre", "title", "libelle", "name", "nom"),
-    "diplome_brut": ("diplome", "diplome_requis", "niveau", "niveau_etude", "qualification"),
-    "nb_postes": (
-        "nombre_postes",
-        "nb_postes",
-        "nombre_de_postes",
-        "nombre",
-        "nbre_poste",
-        "places",
-        "quantite",
-    ),
-    "lieu": ("lieu", "localisation", "ville", "commune", "location", "lieu_affectation"),
-    "date_cloture": (
-        "date_cloture",
-        "date_de_cloture",
-        "date_limite",
-        "date_fin",
-        "deadline",
-        "closing_date",
-        "end_date",
-    ),
-}
 
 LIEUX = {"abomey calavi": "Abomey-Calavi", "porto novo": "Porto-Novo"}
 
 
 def texte(valeur) -> str | None:
-    """Chaîne nettoyée ; un objet imbriqué ({"nom": …}) donne son libellé."""
-    if isinstance(valeur, dict):
-        valeur = next(
-            (valeur[k] for k in ("nom", "name", "libelle", "intitule") if k in valeur), None
-        )
     if valeur is None:
         return None
     propre = re.sub(r"\s+", " ", str(valeur)).strip()
     return propre or None
 
 
-def champ(offre: dict, nom: str):
-    return next((offre[k] for k in CHAMPS[nom] if offre.get(k) not in (None, "")), None)
+def horodatage(valeur: str | None) -> str | None:
+    """Date ou date-heure ISO en heure du Bénin ; None si absente ou illisible.
 
-
-def date_iso(valeur: str | None) -> str | None:
-    """JJ/MM/AAAA ou AAAA-MM-JJ[…] vers AAAA-MM-JJ ; None si illisible."""
+    « 2026-03-20T16:30:00.000000Z » donne « 2026-03-20T17:30+01:00 », « 26/12/2026 » donne
+    « 2026-12-26 ». Une heure sans fuseau (published_at) est lue comme heure du Bénin.
+    """
     if not valeur:
         return None
     try:
         if re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", valeur):
             return datetime.strptime(valeur, "%d/%m/%Y").date().isoformat()
-        return date.fromisoformat(valeur[:10]).isoformat()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", valeur):
+            return date.fromisoformat(valeur).isoformat()
+        moment = datetime.fromisoformat(valeur)
     except ValueError:
-        print(f"Avertissement : date de clôture illisible « {valeur} »", file=sys.stderr)
+        print(f"Avertissement : date illisible « {valeur} »", file=sys.stderr)
         return None
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=BENIN)
+    return moment.astimezone(BENIN).isoformat(timespec="minutes")
 
 
 def lieu(valeur: str | None) -> str | None:
@@ -78,18 +57,29 @@ def entier(valeur: str | None) -> int | None:
     return int(chiffres.group()) if chiffres else None
 
 
+def objet(offre: dict, cle: str) -> dict:
+    valeur = offre.get(cle)
+    return valeur if isinstance(valeur, dict) else {}
+
+
 def normaliser(offre: dict) -> dict:
-    poste = texte(champ(offre, "poste"))
+    metier = objet(offre, "work")
+    poste = texte(offre.get("title")) or texte(metier.get("name"))
     if not poste:
         raise ErreurParsing(f"intitulé du poste introuvable (clés : {sorted(offre)})")
+    endroit = objet(offre, "location")
     resultat = {
+        "id_psie": offre.get("id"),
         "poste": poste,
-        "diplome_brut": texte(champ(offre, "diplome_brut")),
-        "nb_postes": entier(texte(champ(offre, "nb_postes"))),
-        "lieu": lieu(texte(champ(offre, "lieu"))),
-        "date_cloture": date_iso(texte(champ(offre, "date_cloture"))),
+        "diplome_brut": texte(offre.get("level")) or texte(metier.get("degree")),
+        "nb_postes": entier(texte(offre.get("number_of_position"))),
+        "lieu": lieu(texte(endroit.get("display_name")) or texte(endroit.get("name"))),
+        "date_cloture": horodatage(texte(offre.get("expired_at"))),
+        "publiee_le": horodatage(texte(offre.get("published_at"))),
+        "metier_code": texte(metier.get("code")),
+        "secteur": texte(objet(metier, "sector").get("name")),
     }
-    code = texte(champ(offre, "code"))
+    code = texte(offre.get("offer_code"))
     if not code:  # repli : empreinte stable de (poste, lieu, date de clôture)
         cle = f"{poste}|{resultat['lieu']}|{resultat['date_cloture']}".lower()
         code = "h-" + hashlib.sha1(cle.encode("utf-8")).hexdigest()[:12]

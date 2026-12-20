@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .db import connecter, enregistrer
 from .normalise import normaliser
-from .parse import lire_offres
+from .parse import expurger, lire_offres
 from .scrape import sauver_brut, telecharger
 
 
@@ -19,10 +19,11 @@ def executer(base: Path, dossier_brut: Path) -> int:
     """Télécharge, garde le HTML brut, puis enregistre le relevé. Renvoie le nombre d'offres."""
     moment = datetime.now(UTC)
     statut, corps = telecharger()
-    fichier = sauver_brut(corps, dossier_brut, moment)
+    page = expurger(corps.decode("utf-8", "replace"))
+    fichier = sauver_brut(page.encode("utf-8"), dossier_brut, moment)
     print(f"HTML brut : {fichier.as_posix()}")
     # Le brut est écrit avant le parsing : s'il échoue, le fichier reste pour un reprocess.
-    offres = offres_de(corps.decode("utf-8", "replace"))
+    offres = offres_de(page)
     with closing(connecter(base)) as conn:
         enregistrer(conn, moment, statut, fichier.as_posix(), offres)
     return len(offres)

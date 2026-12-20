@@ -1,15 +1,17 @@
 import pytest
 from conftest import OFFRE, page_avec
 
-from psie_observatoire.parse import ErreurParsing, lire_offres
+from psie_observatoire.parse import ErreurParsing, expurger, lire_offres
 
 
 def test_vraie_page_vide(page_vide):
     assert lire_offres(page_vide) == []
 
 
-def test_plusieurs_offres():
-    assert lire_offres(page_avec([OFFRE, {**OFFRE, "code": "PSIE-002"}]))[1]["code"] == "PSIE-002"
+def test_vraie_page_avec_offres(page_offres):
+    offres = lire_offres(page_offres)
+    assert len(offres) == 86
+    assert offres[0]["offer_code"] == "D125081/GCTP-04"
 
 
 def test_forme_paginee_sur_une_page():
@@ -33,3 +35,22 @@ def test_pagination_refusee():
 def test_page_inattendue(page):
     with pytest.raises(ErreurParsing):
         lire_offres(page)
+
+
+def test_expurger_retire_les_coordonnees_et_garde_le_reste():
+    page = "<head></head>" + page_avec([OFFRE]) + "<footer></footer>"
+    propre = expurger(page)
+    assert "contact@exemple.bj" not in propre and "22900000000" not in propre
+    assert propre.startswith("<head></head>") and propre.endswith("<footer></footer>")
+    (offre,) = lire_offres(propre)
+    assert offre["company"] == {"id": 9, "name": "Exemple SARL"}
+    assert offre["work"] == OFFRE["work"]
+
+
+def test_expurger_laisse_une_page_illisible_intacte():
+    assert expurger("<html>autre chose</html>") == "<html>autre chose</html>"
+
+
+def test_fixture_sans_coordonnees(page_offres):
+    assert "@" not in "".join(str(o["company"]) for o in lire_offres(page_offres))
+    assert expurger(page_offres) == page_offres

@@ -7,9 +7,18 @@ SQLite. Les deux sont commitées : le dépôt est l'archive, chaque commit est l
 et rien n'est hébergé ni payé.
 
 ```
-psie.bj ──► scrape ──► data/raw/AAAA-MM-JJ-HHMM.html ──► parse ──► normalise ──► db ──► data/psie.sqlite
-  (HTML)    (réseau)        (écrit avant le parsing)       (purs, sans réseau ni base)     (SQLite)
+psie.bj ──► scrape ──► expurger ──► data/raw/AAAA-MM-JJ-HHMM.html ──► parse ──► normalise ──► db ──► data/psie.sqlite
+  (HTML)    (réseau)   (coordonnées      (écrit avant le parsing)       (purs, sans réseau ni base)     (SQLite)
+                        des entreprises ôtées)
 ```
+
+### Données personnelles
+
+Le JSON de psie.bj contient, pour chaque offre, la fiche complète de l'entreprise : e-mail,
+téléphone, adresse, numéros fiscal, RCCM et social. Pour une entreprise individuelle, ce sont les
+coordonnées d'une personne. Le dépôt est public et l'historique git est permanent : `expurger`
+ne garde de l'entreprise que son identifiant, son code, son nom, son sigle, sa forme juridique,
+sa nature, son secteur et son état, **avant** l'écriture du fichier brut.
 
 Le réseau et la base sont aux deux bouts ; `parse` et `normalise` ne font que transformer des
 données, ce qui permet de les tester sur des fichiers et de retraiter tout l'historique.
@@ -19,8 +28,8 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
 | Module | Rôle |
 |---|---|
 | `scrape.py` | Une requête GET, 3 tentatives (0 s, 30 s, 2 min), timeout 30 s, User-Agent qui nomme le projet. Un challenge Cloudflare arrête tout, sans contournement. |
-| `parse.py` | Lit le JSON Inertia de l'attribut `data-page` (`props.offers`). Liste vide = résultat normal. |
-| `normalise.py` | Champs, nombre de postes, dates ISO, lieux harmonisés, clé unique (code, sinon empreinte). |
+| `parse.py` | Lit le JSON Inertia de l'attribut `data-page` (`props.offers`). Liste vide = résultat normal. `expurger` retire les coordonnées des entreprises. |
+| `normalise.py` | `offer_code`, métier, secteur, diplôme, nombre de postes, lieu, dates de publication et de clôture en heure du Bénin. |
 | `db.py` | Connexion, migrations numérotées, enregistrement d'un relevé en une transaction. |
 | `pipeline.py` | `executer` (relevé du jour) et `reconstruire` (reprocess). |
 | `__main__.py` | `python -m psie_observatoire run` ou `reprocess`. |
@@ -40,6 +49,13 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
 `data/raw/`, dans `data/psie.sqlite.tmp`. Il n'envoie jamais de notification. La vraie base n'est
 remplacée que si tous les fichiers ont été relus sans erreur ; les colonnes qui ne viennent pas
 du HTML (notification, famille, cache LLM) sont reprises de l'ancienne base.
+
+## Anciennes vagues (backfill)
+
+`python -m psie_observatoire backfill` (`wayback.py`) récupère les copies de la page faites par
+la Wayback Machine, garde celles qui ont des offres, les expurge, les écrit dans `data/raw/` à
+l'heure de la copie, puis lance `reprocess`. Une requête toutes les 6 s, `Retry-After` respecté,
+arrêt après 3 refus, cache local `.cache/wayback/` : on peut le relancer sans rien retélécharger.
 
 ## Automatisation (`.github/workflows/`)
 

@@ -15,25 +15,51 @@ class ErreurParsing(Exception):
 
 DATA_PAGE = re.compile(r'data-page="([^"]*)"')
 
+# Seuls ces champs de l'entreprise sont archivés : le reste (e-mail, téléphone, adresse, numéros
+# fiscal, RCCM et social) peut désigner une personne et ne doit pas finir dans un dépôt public.
+ENTREPRISE_GARDEE = {"id", "code", "name", "sigle", "legal_form", "nature", "sector_id", "state"}
 
-def lire_offres(page: str) -> list[dict]:
-    """Renvoie les offres brutes de la page ; une liste vide est un résultat normal."""
+
+def _donnees(page: str) -> tuple[re.Match, dict]:
     m = DATA_PAGE.search(page)
     if not m:
         raise ErreurParsing("attribut data-page introuvable")
     try:
-        donnees = json.loads(html.unescape(m.group(1)))
+        return m, json.loads(html.unescape(m.group(1)))
     except json.JSONDecodeError as e:
         raise ErreurParsing(f"JSON de data-page illisible : {e}") from e
 
+
+def _liste(offres):
+    return offres.get("data") if isinstance(offres, dict) else offres
+
+
+def lire_offres(page: str) -> list[dict]:
+    """Renvoie les offres brutes de la page ; une liste vide est un résultat normal."""
+    _, donnees = _donnees(page)
     props = donnees.get("props") or {}
     if "offers" not in props:
         raise ErreurParsing(f"props.offers absent (clés : {sorted(props)})")
     offres = props["offers"]
-    if isinstance(offres, dict):  # forme paginée de Laravel : {"data": [...], "next_page_url": …}
-        if offres.get("next_page_url"):
-            raise ErreurParsing("offres paginées : la page suivante n'est pas encore relevée")
-        offres = offres.get("data")
+    if isinstance(offres, dict) and offres.get("next_page_url"):
+        raise ErreurParsing("offres paginées : la page suivante n'est pas encore relevée")
+    offres = _liste(offres)  # forme paginée de Laravel sur une seule page : {"data": [...]}
     if not isinstance(offres, list) or not all(isinstance(o, dict) for o in offres):
         raise ErreurParsing(f"props.offers de forme inattendue : {type(offres).__name__}")
     return offres
+
+
+def expurger(page: str) -> str:
+    """Retire les coordonnées des entreprises du JSON ; renvoie la page inchangée si illisible."""
+    try:
+        m, donnees = _donnees(page)
+    except ErreurParsing:
+        return page  # le parsing échouera aussi ; le brut est gardé pour corriger le parseur
+    offres = _liste((donnees.get("props") or {}).get("offers"))
+    if not isinstance(offres, list):
+        return page
+    for offre in offres:
+        if isinstance(offre, dict) and isinstance(offre.get("company"), dict):
+            offre["company"] = {k: v for k, v in offre["company"].items() if k in ENTREPRISE_GARDEE}
+    attribut = html.escape(json.dumps(donnees, ensure_ascii=False, separators=(",", ":")))
+    return page[: m.start(1)] + attribut + page[m.end(1) :]

@@ -3,8 +3,9 @@ import sqlite3
 import pytest
 from conftest import OFFRE, page_avec
 
+from psie_observatoire import pipeline
 from psie_observatoire.parse import ErreurParsing
-from psie_observatoire.pipeline import reconstruire
+from psie_observatoire.pipeline import executer, reconstruire
 
 
 @pytest.fixture
@@ -14,6 +15,13 @@ def brut(tmp_path):
     (dossier / "2026-12-20-0800.html").write_text(page_avec([]), "utf-8")
     (dossier / "2026-12-21-0800.html").write_text(page_avec([OFFRE]), "utf-8")
     return dossier
+
+
+def test_run_archive_une_page_expurgee(tmp_path, monkeypatch):
+    monkeypatch.setattr(pipeline, "telecharger", lambda: (200, page_avec([OFFRE]).encode()))
+    assert executer(tmp_path / "psie.sqlite", tmp_path / "raw") == 1
+    (fichier,) = (tmp_path / "raw").glob("*.html")
+    assert "contact@exemple.bj" not in fichier.read_text("utf-8")
 
 
 def test_reconstruction_garde_les_notifications(tmp_path, brut):
@@ -27,7 +35,7 @@ def test_reconstruction_garde_les_notifications(tmp_path, brut):
     conn = sqlite3.connect(base)
     assert conn.execute("SELECT count(*), sum(nb_lignes) FROM releve").fetchone() == (2, 1)
     assert conn.execute("SELECT code, notifiee_le FROM offre").fetchall() == [
-        ("PSIE-001", "2026-12-21")
+        ("D100001/COM-01", "2026-12-21")
     ]
     conn.close()
     assert not (tmp_path / "psie.sqlite.tmp").exists()
