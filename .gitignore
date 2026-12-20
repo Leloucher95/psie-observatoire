@@ -1,0 +1,12 @@
+# Configuration locale de l'agent, jamais versionnée
+CLAUDE.md
+.claude/settings.local.json
+
+# Python et outils
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Base temporaire du reprocess
+data/*.tmp

@@ -1,0 +1,71 @@
+"""Enchaînement des étapes : relevé du jour (run) et reconstruction depuis data/raw (reprocess)."""
+
+import os
+from contextlib import closing
+from datetime import UTC, datetime
+from pathlib import Path
+
+from .db import connecter, enregistrer
+from .normalise import normaliser
+from .parse import lire_offres
+from .scrape import sauver_brut, telecharger
+
+
+def offres_de(html: str) -> list[dict]:
+    return [normaliser(o) for o in lire_offres(html)]
+
+
+def executer(base: Path, dossier_brut: Path) -> int:
+    """Télécharge, garde le HTML brut, puis enregistre le relevé. Renvoie le nombre d'offres."""
+    moment = datetime.now(UTC)
+    statut, corps = telecharger()
+    fichier = sauver_brut(corps, dossier_brut, moment)
+    print(f"HTML brut : {fichier.as_posix()}")
+    # Le brut est écrit avant le parsing : s'il échoue, le fichier reste pour un reprocess.
+    offres = offres_de(corps.decode("utf-8", "replace"))
+    with closing(connecter(base)) as conn:
+        enregistrer(conn, moment, statut, fichier.as_posix(), offres)
+    return len(offres)
+
+
+def reconstruire(base: Path, dossier_brut: Path) -> int:
+    """Reconstruit la base depuis tous les fichiers bruts, dans une base temporaire.
+
+    N'envoie jamais de notification. data/psie.sqlite n'est remplacée que si tout a réussi ;
+    les colonnes qui ne viennent pas du HTML (notifiee_le, famille, cache LLM) sont reprises
+    de l'ancienne base pour ne pas renotifier ni reclasser.
+    """
+    temporaire = base.with_name(base.name + ".tmp")
+    temporaire.unlink(missing_ok=True)
+    fichiers = sorted(dossier_brut.glob("*.html"))
+    if not fichiers:  # sinon une base vide remplacerait l'archive
+        raise FileNotFoundError(f"aucun fichier brut dans {dossier_brut.as_posix()}")
+    try:
+        with closing(connecter(temporaire)) as conn:
+            for fichier in fichiers:
+                moment = datetime.strptime(fichier.stem, "%Y-%m-%d-%H%M").replace(tzinfo=UTC)
+                html = fichier.read_text("utf-8", "replace")
+                # Seules les réponses 200 sont gardées en brut.
+                enregistrer(conn, moment, 200, fichier.as_posix(), offres_de(html))
+            if base.exists():
+                connecter(base).close()  # met l'ancienne base au même schéma
+                conn.execute("ATTACH DATABASE ? AS ancienne", (str(base),))
+                with conn:
+                    conn.execute(
+                        "INSERT OR IGNORE INTO classification SELECT * FROM ancienne.classification"
+                    )
+                    conn.execute(
+                        """
+                        UPDATE offre SET
+                          notifiee_le = (SELECT a.notifiee_le FROM ancienne.offre a
+                                         WHERE a.code = offre.code),
+                          famille = (SELECT a.famille FROM ancienne.offre a
+                                     WHERE a.code = offre.code)
+                        """
+                    )
+                conn.execute("DETACH DATABASE ancienne")
+        os.replace(temporaire, base)
+    except BaseException:
+        temporaire.unlink(missing_ok=True)
+        raise
+    return len(fichiers)

@@ -1,0 +1,4 @@
+# Pages archivées gardées octet pour octet (aucune conversion de fin de ligne)
+data/raw/*.html -text
+tests/fixtures/*.html -text
+*.sqlite binary

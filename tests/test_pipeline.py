@@ -1,0 +1,50 @@
+import sqlite3
+
+import pytest
+from conftest import OFFRE, page_avec
+
+from psie_observatoire.parse import ErreurParsing
+from psie_observatoire.pipeline import reconstruire
+
+
+@pytest.fixture
+def brut(tmp_path):
+    dossier = tmp_path / "raw"
+    dossier.mkdir()
+    (dossier / "2026-12-20-0800.html").write_text(page_avec([]), "utf-8")
+    (dossier / "2026-12-21-0800.html").write_text(page_avec([OFFRE]), "utf-8")
+    return dossier
+
+
+def test_reconstruction_garde_les_notifications(tmp_path, brut):
+    base = tmp_path / "psie.sqlite"
+    reconstruire(base, brut)
+    with sqlite3.connect(base) as conn:
+        conn.execute("UPDATE offre SET notifiee_le = '2026-12-21'")
+    conn.close()
+
+    assert reconstruire(base, brut) == 2
+    conn = sqlite3.connect(base)
+    assert conn.execute("SELECT count(*), sum(nb_lignes) FROM releve").fetchone() == (2, 1)
+    assert conn.execute("SELECT code, notifiee_le FROM offre").fetchall() == [
+        ("PSIE-001", "2026-12-21")
+    ]
+    conn.close()
+    assert not (tmp_path / "psie.sqlite.tmp").exists()
+
+
+def test_echec_laisse_la_base_intacte(tmp_path, brut):
+    base = tmp_path / "psie.sqlite"
+    reconstruire(base, brut)
+    avant = base.read_bytes()
+    (brut / "2026-12-22-0800.html").write_text("<html>page cassée</html>", "utf-8")
+
+    with pytest.raises(ErreurParsing):
+        reconstruire(base, brut)
+    assert base.read_bytes() == avant
+    assert not (tmp_path / "psie.sqlite.tmp").exists()
+
+
+def test_dossier_vide_refuse(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        reconstruire(tmp_path / "psie.sqlite", tmp_path)

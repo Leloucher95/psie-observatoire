@@ -1,0 +1,53 @@
+# Architecture
+
+## Principe : git scraping
+
+Deux fois par jour, GitHub Actions relève psie.bj, garde la page brute et met à jour une base
+SQLite. Les deux sont commitées : le dépôt est l'archive, chaque commit est le relevé du moment,
+et rien n'est hébergé ni payé.
+
+```
+psie.bj ──► scrape ──► data/raw/AAAA-MM-JJ-HHMM.html ──► parse ──► normalise ──► db ──► data/psie.sqlite
+  (HTML)    (réseau)        (écrit avant le parsing)       (purs, sans réseau ni base)     (SQLite)
+```
+
+Le réseau et la base sont aux deux bouts ; `parse` et `normalise` ne font que transformer des
+données, ce qui permet de les tester sur des fichiers et de retraiter tout l'historique.
+
+## Modules (`src/psie_observatoire/`)
+
+| Module | Rôle |
+|---|---|
+| `scrape.py` | Une requête GET, 3 tentatives (0 s, 30 s, 2 min), timeout 30 s, User-Agent qui nomme le projet. Un challenge Cloudflare arrête tout, sans contournement. |
+| `parse.py` | Lit le JSON Inertia de l'attribut `data-page` (`props.offers`). Liste vide = résultat normal. |
+| `normalise.py` | Champs, nombre de postes, dates ISO, lieux harmonisés, clé unique (code, sinon empreinte). |
+| `db.py` | Connexion, migrations numérotées, enregistrement d'un relevé en une transaction. |
+| `pipeline.py` | `executer` (relevé du jour) et `reconstruire` (reprocess). |
+| `__main__.py` | `python -m psie_observatoire run` ou `reprocess`. |
+
+## Base de données
+
+- Schéma dans `src/psie_observatoire/migrations/NNN_nom.sql`, appliqué au démarrage : chaque
+  fichier dont le numéro dépasse `PRAGMA user_version` est exécuté dans une transaction qui met
+  aussi `user_version` à jour. La base n'est jamais supprimée ni recréée.
+- Pour changer le schéma : ajouter `002_….sql`, ne jamais modifier une migration déjà publiée.
+- `releve.fichier_brut` contient le chemin du HTML brut, `data/raw/AAAA-MM-JJ-HHMM.html` (UTC).
+- Les dates `premiere_vue` et `derniere_vue` sont en heure du Bénin (UTC+1).
+
+## Reprocess
+
+`python -m psie_observatoire reprocess` reconstruit la base depuis tous les fichiers de
+`data/raw/`, dans `data/psie.sqlite.tmp`. Il n'envoie jamais de notification. La vraie base n'est
+remplacée que si tous les fichiers ont été relus sans erreur ; les colonnes qui ne viennent pas
+du HTML (notification, famille, cache LLM) sont reprises de l'ancienne base.
+
+## Automatisation (`.github/workflows/`)
+
+- `scrape.yml` : cron `0 8,16 * * *` (9 h et 17 h au Bénin) et lancement manuel
+  (`workflow_dispatch`). Un seul run à la fois (`concurrency`), `contents: write`. Le commit est
+  fait même si le relevé est vide, et le HTML brut est commité même si le parsing échoue (le run
+  reste alors en échec, visible dans Actions).
+- `ci.yml` : formatage, lint (ruff) et tests (pytest) à chaque push sur `main` et à chaque PR.
+
+Si Cloudflare bloque GitHub Actions : voir [decisions/repli-vps.md](decisions/repli-vps.md).
+Les autres choix sont notés dans [decisions/journal.md](decisions/journal.md).
