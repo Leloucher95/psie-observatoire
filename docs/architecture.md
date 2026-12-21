@@ -36,7 +36,8 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
 |---|---|
 | `scrape.py` | Une requête GET, 3 tentatives (0 s, 30 s, 2 min), timeout 30 s, User-Agent qui nomme le projet. Un challenge Cloudflare arrête tout, sans contournement. |
 | `parse.py` | Lit le JSON Inertia de l'attribut `data-page` (`props.offers`). Liste vide = résultat normal. `expurger` retire les coordonnées des entreprises. |
-| `normalise.py` | `offer_code`, métier, secteur, diplôme, nombre de postes, lieu, dates de publication et de clôture en heure du Bénin. |
+| `normalise.py` | `offer_code`, métier, secteur, diplôme, nombre de postes, lieu, dates de publication et de clôture en heure du Bénin ; appelle `classe.py`. |
+| `classe.py` | Famille, niveau de diplôme et département par règles fixes (fonctions pures). |
 | `db.py` | Connexion, migrations numérotées, enregistrement d'un relevé en une transaction. |
 | `pipeline.py` | `executer` (relevé du jour, quarantaine des pages illisibles) et `reconstruire` (reprocess). |
 | `controle.py` | Contrôle avant publication, sans jamais citer la valeur trouvée. |
@@ -58,8 +59,31 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
 
 `python -m psie_observatoire reprocess` reconstruit la base depuis tous les fichiers de
 `data/raw/`, dans `data/psie.sqlite.tmp`. Il n'envoie jamais de notification. La vraie base n'est
-remplacée que si tous les fichiers ont été relus sans erreur ; les colonnes qui ne viennent pas
-du HTML (notification, famille, cache LLM) sont reprises de l'ancienne base.
+remplacée que si tous les fichiers ont été relus sans erreur ; `notifiee_le` et le cache
+`classification`, qui ne viennent pas du HTML, sont repris de l'ancienne base (et `notifiee_le`
+de `data/notifiees.txt`). La famille, le niveau de diplôme et le département sont recalculés.
+
+## Classement
+
+`classe.py` remplit trois colonnes à chaque relevé et à chaque `reprocess`, par règles fixes :
+aucun LLM, aucun réseau, aucun coût. Ses fonctions sont pures et ne lèvent jamais d'exception ;
+le relevé n'est jamais bloqué par le classement.
+
+- **Famille** (`famille_de`) : table fixe préfixe du secteur officiel de psie.bj → famille
+  (16 secteurs vus de 2021 à 2026). Secteur absent ou inconnu : « autre » et un avertissement.
+- **Niveau de diplôme** (`niveau_diplome`) : « BAC+n » (5 et plus donnent BAC+5), puis
+  « licence » (BAC+3), puis « master », « ingénieur » ou « DSCG » (BAC+5), puis le mot entier
+  « bac » ou « baccalauréat » (BAC), sinon NULL. Une fourchette (« BAC+2/3 ») donne le niveau
+  le plus bas : l'offre reste visible des candidats qui ont le niveau minimal.
+- **Département** (`departement_de`) : commune = partie du lieu avant la virgule, sans
+  « arrondissement » ni chiffre romain final ; table des 77 communes officielles et des
+  arrondissements vus dans les offres, vérifiés sur la liste des arrondissements du Bénin.
+  Un département n'est **jamais deviné** : en cas de doute, la colonne reste NULL et la
+  localité est listée dans [decisions/journal.md](decisions/journal.md).
+
+Les comparaisons passent par `cle()` : minuscules, sans accents, ponctuation remplacée par une
+espace. Les alertes Telegram affichent le niveau de diplôme, ou à défaut le libellé coupé à
+60 caractères.
 
 ## Notifie (alertes Telegram)
 

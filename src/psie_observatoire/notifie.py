@@ -76,7 +76,8 @@ def _ligne(offre: sqlite3.Row, maintenant: datetime) -> str:
     morceaux = [offre["poste"]]
     if offre["nb_postes"]:
         morceaux.append(f"{offre['nb_postes']} poste{'s' if offre['nb_postes'] > 1 else ''}")
-    morceaux += [v for v in (offre["lieu"], offre["diplome_brut"]) if v]
+    diplome = offre["niveau_diplome"] or (offre["diplome_brut"] or "")[:60].rstrip()
+    morceaux += [v for v in (offre["lieu"], diplome) if v]
     if offre["date_cloture"]:
         jour = _jour_benin(offre["date_cloture"]).strftime("%d/%m")
         morceaux.append(f"clôture {jour} (J-{jours_restants(offre['date_cloture'], maintenant)})")
