@@ -32,7 +32,10 @@ cd "$HOME/psie-observatoire"
 
 git pull --rebase --quiet
 uv run --locked python -m psie_observatoire run
-uv run --locked python -m psie_observatoire export
+if ! uv run --locked python -m psie_observatoire export; then
+  echo "Avertissement : export du site en échec, anciens JSON gardés, le relevé est archivé quand même."
+  git checkout -- site/data
+fi
 uv run --locked python -m psie_observatoire controle
 bash scripts/publier.sh
 ```

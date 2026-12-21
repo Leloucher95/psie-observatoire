@@ -182,8 +182,9 @@ arrêt après 3 refus, cache local `.cache/wayback/` : on peut le relancer sans 
   (`concurrency`), `contents: write`. Étapes : `run`, puis `export`, puis `controle`, puis `scripts/publier.sh`
   (les données sont poussées d'abord), puis `notifie` (`notifie --test` si `telegram_test`,
   `continue-on-error`), puis `scripts/publier.sh "data: notifications du …"`, sans effet si
-  rien n'a été marqué. Le commit du relevé est fait même s'il est vide ; si `run`, `export` ou
-  `controle` échoue, rien n'est commité et le run reste en échec. Si le rebase bute sur
+  rien n'a été marqué. Le commit du relevé est fait même s'il est vide ; si `run` ou `controle`
+  échoue, rien n'est commité et le run reste en échec. Si `export` échoue, un avertissement
+  s'affiche, les anciens JSON du site sont gardés et le relevé est archivé quand même. Si le rebase bute sur
   `data/psie.sqlite` ou `site/data/*.json`, la base est reconstruite par `reprocess` et les JSON
   réexportés avant le push.
 - `ci.yml` : formatage, lint (ruff), tests (pytest) et tests de `site/js/format.js`

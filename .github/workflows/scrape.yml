@@ -33,8 +33,13 @@ jobs:
         run: uv run --locked python -m psie_observatoire run
 
       # JSON du site (site/data/), commités avec le relevé. Avant le contrôle, qui les examine.
+      # Un échec garde les anciens JSON : le site attend, l'archivage du relevé jamais.
       - name: Exporter pour le site
-        run: uv run --locked python -m psie_observatoire export
+        run: |
+          if ! uv run --locked python -m psie_observatoire export; then
+            echo "::warning::Export du site en échec : anciens JSON gardés, le relevé est archivé quand même."
+            git checkout -- site/data
+          fi
 
       # Garde-fou avant tout git add : aucun e-mail, téléphone ni champ d'entreprise hors liste,
       # dans les pages comme dans les JSON du site.
