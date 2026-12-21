@@ -123,7 +123,7 @@ arrêt après 3 refus, cache local `.cache/wayback/` : on peut le relancer sans 
 
 ## Automatisation (`.github/workflows/`)
 
-- `scrape.yml` : cron `0 8,16 * * *` (9 h et 17 h au Bénin) et lancement manuel
+- `scrape.yml` : cron `17 8,16 * * *` (9 h 17 et 17 h 17 au Bénin, minute creuse) et lancement manuel
   (`workflow_dispatch`, avec l'entrée booléenne `telegram_test`). Un seul run à la fois
   (`concurrency`), `contents: write`. Étapes : `run`, puis `controle`, puis `scripts/publier.sh`
   (les données sont poussées d'abord), puis `notifie` (`notifie --test` si `telegram_test`,

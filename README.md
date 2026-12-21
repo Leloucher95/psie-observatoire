@@ -24,7 +24,7 @@ l'archive se lit directement dans ce dépôt (`data/`).
 
 ## Fonctionnement
 
-GitHub Actions lance le relevé à 9 h et 17 h (heure du Bénin). Chaque passage :
+GitHub Actions lance le relevé vers 9 h 17 et 17 h 17 (heure du Bénin). Chaque passage :
 
 1. télécharge la page de psie.bj (une seule requête, User-Agent qui nomme ce projet) ;
 2. retire les coordonnées des entreprises, puis garde la page dans `data/raw/` ;

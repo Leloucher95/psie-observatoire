@@ -2,7 +2,8 @@ name: scrape
 
 on:
   schedule:
-    - cron: "0 8,16 * * *" # 9 h et 17 h au Bénin (UTC+1)
+    # Minute creuse : GitHub retarde ou saute les runs planifiés pile à l'heure ronde.
+    - cron: "17 8,16 * * *" # 9 h 17 et 17 h 17 au Bénin (UTC+1)
   workflow_dispatch: # lancement manuel, pour tester que psie.bj répond depuis GitHub Actions
     inputs:
       telegram_test:
