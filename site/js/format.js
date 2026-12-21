@@ -48,6 +48,15 @@ export function libelleCloture(clotureIso, maintenant) {
   return `Clôture dans ${jours} jours (${date(clotureIso)})`;
 }
 
+/** Titre d'un groupe d'offres closes le même jour ; l'heure seulement si elle vaut pour toutes. */
+export function titreGroupe(clotures, maintenant) {
+  const jours = joursRestants(clotures[0], maintenant);
+  if (jours === 1) return "Clôture demain";
+  if (jours !== 0) return `Clôture le ${date(clotures[0])}`;
+  const heures = new Set(clotures.map((iso) => heure(new Date(iso))));
+  return heures.size > 1 ? "Clôture aujourd'hui" : `Clôture aujourd'hui à ${[...heures][0]}`;
+}
+
 /** Compte à rebours court d'une ligne d'offre : « aujourd'hui 17 h 30 », « demain », « dans 4 jours ». */
 export function echeance(clotureIso, maintenant) {
   const cloture = new Date(clotureIso);

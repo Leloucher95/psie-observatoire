@@ -160,6 +160,13 @@ nav ul {
   border-block: 1px solid var(--filet);
 }
 
+/* Téléphone : les trois liens tiennent sur une ligne à 360 px, même avec une police large. */
+@media (max-width: 30rem) {
+  nav ul {
+    gap: 0 0.75rem;
+  }
+}
+
 nav a {
   display: inline-flex;
   align-items: center;
@@ -239,6 +246,7 @@ nav a[aria-current="page"] {
 .filtres summary {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   min-height: var(--cible);
   cursor: pointer;
   font-weight: 600;
@@ -312,6 +320,7 @@ select {
 }
 
 /* Chevron dessiné en CSS : bas fermé, haut ouvert. */
+.filtres summary::after,
 .offre summary::after {
   content: "";
   grid-column: 2;
@@ -325,6 +334,7 @@ select {
   transition: transform 0.15s ease;
 }
 
+.filtres[open] summary::after,
 .offre[open] summary::after {
   transform: translateY(0.25rem) rotate(-135deg);
 }

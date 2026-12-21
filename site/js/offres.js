@@ -12,6 +12,7 @@ import {
   moment,
   pluriel,
   prochainReleve,
+  titreGroupe,
 } from "./format.js";
 
 const NON_PRECISE = "Non précisé";
@@ -29,11 +30,6 @@ function infos(offre) {
   ]
     .filter(Boolean)
     .join(" · ");
-}
-
-function titreGroupe(jours, clotureIso) {
-  if (jours === 0) return libelleCloture(clotureIso, maintenant);
-  return jours === 1 ? "Clôture demain" : `Clôture le ${date(clotureIso)}`;
 }
 
 function fiche(offre, metier) {
@@ -107,14 +103,14 @@ function liste(offres, metiers) {
     groupes.set(jours, [...(groupes.get(jours) ?? []), offre]);
   }
   $("liste").replaceChildren(
-    ...[...groupes].map(([jours, groupe]) =>
+    ...[...groupes.values()].map((groupe) =>
       el(
         "section",
         { class: "groupe" },
         el(
           "h2",
           {},
-          el("span", {}, titreGroupe(jours, groupe[0].cloture_le)),
+          el("span", {}, titreGroupe(groupe.map((o) => o.cloture_le), maintenant)),
           el("span", { class: "compte" }, pluriel(groupe.length, "offre", "offres")),
         ),
         ...groupe.map((offre) => ligne(offre, metiers[offre.metier_id])),

@@ -9,6 +9,7 @@ import {
   moment,
   pluriel,
   prochainReleve,
+  titreGroupe,
 } from "../js/format.js";
 
 const CLOTURE = "2026-12-22T17:30+01:00"; // 16 h 30 UTC
@@ -56,6 +57,16 @@ test("23 h 30 UTC = 0 h 30 le lendemain au Bénin", () => {
   assert.equal(joursRestants(CLOTURE, maintenant), 0);
   assert.equal(libelleCloture(CLOTURE, maintenant), "Clôture aujourd'hui à 17 h 30");
   assert.equal(joursRestants("2026-12-21T23:59+01:00", d("2026-12-21T22:30Z")), 0);
+});
+
+test("titreGroupe : l'heure du jour seulement si toutes les offres ont la même", () => {
+  const maintenant = d("2026-12-22T09:00Z");
+  const midi = "2026-12-22T12:00+01:00";
+  assert.equal(titreGroupe([CLOTURE], maintenant), "Clôture aujourd'hui à 17 h 30");
+  assert.equal(titreGroupe([CLOTURE, CLOTURE], maintenant), "Clôture aujourd'hui à 17 h 30");
+  assert.equal(titreGroupe([midi, CLOTURE], maintenant), "Clôture aujourd'hui");
+  assert.equal(titreGroupe([midi, CLOTURE], d("2026-12-21T09:00Z")), "Clôture demain");
+  assert.equal(titreGroupe([CLOTURE], d("2026-12-18T09:00Z")), "Clôture le 22 déc.");
 });
 
 test("prochainReleve : 8 h 17 ou 16 h 17 UTC", () => {
