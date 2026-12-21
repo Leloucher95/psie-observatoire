@@ -59,3 +59,86 @@ def niveau_diplome(texte: str | None) -> str | None:
     if re.search(r"\b(bac|baccalaureat)\b", mots):
         return "BAC"
     return None
+
+
+DEPARTEMENTS = (
+    "Alibori", "Atacora", "Atlantique", "Borgou", "Collines", "Couffo",
+    "Donga", "Littoral", "Mono", "Ouémé", "Plateau", "Zou",
+)  # fmt: skip
+
+# Les 77 communes officielles, par département (avec les graphies courantes en plus).
+_PAR_DEPARTEMENT = {
+    "Alibori": "Banikoara Gogounou Kandi Karimama Malanville Segbana",
+    "Atacora": "Boukoumbé Cobly Kérou Kouandé Matéri Natitingou Péhunco Tanguiéta Toucountouna",
+    "Atlantique": "Abomey-Calavi Allada Kpomassè Ouidah Sô-Ava Toffo Tori-Bossito Zè",
+    "Borgou": "Bembèrèkè Kalalé N'Dali Nikki Parakou Pèrèrè Sinendé Tchaourou",
+    "Collines": "Bantè Dassa-Zoumè Dassa Glazoué Ouèssè Savalou Savè",
+    "Couffo": "Aplahoué Djakotomey Djakotomè Dogbo Dogbo-Tota Klouékanmè Lalo Toviklin",
+    "Donga": "Bassila Copargo Djougou Ouaké",
+    "Littoral": "Cotonou",
+    "Mono": "Athiémé Bopa Comè Grand-Popo Houéyogbé Lokossa",
+    "Ouémé": "Adjarra Adjohoun Aguégués Akpro-Missérété Avrankou Bonou Dangbo Porto-Novo "
+    "Sèmè-Kpodji Sèmè-Podji",
+    "Plateau": "Adja-Ouèrè Ifangni Kétou Pobè Sakété",
+    "Zou": "Abomey Agbangnizoun Bohicon Covè Djidja Ouinhi Zagnanado Za-Kpota Zogbodomey",
+}
+COMMUNES = {cle(c): d for d, communes in _PAR_DEPARTEMENT.items() for c in communes.split()}
+
+# Arrondissements et localités vus dans les offres -> commune (département vérifié).
+# Source : liste des arrondissements du Bénin (Wikipédia FR), vérifiée le 21/12/2026.
+# Laissées sans département (doute) : AbomeyAkiza, Djègbè (Abomey ou Ouèssè), Avotrou Gbego,
+# Plateau (arrondissement de Savè ou département ?).
+LOCALITES = {
+    "Godomey": "Abomey-Calavi",
+    "Glo-Djigbé": "Abomey-Calavi",
+    "Akassato": "Abomey-Calavi",
+    "Hévié": "Abomey-Calavi",
+    "Zinvié": "Abomey-Calavi",
+    "Ouédo": "Abomey-Calavi",
+    "Pahou": "Ouidah",
+    "Gakpè": "Ouidah",
+    "Sékou": "Allada",
+    "Ségbeya": "Kpomassè",
+    "Houégbo": "Toffo",
+    "Tori-Cada": "Tori-Bossito",
+    "Tori-Gare": "Tori-Bossito",
+    "Agblangandan": "Sèmè-Kpodji",
+    "Djrègbè": "Sèmè-Kpodji",
+    "Katagon": "Akpro-Missérété",
+    "Malanhoui": "Adjarra",
+    "Azowlissè": "Adjohoun",
+    "Ouanho": "Avrankou",
+    "Ikpinlè": "Adja-Ouèrè",
+    "Oko-Akarè": "Adja-Ouèrè",
+    "Idigny": "Kétou",
+    "Adido": "Savè",
+    "Paouignan": "Dassa-Zoumè",
+    "Savalou-Aga": "Savalou",
+    "Savalou-Agbado": "Savalou",
+    "Savalou-Attakè": "Savalou",
+    "Azovè": "Aplahoué",
+    "Adjaha": "Grand-Popo",
+    "Tchatchou": "Tchaourou",
+    "Agbokpa": "Abomey",
+    "Hounli": "Abomey",
+    "Vidolè": "Abomey",
+    "Mougnon": "Djidja",
+    "Agouna": "Djidja",
+    "Dohouimè": "Djidja",
+    "Allahé": "Za-Kpota",
+    "Kinta": "Agbangnizoun",
+    "Avogbana": "Bohicon",
+    "Sodohomè": "Bohicon",
+    "Lissèzoun": "Bohicon",
+    "Cana": "Zogbodomey",
+}
+COMMUNES |= {cle(lieu): COMMUNES[cle(commune)] for lieu, commune in LOCALITES.items()}
+
+
+def departement_de(lieu: str | None) -> str | None:
+    """Département d'après la commune (avant la virgule) ; None si vide ou non répertoriée."""
+    if not lieu:
+        return None
+    commune = cle(str(lieu).split(",")[0])
+    commune = re.sub(r"\barrondissement\b|\s(i|ii|iii|iv)$", "", commune).strip()
+    return COMMUNES.get(commune)

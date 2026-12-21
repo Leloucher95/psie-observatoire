@@ -3,7 +3,14 @@ from pathlib import Path
 
 import pytest
 
-from psie_observatoire.classe import cle, famille_de, niveau_diplome
+from psie_observatoire.classe import (
+    COMMUNES,
+    DEPARTEMENTS,
+    cle,
+    departement_de,
+    famille_de,
+    niveau_diplome,
+)
 
 BASE = Path(__file__).parent.parent / "data" / "psie.sqlite"
 
@@ -62,3 +69,31 @@ def test_tous_les_secteurs_reels_ont_une_famille():
 )
 def test_niveau_diplome(texte, niveau):
     assert niveau_diplome(texte) == niveau
+
+
+@pytest.mark.parametrize(
+    ("lieu", "departement"),
+    [
+        ("Cotonou, 12eme arrondissement", "Littoral"),
+        ("Abomey-Calavi", "Atlantique"),
+        ("Godomey", "Atlantique"),
+        ("Glo-Djigbé", "Atlantique"),
+        ("Parakou, 3eme arrondissement", "Borgou"),
+        ("Bohicon II", "Zou"),
+        ("Porto-Novo, 5eme arrondissement", "Ouémé"),
+        ("Sèmè-Kpodji", "Ouémé"),
+        ("Natitingou III", "Atacora"),
+        ("Djougou I", "Donga"),
+        ("Grand-Popo", "Mono"),
+        (None, None),
+        ("", None),
+        ("Village inconnu", None),
+    ],
+)
+def test_departement(lieu, departement):
+    assert departement_de(lieu) == departement
+
+
+def test_table_des_communes():
+    assert len(DEPARTEMENTS) == 12
+    assert set(COMMUNES.values()) == set(DEPARTEMENTS)
