@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 
-from psie_observatoire.notifie import _ligne
+from psie_observatoire.notifie import _ligne, formater
 
 MAINTENANT = datetime(2026, 12, 21, 12, tzinfo=UTC)
 OFFRE = {
@@ -24,3 +24,12 @@ def test_ligne_sans_niveau_coupe_le_diplome():
     assert " · 1 poste · " in ligne
     assert f" · {OFFRE['diplome_brut'][:60].rstrip()} · " in ligne
     assert OFFRE["diplome_brut"] not in ligne
+
+
+def test_petite_vague_pointe_vers_la_liste_des_postes():
+    # show-offer/{id} répond « 500 Server Error » aux visiteurs : jamais de lien vers lui.
+    offre = {**OFFRE, "code": "D1/COM-01", "id_psie": 1, "secteur": "Commerce et distribution"}
+    ((texte, codes),) = formater([offre], MAINTENANT)
+    assert codes == ["D1/COM-01"]
+    assert "show-offer" not in texte
+    assert texte.endswith("https://psie.bj/postes-ouverts\nProjet indépendant, non officiel.")

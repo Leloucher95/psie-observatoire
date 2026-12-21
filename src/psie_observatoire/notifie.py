@@ -17,7 +17,6 @@ from . import BENIN
 
 NOTIFIEES = Path("data/notifiees.txt")
 LIMITE = 4000  # Telegram coupe à 4096 caractères
-DETAIL = "https://psie.bj/show-offer/"
 LISTE = "https://psie.bj/postes-ouverts"
 PIED = "Projet indépendant, non officiel."
 TEST = "✅ Observatoire PSIE : canal relié"
@@ -94,7 +93,7 @@ def formater(offres: list[sqlite3.Row], maintenant: datetime) -> list[tuple[str,
         return []
     s = "s" if n > 1 else ""
     entete = f"🆕 {n} nouvelle{s} offre{s} PSIE"
-    pied = ([LISTE] if n > 5 else []) + [PIED]
+    pied = [LISTE, PIED]  # show-offer/{id} répond 500 aux visiteurs : lien vers la liste
     messages: list[tuple[str, list[str]]] = []
     corps: list[str] = []
     codes: list[str] = []
@@ -106,8 +105,6 @@ def formater(offres: list[sqlite3.Row], maintenant: datetime) -> list[tuple[str,
 
     for offre in sorted(offres, key=lambda o: (o["secteur"] or "\uffff", o["poste"])):
         bloc = _ligne(offre, maintenant)
-        if n <= 5 and offre["id_psie"]:
-            bloc += f"\n{DETAIL}{offre['id_psie']}"
         titre = offre["secteur"] or "Autres secteurs"
         ajout = [bloc] if titre == secteur else ([""] if corps else []) + [titre, bloc]
         if codes and len(message()) + 1 + len("\n".join(ajout)) > LIMITE:
