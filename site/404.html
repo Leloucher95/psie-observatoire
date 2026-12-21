@@ -4,38 +4,46 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Page introuvable · Observatoire PSIE</title>
-    <meta name="description" content="Cette adresse ne correspond à aucune page de l'Observatoire PSIE.">
-    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Cette adresse ne correspond à aucune page de l’Observatoire PSIE.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#0b1b45">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Observatoire PSIE">
     <meta property="og:title" content="Page introuvable">
-    <meta property="og:description" content="Cette adresse ne correspond à aucune page de l'Observatoire PSIE.">
+    <meta property="og:description" content="Cette adresse ne correspond à aucune page de l’Observatoire PSIE.">
     <meta name="robots" content="noindex">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
     <header class="entete">
-      <p class="marque"><a href="/">Observatoire PSIE</a></p>
-      <p class="accroche">Les offres du Programme Spécial d'Insertion dans l'Emploi, relevées deux fois par jour et archivées.</p>
-      <p class="statut">Site indépendant, non officiel</p>
-      <nav aria-label="Pages du site">
-        <ul>
-          <li><a href="/">Offres ouvertes</a></li>
-          <li><a href="/tendances.html">Tendances</a></li>
-          <li><a href="/a-propos.html">À propos</a></li>
-        </ul>
-      </nav>
+      <div class="cadre">
+        <div class="haut">
+          <a class="marque" href="/">Observatoire PSIE</a>
+          <p class="statut">Site indépendant, non officiel</p>
+          <nav class="nav" aria-label="Pages du site">
+            <a href="/"><span>Offres ouvertes</span></a>
+            <a href="/tendances.html"><span>Tendances</span></a>
+            <a href="/a-propos.html"><span>À propos</span></a>
+          </nav>
+        </div>
+        <h1 class="titre">Page introuvable</h1>
+        <p class="sous">Cette adresse ne correspond à aucune page du site.</p>
+      </div>
     </header>
-    <main id="contenu" class="texte">
-      <h1>Page introuvable</h1>
-      <p>Cette adresse ne correspond à aucune page du site. Les offres ouvertes sont sur la <a href="/">page d'accueil</a>.</p>
+    <main id="contenu" class="cadre contenu" tabindex="-1">
+      <p class="actions"><a class="bouton" href="/">Voir les offres ouvertes</a></p>
     </main>
     <footer class="pied">
-      <p><a href="https://psie.bj/postes-ouverts">Voir et postuler sur psie.bj</a> (compte PSIE requis pour postuler)</p>
-      <p><a href="https://github.com/Leloucher95/psie-observatoire">Code et données</a> · <a href="https://t.me/psie_offres">Canal Telegram</a></p>
+      <div class="cadre">
+        <p><a href="https://psie.bj/postes-ouverts">Voir et postuler sur psie.bj</a><br>Compte PSIE requis pour postuler</p>
+        <p><a href="https://t.me/psie_offres">Canal Telegram</a></p>
+        <p><a href="https://github.com/Leloucher95/psie-observatoire">Code et données</a></p>
+      </div>
     </footer>
   </body>
 </html>

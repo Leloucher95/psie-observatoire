@@ -17,25 +17,73 @@ export function el(nom, attributs = {}, ...enfants) {
   return noeud;
 }
 
-/** Message de secours à la place de « Chargement… » : jamais un écran blanc. */
+export function chevron() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const trait = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  svg.setAttribute("class", "chev");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  trait.setAttribute("d", "M5 9l7 7 7-7");
+  svg.append(trait);
+  return svg;
+}
+
+export const postuler = () =>
+  el(
+    "div",
+    { class: "appel" },
+    el("a", { class: "bouton", href: PSIE }, "Voir et postuler sur psie.bj"),
+    el("p", { class: "gris" }, "Compte PSIE requis pour postuler"),
+  );
+
+/** Titre de la page (« 26 offres ouvertes, » puis « 6 ferment demain ») et ligne en dessous. */
+export function titrer(debut, fin, sous, urgent = false) {
+  document
+    .querySelector("h1")
+    .replaceChildren(`${debut} `, el("span", { class: urgent ? "urgent" : null }, fin));
+  const ligne = document.querySelector(".sous");
+  ligne.textContent = sous;
+  ligne.hidden = !sous;
+}
+
+/** Retire l'habillage d'attente écrit dans le HTML. */
+export function finAttente() {
+  for (const noeud of document.querySelectorAll(".attente")) noeud.remove();
+  document.querySelector("main").removeAttribute("aria-busy");
+}
+
+/** Message de secours à la place de l'attente : jamais un écran blanc. */
 export function secours() {
   for (const noeud of document.querySelectorAll("[data-releve]")) noeud.textContent = "indisponible";
   if (document.querySelector(".secours")) return;
-  const message = el(
-    "section",
-    { class: "secours", role: "alert" },
-    el("h2", {}, "Les données n'ont pas pu être chargées"),
-    el("p", {}, "Réessayez dans un instant. Les offres restent consultables directement sur psie.bj."),
+  if (document.querySelector(".attente")) titrer("Chargement", "impossible", "");
+  finAttente();
+  const reessayer = el("button", { type: "button", class: "bouton clair" }, "Réessayer");
+  reessayer.addEventListener("click", () => location.reload());
+  document.querySelector("main").prepend(
     el(
-      "p",
-      { class: "postuler" },
-      el("a", { href: PSIE }, "Voir et postuler sur psie.bj →"),
-      el("small", {}, "compte PSIE requis pour postuler"),
+      "section",
+      { class: "rubrique secours", role: "alert" },
+      el("h2", {}, "Erreur de chargement"),
+      el(
+        "div",
+        { class: "corps prose" },
+        el(
+          "p",
+          {},
+          el("strong", {}, "Les données n’ont pas pu être chargées."),
+          " Réessayez dans un instant. Les offres restent consultables directement sur psie.bj.",
+        ),
+        el(
+          "div",
+          { class: "actions" },
+          reessayer,
+          el("a", { class: "bouton", href: PSIE }, "Voir et postuler sur psie.bj"),
+        ),
+        el("p", { class: "gris" }, "Compte PSIE requis pour postuler"),
+      ),
     ),
   );
-  const chargement = document.getElementById("chargement");
-  if (chargement) chargement.replaceWith(message);
-  else document.querySelector("main").prepend(message);
 }
 
 /** Lit data/<nom>.json ; en cas d'erreur, affiche le message de secours et relance l'erreur. */
@@ -54,6 +102,6 @@ export async function charger(nom) {
 export function marquerReleve(meta) {
   const texte = meta.dernier_releve
     ? `${dateLongue(meta.dernier_releve)} à ${heure(new Date(meta.dernier_releve))}`
-    : "aucun pour l'instant";
+    : "aucun pour l’instant";
   for (const noeud of document.querySelectorAll("[data-releve]")) noeud.textContent = texte;
 }

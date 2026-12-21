@@ -4,58 +4,98 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Offres PSIE ouvertes · Observatoire PSIE</title>
-    <meta name="description" content="Les offres ouvertes du Programme Spécial d'Insertion dans l'Emploi (PSIE, Bénin), avec leur fiche métier et leur date de clôture. Site indépendant, non officiel.">
-    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Les offres ouvertes du Programme Spécial d’Insertion dans l’Emploi (PSIE, Bénin), avec leur fiche métier et leur date de clôture. Site indépendant, non officiel.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#0b1b45">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Observatoire PSIE">
     <meta property="og:title" content="Offres PSIE ouvertes">
-    <meta property="og:description" content="Les offres du Programme Spécial d'Insertion dans l'Emploi, relevées deux fois par jour et archivées.">
+    <meta property="og:description" content="Les offres du Programme Spécial d’Insertion dans l’Emploi, relevées deux fois par jour et archivées.">
     <meta property="og:url" content="https://psie-observatoire-site.vercel.app/">
     <meta property="og:image" content="https://psie-observatoire-site.vercel.app/og.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">
     <script type="module" src="/js/offres.js"></script>
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
     <header class="entete">
-      <p class="marque"><a href="/">Observatoire PSIE</a></p>
-      <p class="accroche">Les offres du Programme Spécial d'Insertion dans l'Emploi, relevées deux fois par jour et archivées.</p>
-      <p class="statut">Site indépendant, non officiel</p>
-      <nav aria-label="Pages du site">
-        <ul>
-          <li><a href="/" aria-current="page">Offres ouvertes</a></li>
-          <li><a href="/tendances.html">Tendances</a></li>
-          <li><a href="/a-propos.html">À propos</a></li>
-        </ul>
-      </nav>
-    </header>
-    <main id="contenu">
-      <h1>Offres ouvertes</h1>
-      <noscript>
-        <p class="secours">Cette page a besoin de JavaScript pour afficher les offres. Elles restent consultables directement sur psie.bj.</p>
-        <p class="postuler"><a href="https://psie.bj/postes-ouverts">Voir et postuler sur psie.bj →</a><small>compte PSIE requis pour postuler</small></p>
-      </noscript>
-      <p id="chargement" class="chargement">Chargement des offres… Si elles ne s'affichent pas (navigateur trop ancien) : <a href="https://psie.bj/postes-ouverts">Voir et postuler sur psie.bj</a> (compte PSIE requis pour postuler).</p>
-      <dl id="chiffres" class="chiffres" hidden></dl>
-      <details id="filtres" class="filtres" hidden>
-        <summary>Filtrer les offres</summary>
-        <div class="champs">
-          <label>Secteur <select id="secteur"></select></label>
-          <label>Métier <select id="metier"></select></label>
-          <label>Département <select id="departement"></select></label>
-          <label>Niveau de diplôme <select id="niveau"></select></label>
+      <div class="cadre">
+        <div class="haut">
+          <a class="marque" href="/">Observatoire PSIE</a>
+          <p class="statut">Site indépendant, non officiel</p>
+          <nav class="nav" aria-label="Pages du site">
+            <a href="/" aria-current="page"><span>Offres ouvertes</span></a>
+            <a href="/tendances.html"><span>Tendances</span></a>
+            <a href="/a-propos.html"><span>À propos</span></a>
+          </nav>
         </div>
-      </details>
-      <p id="resultat" class="resultat" aria-live="polite"></p>
+        <noscript><p class="titre">Offres ouvertes</p></noscript>
+        <h1 class="titre avec-js">Chargement <span>des offres…</span></h1>
+        <p class="sous avec-js">Quelques secondes sur une connexion lente.</p>
+        <div class="outils attente" aria-hidden="true"><span class="bloc champ-vide"></span></div>
+        <p id="suivre" class="actions" hidden><a class="bouton clair large" href="https://t.me/psie_offres">Suivre @psie_offres sur Telegram</a></p>
+        <div id="outils" class="outils" role="search" hidden>
+          <label class="recherche"><span class="cache">Rechercher un poste, une ville, un diplôme</span><input id="q" type="search" placeholder="Poste ou ville" autocomplete="off"></label>
+          <button id="filtrer" type="button" class="filtrer" aria-expanded="false" aria-controls="choix">Filtrer <span id="nb" class="nb" hidden></span></button>
+          <div id="choix" class="choix">
+            <label class="champ">Secteur<select id="secteur"></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></label>
+            <label class="champ">Métier<select id="metier"></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></label>
+            <label class="champ">Département<select id="departement"></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></label>
+            <label class="champ">Diplôme<select id="niveau"></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></label>
+            <div id="actions" class="actions" hidden>
+              <button id="voir" type="button" class="bouton clair"></button>
+              <button id="effacer" type="button" class="lien">Effacer les filtres</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="contenu" class="cadre contenu" tabindex="-1" aria-busy="true">
+      <noscript>
+        <section class="rubrique">
+          <h2>JavaScript est désactivé</h2>
+          <div class="corps prose">
+            <p>Cette page a besoin de JavaScript pour afficher les offres. Elles restent consultables directement sur psie.bj.</p>
+            <p class="actions"><a class="bouton" href="https://psie.bj/postes-ouverts">Voir et postuler sur psie.bj</a></p>
+            <p class="gris">Compte PSIE requis pour postuler</p>
+          </div>
+        </section>
+      </noscript>
+      <div class="attente">
+        <p class="intro">Elles ferment le</p>
+        <div class="jour r1">
+          <div class="tete"><span class="bloc chiffre"></span><span class="mots"><span class="bloc"></span><span class="bloc"></span><span class="bloc court"></span></span></div>
+          <div class="liste">
+            <div class="ligne"><span class="bloc"></span><span><span class="bloc"></span><span class="bloc court"></span></span></div>
+            <div class="ligne"><span class="bloc"></span><span><span class="bloc"></span><span class="bloc court"></span></span></div>
+            <div class="ligne"><span class="bloc"></span><span><span class="bloc"></span><span class="bloc court"></span></span></div>
+            <div class="ligne"><span class="bloc"></span><span><span class="bloc"></span><span class="bloc court"></span></span></div>
+          </div>
+        </div>
+        <div class="jour r2">
+          <div class="tete"><span class="bloc chiffre"></span><span class="mots"><span class="bloc"></span><span class="bloc"></span><span class="bloc court"></span></span></div>
+          <div class="liste">
+            <div class="ligne"><span class="bloc"></span><span><span class="bloc"></span><span class="bloc court"></span></span></div>
+            <div class="ligne"><span class="bloc"></span><span><span class="bloc"></span><span class="bloc court"></span></span></div>
+          </div>
+        </div>
+        <p class="attente-aide">Si rien ne s’affiche, les offres restent consultables sur <a href="https://psie.bj/postes-ouverts">psie.bj</a> (compte PSIE requis pour postuler).</p>
+      </div>
+      <div id="bilan" class="bilan cache"><p id="resultat" role="status"></p><button id="tout" type="button" class="lien" hidden>Tout afficher</button></div>
       <div id="liste"></div>
     </main>
     <footer class="pied">
-      <p>Dernier relevé : <span data-releve>…</span>.</p>
-      <p><a href="https://psie.bj/postes-ouverts">Voir et postuler sur psie.bj</a> (compte PSIE requis pour postuler)</p>
-      <p><a href="https://github.com/Leloucher95/psie-observatoire">Code et données</a> · <a href="https://t.me/psie_offres">Canal Telegram</a></p>
+      <div class="cadre">
+        <p>Dernier relevé&nbsp;: <span data-releve>…</span></p>
+        <p><a href="https://psie.bj/postes-ouverts">Voir et postuler sur psie.bj</a><br>Compte PSIE requis pour postuler</p>
+        <p><a href="https://t.me/psie_offres">Canal Telegram</a></p>
+        <p><a href="https://github.com/Leloucher95/psie-observatoire">Code et données</a></p>
+      </div>
     </footer>
   </body>
 </html>

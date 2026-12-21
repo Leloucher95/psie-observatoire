@@ -4,8 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tendances · Observatoire PSIE</title>
-    <meta name="description" content="Offres et postes du PSIE archivés depuis 2021 : vagues mois par mois, familles de métiers, niveaux de diplôme, départements et communes.">
-    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Offres et postes du PSIE archivés depuis 2021&nbsp;: vagues mois par mois, familles de métiers, niveaux de diplôme, départements et communes.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#0b1b45">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Observatoire PSIE">
@@ -15,35 +16,54 @@
     <meta property="og:image" content="https://psie-observatoire-site.vercel.app/og.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">
     <script type="module" src="/js/tendances.js"></script>
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
     <header class="entete">
-      <p class="marque"><a href="/">Observatoire PSIE</a></p>
-      <p class="accroche">Les offres du Programme Spécial d'Insertion dans l'Emploi, relevées deux fois par jour et archivées.</p>
-      <p class="statut">Site indépendant, non officiel</p>
-      <nav aria-label="Pages du site">
-        <ul>
-          <li><a href="/">Offres ouvertes</a></li>
-          <li><a href="/tendances.html" aria-current="page">Tendances</a></li>
-          <li><a href="/a-propos.html">À propos</a></li>
-        </ul>
-      </nav>
+      <div class="cadre">
+        <div class="haut">
+          <a class="marque" href="/">Observatoire PSIE</a>
+          <p class="statut">Site indépendant, non officiel</p>
+          <nav class="nav" aria-label="Pages du site">
+            <a href="/"><span>Offres ouvertes</span></a>
+            <a href="/tendances.html" aria-current="page"><span>Tendances</span></a>
+            <a href="/a-propos.html"><span>À propos</span></a>
+          </nav>
+        </div>
+        <noscript><p class="titre">Tendances</p></noscript>
+        <h1 class="titre avec-js">Chargement <span>des tendances…</span></h1>
+        <p class="sous avec-js">Quelques secondes sur une connexion lente.</p>
+      </div>
     </header>
-    <main id="contenu">
-      <h1>Tendances</h1>
+    <main id="contenu" class="cadre contenu rubriques" tabindex="-1" aria-busy="true">
       <noscript>
-        <p class="secours">Cette page a besoin de JavaScript pour afficher les graphiques. Les données brutes sont dans le <a href="https://github.com/Leloucher95/psie-observatoire">dépôt du projet</a>.</p>
+        <section class="rubrique">
+          <h2>JavaScript est désactivé</h2>
+          <div class="corps prose">
+            <p>Cette page a besoin de JavaScript pour afficher les graphiques. Les données brutes sont dans le <a href="https://github.com/Leloucher95/psie-observatoire">dépôt du projet</a>.</p>
+          </div>
+        </section>
       </noscript>
-      <p id="chargement" class="chargement">Chargement des tendances… Si rien ne s'affiche, votre navigateur est sans doute trop ancien pour cette page.</p>
+      <div class="attente">
+        <div class="rubrique">
+          <p class="intro">Offres par mois</p>
+          <div class="corps"><span class="bloc"></span><span class="bloc"></span><span class="bloc court"></span></div>
+        </div>
+        <p class="attente-aide">Si rien ne s’affiche, votre navigateur est sans doute trop ancien pour cette page.</p>
+      </div>
       <div id="tendances"></div>
     </main>
     <footer class="pied">
-      <p>Dernier relevé : <span data-releve>…</span>.</p>
-      <p><a href="https://psie.bj/postes-ouverts">Voir et postuler sur psie.bj</a> (compte PSIE requis pour postuler)</p>
-      <p><a href="https://github.com/Leloucher95/psie-observatoire">Code et données</a> · <a href="https://t.me/psie_offres">Canal Telegram</a></p>
+      <div class="cadre">
+        <p>Dernier relevé&nbsp;: <span data-releve>…</span></p>
+        <p><a href="https://psie.bj/postes-ouverts">Voir et postuler sur psie.bj</a><br>Compte PSIE requis pour postuler</p>
+        <p><a href="https://t.me/psie_offres">Canal Telegram</a></p>
+        <p><a href="https://github.com/Leloucher95/psie-observatoire">Code et données</a></p>
+      </div>
     </footer>
   </body>
 </html>
