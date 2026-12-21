@@ -65,7 +65,9 @@ aucun compte, aucune candidature. Aucune vérification Cloudflare n'a été renc
 
 - Les fiches métier sont remplies depuis `work.*` des pages déjà archivées (table `metier`),
   sans nouvelle requête.
-- `nb_postes` garde `number_of_position` (l'« Effectif » de la fiche) : voir le journal.
+- `nb_postes` est le nombre approuvé (`number_of_position_approved`, le chiffre de la liste
+  publique) ; le nombre demandé (l'« Effectif » de la fiche) est gardé dans
+  `nb_postes_demandes`.
 - Les alertes Telegram ne pointent plus vers `show-offer/{id}`, qui ne s'ouvre pas.
 - Pas de commande `referentiel` pour l'instant : il faudrait 48 requêtes et une liste de codes
   recopiée du JavaScript, pas une ou deux requêtes simples.

@@ -98,11 +98,15 @@ def normaliser(offre: dict) -> dict:
     if not poste:
         raise ErreurParsing(f"intitulé du poste introuvable (clés : {sorted(offre)})")
     endroit = objet(offre, "location")
+    demandes = entier(texte(offre.get("number_of_position")))
+    approuves = entier(texte(offre.get("number_of_position_approved")))
     resultat = {
         "id_psie": offre.get("id"),
         "poste": poste,
         "diplome_brut": texte(offre.get("level")) or texte(metier.get("degree")),
-        "nb_postes": entier(texte(offre.get("number_of_position"))),
+        # Liste publique de psie.bj : nombre approuvé ; repli sur le nombre demandé s'il est vide.
+        "nb_postes": demandes if approuves is None else approuves,
+        "nb_postes_demandes": demandes,
         "lieu": lieu(texte(endroit.get("display_name")) or texte(endroit.get("name"))),
         "date_cloture": horodatage(texte(offre.get("expired_at"))),
         "publiee_le": horodatage(texte(offre.get("published_at"))),

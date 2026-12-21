@@ -12,6 +12,7 @@ def test_offre_synthetique():
         "poste": "Agent commercial",
         "diplome_brut": "BAC",
         "nb_postes": 3,
+        "nb_postes_demandes": 3,
         "lieu": "Abomey-Calavi",
         "date_cloture": "2026-12-26T17:30+01:00",
         "publiee_le": "2026-12-22T09:00+01:00",
@@ -31,6 +32,7 @@ def test_vraie_offre(page_offres):
         "poste": "Responsable systèmes d'information géographique",
         "diplome_brut": "Master (BAC+5) Système d’Information Géographique",
         "nb_postes": 1,
+        "nb_postes_demandes": 1,
         "lieu": "Parakou, 1er arrondissement",
         "date_cloture": "2026-03-20T17:30+01:00",
         "publiee_le": "2026-03-16T01:09+01:00",
@@ -136,3 +138,31 @@ def test_metiers_de_la_vraie_page_de_decembre(page_decembre):
     assert (len(brutes), len(metiers)) == (26, 18)
     assert all(m["nom"] and m["code"] and m["secteur_code"] for m in metiers.values())
     assert all(normaliser(o)["metier_id"] in metiers for o in brutes)
+
+
+def test_nb_postes_est_le_nombre_approuve(page_decembre):
+    """La liste publique de psie.bj affiche le nombre approuvé ; la fiche, le nombre demandé."""
+    offres = {o["code"]: o for o in map(normaliser, lire_offres(page_decembre))}
+    codes = (
+        "D132846/IAGRO-01",
+        "D131070/IAGRO-01",
+        "D124768/IAGRO-02",
+        "D134468/ACOM-01",
+        "D134584/C-G-03",
+    )
+    assert [(offres[c]["nb_postes"], offres[c]["nb_postes_demandes"]) for c in codes] == [
+        (1, 2)
+    ] * 5
+    differents = [c for c, o in offres.items() if o["nb_postes"] != o["nb_postes_demandes"]]
+    assert sorted(differents) == sorted(codes)
+
+
+@pytest.mark.parametrize("approuve", [None, "", "  "])
+def test_nb_postes_repli_sur_le_nombre_demande(approuve):
+    offre = normaliser({**OFFRE, "number_of_position_approved": approuve})
+    assert (offre["nb_postes"], offre["nb_postes_demandes"]) == (3, 3)
+
+
+def test_nb_postes_approuve_prioritaire():
+    offre = normaliser({**OFFRE, "number_of_position_approved": "1"})
+    assert (offre["nb_postes"], offre["nb_postes_demandes"]) == (1, 3)

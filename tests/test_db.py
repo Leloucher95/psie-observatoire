@@ -15,7 +15,7 @@ def test_migrations_appliquees_une_seule_fois(tmp_path):
         enregistrer(conn, datetime(2026, 12, 20, 8, tzinfo=UTC), 200, "data/raw/x.html", [])
     conn.close()
     conn = connecter(base)  # rouvrir ne recrée rien et ne rejoue aucune migration
-    assert conn.execute("PRAGMA user_version").fetchone()[0] == DERNIERE == 3
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == DERNIERE == 4
     assert conn.execute("SELECT nb_lignes, fichier_brut FROM releve").fetchall() == [
         (0, "data/raw/x.html")
     ]
@@ -30,6 +30,6 @@ def test_premiere_vue_gardee_derniere_vue_avancee(tmp_path):
         conn, datetime(2026, 12, 22, 8, tzinfo=UTC), 200, "b.html", [{**OFFRE, "nb_postes": 2}]
     )
     assert conn.execute(
-        "SELECT premiere_vue, derniere_vue, nb_postes, secteur FROM offre"
-    ).fetchall() == [("2026-12-21", "2026-12-22", 2, "Commerce et distribution")]
+        "SELECT premiere_vue, derniere_vue, nb_postes, nb_postes_demandes, secteur FROM offre"
+    ).fetchall() == [("2026-12-21", "2026-12-22", 2, 3, "Commerce et distribution")]
     conn.close()

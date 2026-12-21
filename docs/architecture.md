@@ -52,7 +52,9 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
   fichier dont le numéro dépasse `PRAGMA user_version` est exécuté dans une transaction qui met
   aussi `user_version` à jour. La base n'est jamais supprimée ni recréée.
 - Pour changer le schéma : ajouter un fichier `NNN_….sql`, ne jamais modifier une migration déjà
-  publiée. Migrations : `001_init`, `002_champs_psie`, `003_metiers`.
+  publiée. Migrations : `001_init`, `002_champs_psie`, `003_metiers`, `004_postes_demandes`.
+- `offre.nb_postes` est le nombre de postes approuvé, celui que psie.bj affiche dans sa liste
+  publique ; `offre.nb_postes_demandes` est le nombre demandé par l'entreprise.
 - `releve.fichier_brut` contient le chemin du HTML brut, `data/raw/AAAA-MM-JJ-HHMM.html` (UTC).
 - Les dates `premiere_vue` et `derniere_vue` sont en heure du Bénin (UTC+1).
 
