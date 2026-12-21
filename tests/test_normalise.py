@@ -17,6 +17,9 @@ def test_offre_synthetique():
         "publiee_le": "2026-12-22T09:00+01:00",
         "metier_code": "COM 01",
         "secteur": "Commerce et distribution",
+        "famille": "commerce",
+        "niveau_diplome": "BAC",
+        "departement": "Atlantique",
     }
 
 
@@ -32,13 +35,17 @@ def test_vraie_offre(page_offres):
         "publiee_le": "2026-03-16T01:09+01:00",
         "metier_code": "GCTP 04",
         "secteur": "Génie Civil et Travaux Publics",
+        "famille": "BTP",
+        "niveau_diplome": "BAC+5",
+        "departement": "Borgou",
     }
 
 
 def test_toutes_les_vraies_offres_sont_completes(page_offres):
     offres = [normaliser(o) for o in lire_offres(page_offres)]
     assert len({o["code"] for o in offres}) == 86
-    for champ in ("poste", "nb_postes", "lieu", "date_cloture", "publiee_le", "secteur"):
+    champs = ("poste", "nb_postes", "lieu", "date_cloture", "publiee_le", "secteur", "famille")
+    for champ in (*champs, "niveau_diplome"):
         assert all(o[champ] for o in offres), champ
 
 

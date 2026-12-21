@@ -11,6 +11,7 @@ import sys
 from datetime import date, datetime
 
 from . import BENIN
+from .classe import departement_de, famille_de, niveau_diplome
 from .parse import ErreurParsing
 
 LIEUX = {"abomey calavi": "Abomey-Calavi", "porto novo": "Porto-Novo"}
@@ -79,6 +80,9 @@ def normaliser(offre: dict) -> dict:
         "metier_code": texte(metier.get("code")),
         "secteur": texte(objet(metier, "sector").get("name")),
     }
+    resultat["famille"] = famille_de(resultat["secteur"])
+    resultat["niveau_diplome"] = niveau_diplome(resultat["diplome_brut"])
+    resultat["departement"] = departement_de(resultat["lieu"])
     code = texte(offre.get("offer_code"))
     if not code:  # repli : empreinte stable de (poste, lieu, date de clôture)
         cle = f"{poste}|{resultat['lieu']}|{resultat['date_cloture']}".lower()

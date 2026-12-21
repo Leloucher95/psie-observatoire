@@ -50,6 +50,21 @@ def test_reconstruction_garde_les_notifications(tmp_path, brut):
     assert not (tmp_path / "psie.sqlite.tmp").exists()
 
 
+def test_reconstruction_calcule_le_classement_et_garde_notifiee_le(tmp_path, brut):
+    base = tmp_path / "psie.sqlite"
+    reconstruire(base, brut)
+    with sqlite3.connect(base) as conn:
+        conn.execute("UPDATE offre SET notifiee_le = '2026-12-21', famille = NULL")
+    conn.close()
+
+    reconstruire(base, brut)
+    conn = sqlite3.connect(base)
+    assert conn.execute(
+        "SELECT famille, niveau_diplome, departement, notifiee_le FROM offre"
+    ).fetchall() == [("commerce", "BAC", "Atlantique", "2026-12-21")]
+    conn.close()
+
+
 def test_echec_laisse_la_base_intacte(tmp_path, brut):
     base = tmp_path / "psie.sqlite"
     reconstruire(base, brut)

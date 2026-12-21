@@ -42,8 +42,9 @@ def reconstruire(base: Path, dossier_brut: Path) -> int:
     """Reconstruit la base depuis tous les fichiers bruts, dans une base temporaire.
 
     N'envoie jamais de notification. data/psie.sqlite n'est remplacée que si tout a réussi ;
-    les colonnes qui ne viennent pas du HTML (notifiee_le, famille, cache LLM) sont reprises
-    de l'ancienne base pour ne pas renotifier ni reclasser, et notifiee_le aussi de
+    notifiee_le et le cache classification, qui ne viennent pas du HTML, sont repris de
+    l'ancienne base pour ne pas renotifier ; famille, niveau_diplome et departement sont
+    recalculés par les règles de classe.py. notifiee_le est aussi repris de
     notifiees.txt (à côté de la base), qui survit à un conflit sur la base.
     """
     temporaire = base.with_name(base.name + ".tmp")
@@ -69,9 +70,7 @@ def reconstruire(base: Path, dossier_brut: Path) -> int:
                         """
                         UPDATE offre SET
                           notifiee_le = (SELECT a.notifiee_le FROM ancienne.offre a
-                                         WHERE a.code = offre.code),
-                          famille = (SELECT a.famille FROM ancienne.offre a
-                                     WHERE a.code = offre.code)
+                                         WHERE a.code = offre.code)
                         """
                     )
                 conn.execute("DETACH DATABASE ancienne")

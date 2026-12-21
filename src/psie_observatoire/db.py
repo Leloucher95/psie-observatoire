@@ -55,9 +55,11 @@ def enregistrer(
         conn.executemany(
             """
             INSERT INTO offre (code, id_psie, poste, diplome_brut, nb_postes, lieu, date_cloture,
-                               publiee_le, metier_code, secteur, premiere_vue, derniere_vue)
+                               publiee_le, metier_code, secteur, famille, niveau_diplome,
+                               departement, premiere_vue, derniere_vue)
             VALUES (:code, :id_psie, :poste, :diplome_brut, :nb_postes, :lieu, :date_cloture,
-                    :publiee_le, :metier_code, :secteur, :jour, :jour)
+                    :publiee_le, :metier_code, :secteur, :famille, :niveau_diplome,
+                    :departement, :jour, :jour)
             ON CONFLICT (code) DO UPDATE SET
               id_psie = excluded.id_psie,
               poste = excluded.poste,
@@ -68,6 +70,9 @@ def enregistrer(
               publiee_le = excluded.publiee_le,
               metier_code = excluded.metier_code,
               secteur = excluded.secteur,
+              famille = excluded.famille,
+              niveau_diplome = excluded.niveau_diplome,
+              departement = excluded.departement,
               derniere_vue = excluded.derniere_vue
             """,
             [{**o, "jour": jour} for o in offres],
