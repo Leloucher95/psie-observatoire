@@ -52,6 +52,8 @@ def niveau_diplome(texte: str | None) -> str | None:
         n = int(chiffre.group(1))
         return "BAC" if n < 2 else f"BAC+{min(n, 5)}"  # BAC+1 n'est pas un niveau retenu
     mots = cle(texte)
+    if re.search(r"\b(bts|dut|dts)\b", mots):
+        return "BAC+2"
     if re.search(r"\blicence\b", mots):
         return "BAC+3"
     if re.search(r"\b(master|ingenieur|dscg)\b", mots):
@@ -131,6 +133,10 @@ LOCALITES = {
     "Sodohomè": "Bohicon",
     "Lissèzoun": "Bohicon",
     "Cana": "Zogbodomey",
+    "Togba": "Abomey-Calavi",
+    "Azohouè-Aliho": "Tori-Bossito",
+    "Ayou": "Allada",
+    "Adogbé": "Covè",  # 2e source : gouv.bj (les huit arrondissements de Covè) et INSTAD
 }
 COMMUNES |= {cle(lieu): COMMUNES[cle(commune)] for lieu, commune in LOCALITES.items()}
 
