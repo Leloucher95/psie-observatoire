@@ -32,7 +32,12 @@ jobs:
       - name: Relever psie.bj
         run: uv run --locked python -m psie_observatoire run
 
-      # Garde-fou avant tout git add : aucun e-mail, téléphone ni champ d'entreprise hors liste.
+      # JSON du site (site/data/), commités avec le relevé. Avant le contrôle, qui les examine.
+      - name: Exporter pour le site
+        run: uv run --locked python -m psie_observatoire export
+
+      # Garde-fou avant tout git add : aucun e-mail, téléphone ni champ d'entreprise hors liste,
+      # dans les pages comme dans les JSON du site.
       - name: Contrôler les données
         run: uv run --locked python -m psie_observatoire controle
 

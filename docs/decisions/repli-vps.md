@@ -5,8 +5,9 @@ de GitHub Actions sont parfois filtrées, celles d'un VPS ordinaire beaucoup moi
 contourne rien : même requête, même User-Agent, depuis une autre machine.
 
 Ce script fait la même chose que `.github/workflows/scrape.yml` : un seul run à la fois,
-relevé (page illisible en quarantaine, pas de commit), contrôle des coordonnées, puis commit et
-push par `scripts/publier.sh`, qui reconstruit la base en cas de conflit sur `data/psie.sqlite`.
+relevé (page illisible en quarantaine, pas de commit), export des JSON du site, contrôle des
+coordonnées, puis commit et push par `scripts/publier.sh`, qui reconstruit la base et réexporte les
+JSON en cas de conflit sur `data/psie.sqlite` ou `site/data/*.json`.
 
 ## Mise en place (une fois)
 
@@ -31,6 +32,7 @@ cd "$HOME/psie-observatoire"
 
 git pull --rebase --quiet
 uv run --locked python -m psie_observatoire run
+uv run --locked python -m psie_observatoire export
 uv run --locked python -m psie_observatoire controle
 bash scripts/publier.sh
 ```

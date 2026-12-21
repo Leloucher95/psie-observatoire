@@ -21,7 +21,7 @@ BASE = Path("data/psie.sqlite")
 BRUT = Path("data/raw")
 SITE_DATA = Path("site/data")
 CACHE_WAYBACK = Path(".cache/wayback")  # dans le dépôt (ignoré par git), donc sur le même disque
-A_CONTROLER = [BRUT, Path("tests/fixtures")]  # tout ce qui part dans le dépôt public
+A_CONTROLER = [BRUT, Path("tests/fixtures"), SITE_DATA]  # tout ce qui part dans le dépôt public
 
 
 def erreur(message: str) -> None:
@@ -101,7 +101,7 @@ def main() -> int:
         if problemes:
             erreur(f"{len(problemes)} problème(s) : rien ne doit être commité.")
             return 1
-        print("Contrôle réussi : aucune coordonnée dans les pages.")
+        print("Contrôle réussi : aucune coordonnée dans les pages ni dans les JSON du site.")
         return 0
 
     try:

@@ -2,6 +2,8 @@
 data/raw/*.html -text
 tests/fixtures/*.html -text
 *.sqlite binary
+# JSON du site : jamais fusionnés ligne à ligne ; un conflit les fait réexporter (publier.sh)
+site/data/*.json merge=binary
 # Scripts shell toujours en LF (bash refuse les fins de ligne CRLF)
 *.sh text eol=lf
 # Journal des notifications en ajout seul : les ajouts des deux côtés se fusionnent sans conflit

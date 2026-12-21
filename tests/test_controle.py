@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from conftest import OFFRE, page_avec
@@ -9,8 +10,9 @@ RACINE = Path(__file__).parents[1]
 
 
 def test_donnees_publiees_sans_coordonnees():
-    """Garde-fou : tout ce qui est versionné (data/raw et fixtures) passe le contrôle."""
-    assert controler([RACINE / "data" / "raw", RACINE / "tests" / "fixtures"]) == []
+    """Garde-fou : tout ce qui est versionné (data/raw, fixtures, site/data) passe le contrôle."""
+    dossiers = [RACINE / "data" / "raw", RACINE / "tests" / "fixtures", RACINE / "site" / "data"]
+    assert controler(dossiers) == []
 
 
 def test_page_non_expurgee_refusee_sans_citer_les_valeurs():
@@ -55,3 +57,17 @@ def test_page_illisible_refusee(tmp_path):
     assert controler([tmp_path]) == [
         f"{(tmp_path / 'a.html').as_posix()} : illisible (attribut data-page introuvable)"
     ]
+
+
+def test_json_du_site_avec_coordonnees_refuse_sans_les_citer(tmp_path):
+    offres = {"offres": [{"poste": "Écrire à rh@exemple.bj"}, {"lieu": "Appeler le 97 12 34 56"}]}
+    (tmp_path / "offres.json").write_text(json.dumps(offres, ensure_ascii=False), "utf-8")
+    (tmp_path / "meta.json").write_text("{pas du json", "utf-8")
+    (tmp_path / "stats.json").write_text('{"total": {"offres": 26, "postes": 27}}', "utf-8")
+    problemes = controler([tmp_path])
+    assert problemes == [
+        f"{(tmp_path / 'meta.json').as_posix()} : illisible (JSON invalide)",
+        f"{(tmp_path / 'offres.json').as_posix()} : adresse e-mail",
+        f"{(tmp_path / 'offres.json').as_posix()} : numéro de téléphone",
+    ]
+    assert not any("exemple.bj" in p or "97 12" in p for p in problemes)

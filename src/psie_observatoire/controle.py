@@ -1,10 +1,12 @@
-"""Contrôle avant publication : aucune coordonnée dans les pages destinées au dépôt public.
+"""Contrôle avant publication : aucune coordonnée dans les fichiers destinés au dépôt public.
 
 Vérifie chaque page HTML : offres lisibles, aucun e-mail ni téléphone dans leurs textes, aucun
-champ d'entreprise hors de la liste blanche. Les messages ne citent jamais la valeur trouvée
-(les journaux de GitHub Actions sont publics).
+champ d'entreprise hors de la liste blanche. Vérifie aussi chaque JSON du site : lisible, sans
+e-mail ni téléphone. Les messages ne citent jamais la valeur trouvée (les journaux de GitHub
+Actions sont publics).
 """
 
+import json
 from pathlib import Path
 
 from .parse import (
@@ -25,7 +27,8 @@ def _textes(x):
         for v in x:
             yield from _textes(v)
     elif isinstance(x, dict):
-        for v in x.values():
+        for k, v in x.items():
+            yield k
             yield from _textes(v)
 
 
@@ -53,10 +56,25 @@ def controler_page(page: str, nom: str) -> list[str]:
     return problemes
 
 
+def controler_json(contenu: str, nom: str) -> list[str]:
+    try:
+        textes = list(_textes(json.loads(contenu)))
+    except ValueError:
+        return [f"{nom} : illisible (JSON invalide)"]
+    problemes = []
+    if any(EMAIL.search(t) for t in textes):
+        problemes.append(f"{nom} : adresse e-mail")
+    if any(TELEPHONE.search(t) for t in textes):
+        problemes.append(f"{nom} : numéro de téléphone")
+    return problemes
+
+
 def controler(dossiers: list[Path]) -> list[str]:
-    return [
-        probleme
-        for dossier in dossiers
-        for fichier in sorted(dossier.glob("*.html"))
-        for probleme in controler_page(fichier.read_text("utf-8", "replace"), fichier.as_posix())
-    ]
+    problemes = []
+    for dossier in dossiers:
+        for fichier in sorted(dossier.glob("*.html")):
+            contenu = fichier.read_text("utf-8", "replace")
+            problemes += controler_page(contenu, fichier.as_posix())
+        for fichier in sorted(dossier.glob("*.json")):
+            problemes += controler_json(fichier.read_text("utf-8", "replace"), fichier.as_posix())
+    return problemes
