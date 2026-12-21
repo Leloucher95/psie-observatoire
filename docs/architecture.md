@@ -13,8 +13,8 @@ psie.bj ──► scrape ──► expurger ──► parse ──► normalise 
                         fiche entreprise)
 ```
 
-Avant tout commit, `controle` revérifie `data/raw/` et `tests/fixtures/` : ni e-mail, ni
-téléphone, ni champ d'entreprise hors de la liste blanche.
+Avant tout commit, `controle` revérifie `data/raw/`, `tests/fixtures/` et les JSON du site
+(`site/data/`) : ni e-mail, ni téléphone, ni champ d'entreprise hors de la liste blanche.
 
 ### Données personnelles
 
@@ -43,8 +43,9 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
 | `controle.py` | Contrôle avant publication, sans jamais citer la valeur trouvée. |
 | `wayback.py` | Import des anciennes vagues (backfill). |
 | `notifie.py` | Alertes Telegram des nouvelles offres ouvertes (v0.2). |
-| `__main__.py` | `python -m psie_observatoire run`, `reprocess`, `backfill`, `controle` ou `notifie`. |
-| `scripts/publier.sh` | Commit et push de `data/` (message en argument facultatif) ; reconstruit la base en cas de conflit sur `data/psie.sqlite`. |
+| `export.py` | JSON du site public dans `site/data/` (v0.4). |
+| `__main__.py` | `python -m psie_observatoire run`, `reprocess`, `backfill`, `controle`, `notifie` ou `export`. |
+| `scripts/publier.sh` | Commit et push de `data/` et `site/data/` (message en argument facultatif) ; reconstruit la base et réexporte les JSON en cas de conflit sur `data/psie.sqlite` ou `site/data/*.json`. |
 
 ## Base de données
 
@@ -133,6 +134,37 @@ jamais `reprocess` ni `backfill`.
 - `--dry-run` affiche les messages sans rien envoyer ni marquer ; `--test` envoie
   « ✅ Observatoire PSIE : canal relié ».
 
+## Export et site public (v0.4)
+
+```
+data/psie.sqlite ──► export ──► site/data/{offres,metiers,stats,meta}.json ──► site/ (HTML, CSS, JS) ──► Vercel
+                     (à chaque relevé, commités avec lui)                       (le navigateur recalcule « ouverte »)
+```
+
+`python -m psie_observatoire export` (`export.py`) écrit quatre JSON déterministes (clés triées,
+UTF-8, saut de ligne final) :
+
+- `offres.json` : les offres dont la clôture est après le moment de l'export, plus les 15
+  dernières closes (affichées quand il n'y a plus d'offre ouverte). `postes` est le nombre
+  approuvé ; ni `nb_postes_demandes`, ni lien par offre, ni rien de l'entreprise.
+- `metiers.json` : la fiche des seuls métiers de ces offres, en extrait (résumé de 400 caractères
+  au plus, compétences, cinq premières activités). Les textes complets restent en base.
+- `stats.json` : totaux, offres par mois de publication (`fiable` à partir de décembre 2026,
+  mois sans offre absents), répartitions par famille, niveau, département, commune et métier.
+- `meta.json` : dernier relevé, dernière publication, début des relevés directs, offres et postes
+  ouverts.
+
+Le site (`site/`) est statique, sans framework ni dépendance : trois pages, un CSS, des modules ES
+natifs, aucune requête externe. Le navigateur refait le partage ouvertes/closes et le compte à
+rebours avec l'heure réelle, en heure du Bénin (`js/format.js`, testé par `node --test`) : une
+offre clôturée entre deux relevés disparaît à son heure de clôture. Si un JSON manque, la page
+affiche un message de secours et un lien vers psie.bj. Le seul lien vers PSIE est
+https://psie.bj/postes-ouverts (« Voir et postuler sur psie.bj », compte PSIE requis).
+
+`site/vercel.json` : adresses sans `.html`, en-têtes de sécurité (CSP `default-src 'self'`, donc
+aucun style ni script en ligne), cache de 5 min sur `/data/`. Vercel sert `site/` tel quel, sans
+commande de build.
+
 ## Anciennes vagues (backfill)
 
 `python -m psie_observatoire backfill` (`wayback.py`) récupère les copies de la page faites par
@@ -144,13 +176,15 @@ arrêt après 3 refus, cache local `.cache/wayback/` : on peut le relancer sans 
 
 - `scrape.yml` : cron `17 8,16 * * *` (9 h 17 et 17 h 17 au Bénin, minute creuse) et lancement manuel
   (`workflow_dispatch`, avec l'entrée booléenne `telegram_test`). Un seul run à la fois
-  (`concurrency`), `contents: write`. Étapes : `run`, puis `controle`, puis `scripts/publier.sh`
+  (`concurrency`), `contents: write`. Étapes : `run`, puis `export`, puis `controle`, puis `scripts/publier.sh`
   (les données sont poussées d'abord), puis `notifie` (`notifie --test` si `telegram_test`,
   `continue-on-error`), puis `scripts/publier.sh "data: notifications du …"`, sans effet si
-  rien n'a été marqué. Le commit du relevé est fait même s'il est vide ; si `run` ou `controle`
-  échoue, rien n'est commité et le run reste en échec. Si le rebase bute sur `data/psie.sqlite`,
-  la base est reconstruite par `reprocess` avant le push.
-- `ci.yml` : formatage, lint (ruff) et tests (pytest) à chaque push sur `main` et à chaque PR.
+  rien n'a été marqué. Le commit du relevé est fait même s'il est vide ; si `run`, `export` ou
+  `controle` échoue, rien n'est commité et le run reste en échec. Si le rebase bute sur
+  `data/psie.sqlite` ou `site/data/*.json`, la base est reconstruite par `reprocess` et les JSON
+  réexportés avant le push.
+- `ci.yml` : formatage, lint (ruff), tests (pytest) et tests de `site/js/format.js`
+  (`node --test`) à chaque push sur `main` et à chaque PR.
 
 Si Cloudflare bloque GitHub Actions : voir [decisions/repli-vps.md](decisions/repli-vps.md).
 Les autres choix sont notés dans [decisions/journal.md](decisions/journal.md).

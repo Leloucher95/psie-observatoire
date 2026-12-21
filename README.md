@@ -17,10 +17,11 @@ diplômes, villes, rythme de publication.
 | Historique | Import des anciennes vagues depuis la Wayback Machine (2021 à 2026) | **fait**, données partielles (voir plus bas) |
 | v0.2 | Alertes Telegram des nouvelles offres | **fait**, en service depuis le 21/12/2026 |
 | v0.3 | Classement des postes par famille de métiers, niveau de diplôme et département (règles fixes, sans LLM) | **fait** le 21/12/2026 |
-| v0.4 | Dashboard public | à venir |
+| v0.4 | Site public : offres ouvertes avec leur fiche métier, tendances et répartitions | **site prêt**, mise en ligne par le propriétaire |
 
-Il n'y a pas encore d'interface : pour l'instant, le projet s'utilise en ligne de commande et
-l'archive se lit directement dans ce dépôt (`data/`).
+Le site (`site/`) se lit sur téléphone : offres ouvertes groupées par date de clôture, filtres,
+fiche métier en extrait, puis tendances mois par mois. L'archive complète reste dans ce dépôt
+(`data/`).
 
 ## Fonctionnement
 
@@ -29,7 +30,8 @@ GitHub Actions lance le relevé vers 9 h 17 et 17 h 17 (heure du Bénin). Chaque
 1. télécharge la page de psie.bj (une seule requête, User-Agent qui nomme ce projet) ;
 2. retire les coordonnées des entreprises, puis garde la page dans `data/raw/` ;
 3. lit les offres et met à jour la base `data/psie.sqlite` ;
-4. vérifie qu'aucune coordonnée n'est restée dans les données, puis commite et pousse.
+4. exporte les JSON du site dans `site/data/` ;
+5. vérifie qu'aucune coordonnée n'est restée dans les données, puis commite et pousse.
 
 L'historique git est l'archive : chaque commit est le relevé du moment, sans serveur ni base à payer.
 Si le site change sa page, `reprocess` reconstruit toute la base depuis les pages gardées.
@@ -46,9 +48,25 @@ uv run python -m psie_observatoire run        # un relevé
 uv run python -m psie_observatoire reprocess  # reconstruit la base depuis data/raw/
 uv run python -m psie_observatoire backfill   # importe les anciennes vagues (Wayback Machine)
 uv run python -m psie_observatoire controle   # vérifie qu'aucune coordonnée n'est dans les pages
+uv run python -m psie_observatoire export     # écrit les JSON du site dans site/data/
 uv run pytest
+node --test site/tests/*.test.mjs             # tests de site/js/format.js
 uv run ruff check . && uv run ruff format --check .
 ```
+
+## Site
+
+HTML, CSS et JavaScript sans framework ni dépendance, aucune requête externe. Aperçu local :
+
+```bash
+uv run python -m psie_observatoire export
+python -m http.server -d site 8000            # puis http://localhost:8000
+```
+
+Mise en ligne : un projet Vercel relié à ce dépôt, dossier racine `site`, sans commande de build
+ni framework (`site/vercel.json` fixe les en-têtes). Chaque relevé commite de nouveaux JSON, donc
+redéploie le site. Pour postuler, le site renvoie toujours vers
+[psie.bj/postes-ouverts](https://psie.bj/postes-ouverts).
 
 ## Données
 
