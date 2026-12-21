@@ -1,4 +1,5 @@
-"""Point d'entrée : python -m psie_observatoire run | reprocess | backfill | controle | notifie."""
+"""Point d'entrée : python -m psie_observatoire run | reprocess | backfill | controle | notifie |
+export."""
 
 import argparse
 import os
@@ -9,6 +10,7 @@ from pathlib import Path
 
 from .controle import controler
 from .db import connecter
+from .export import exporter
 from .notifie import TEST, EchecTelegram, envoyer, formater, marquer, offres_a_notifier
 from .parse import ErreurParsing
 from .pipeline import executer, reconstruire
@@ -17,6 +19,7 @@ from .wayback import Refus, importer
 
 BASE = Path("data/psie.sqlite")
 BRUT = Path("data/raw")
+SITE_DATA = Path("site/data")
 CACHE_WAYBACK = Path(".cache/wayback")  # dans le dépôt (ignoré par git), donc sur le même disque
 A_CONTROLER = [BRUT, Path("tests/fixtures")]  # tout ce qui part dans le dépôt public
 
@@ -74,6 +77,7 @@ def main() -> int:
     commande.add_parser("reprocess", help="reconstruit la base depuis data/raw/")
     commande.add_parser("backfill", help="importe les anciennes vagues de la Wayback Machine")
     commande.add_parser("controle", help="vérifie qu'aucune coordonnée n'est publiée")
+    commande.add_parser("export", help="écrit les JSON du site dans site/data/")
     notifie = commande.add_parser("notifie", help="publie les nouvelles offres sur Telegram")
     notifie.add_argument("--dry-run", action="store_true", help="affiche sans envoyer ni marquer")
     notifie.add_argument("--test", action="store_true", help="envoie un message de contrôle")
@@ -81,6 +85,14 @@ def main() -> int:
 
     if args.commande == "notifie":
         return notifier(args.dry_run, args.test)
+
+    if args.commande == "export":
+        compte = exporter(BASE, SITE_DATA, datetime.now(UTC))
+        print(
+            f"{compte['offres']} offre(s) exportée(s) dont {compte['ouvertes']} ouverte(s), "
+            f"{compte['metiers']} fiche(s) métier, dans {SITE_DATA.as_posix()}/."
+        )
+        return 0
 
     if args.commande == "controle":
         problemes = controler(A_CONTROLER)
