@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>À propos · Observatoire PSIE</title>
+    <meta name="description" content="Méthode et limites de l'Observatoire PSIE : relevés deux fois par jour, archive publique, classement par règles fixes. Site indépendant, non officiel.">
+    <meta name="color-scheme" content="light dark">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Observatoire PSIE">
+    <meta property="og:title" content="À propos de l'Observatoire PSIE">
+    <meta property="og:description" content="Comment les offres du PSIE sont relevées, archivées et classées, et ce que ces chiffres ne disent pas.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="module" src="/js/a-propos.js"></script>
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <p class="marque"><a href="/">Observatoire PSIE</a></p>
+      <p class="accroche">Les offres du Programme Spécial d'Insertion dans l'Emploi, relevées deux fois par jour et archivées.</p>
+      <p class="statut">Site indépendant, non officiel</p>
+      <nav aria-label="Pages du site">
+        <ul>
+          <li><a href="/">Offres ouvertes</a></li>
+          <li><a href="/tendances.html">Tendances</a></li>
+          <li><a href="/a-propos.html" aria-current="page">À propos</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="contenu" class="texte">
+      <h1>À propos</h1>
+      <noscript>
+        <p>Sans JavaScript, la date du dernier relevé ne s'affiche pas ; le reste de cette page est complet.</p>
+      </noscript>
+      <p class="chapeau">L'Observatoire PSIE garde la trace des offres d'emploi publiées par le Programme Spécial d'Insertion dans l'Emploi. Il n'est ni géré ni validé par le PSIE.</p>
+
+      <h2>Méthode</h2>
+      <ul>
+        <li>La page publique des postes ouverts de psie.bj est relevée deux fois par jour, vers 9 h 17 et 17 h 17 (heure du Bénin).</li>
+        <li>Chaque page relevée est archivée telle quelle dans un dépôt git public, une fois retirées les coordonnées des entreprises. La base de données et les fichiers de ce site en sont tirés.</li>
+        <li>Les familles de métiers, les niveaux de diplôme et les départements sont attribués par des règles fixes, écrites à la main (codes métier, mots du diplôme, liste des communes). Quand une règle ne suffit pas, la valeur reste « Non précisé ».</li>
+        <li>Les fiches métier ne sont publiées ici qu'en extrait : résumé, compétences et cinq activités principales.</li>
+        <li>Aucun nom ni coordonnée d'entreprise n'est publié.</li>
+      </ul>
+
+      <h2>Limites</h2>
+      <ul>
+        <li>Les données d'avant le 20 décembre 2026 viennent d'archives partielles (Wayback Machine) : des vagues entières peuvent manquer. Les totaux sont des minimums.</li>
+        <li>Le nombre de postes est le nombre approuvé, celui qu'affiche la liste de psie.bj. Il peut être inférieur au nombre demandé par l'entreprise.</li>
+        <li>Une offre peut clôturer entre deux relevés : ce site la retire à son heure de clôture, sans attendre le relevé suivant.</li>
+        <li>En cas de doute, psie.bj fait foi.</li>
+      </ul>
+
+      <h2>Suivre et vérifier</h2>
+      <dl class="details">
+        <div><dt>Dernier relevé</dt><dd data-releve>…</dd></div>
+        <div><dt>Code et données</dt><dd><a href="https://github.com/Leloucher95/psie-observatoire">github.com/Leloucher95/psie-observatoire</a></dd></div>
+        <div><dt>Alertes</dt><dd><a href="https://t.me/psie_offres">Canal Telegram @psie_offres</a></dd></div>
+      </dl>
+      <p class="postuler">Pour postuler, passer par <a href="https://psie.bj/postes-ouverts">psie.bj</a><small>compte PSIE requis pour postuler</small></p>
+    </main>
+    <footer class="pied">
+      <p>Dernier relevé : <span data-releve>…</span>. Pour postuler, passer par <a href="https://psie.bj/postes-ouverts">psie.bj</a>.</p>
+      <p><a href="https://github.com/Leloucher95/psie-observatoire">Code et données</a> · <a href="https://t.me/psie_offres">Canal Telegram</a></p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Offres PSIE ouvertes · Observatoire PSIE</title>
+    <meta name="description" content="Les offres ouvertes du Programme Spécial d'Insertion dans l'Emploi (PSIE, Bénin), avec leur fiche métier et leur date de clôture. Site indépendant, non officiel.">
+    <meta name="color-scheme" content="light dark">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Observatoire PSIE">
+    <meta property="og:title" content="Offres PSIE ouvertes">
+    <meta property="og:description" content="Les offres du Programme Spécial d'Insertion dans l'Emploi, relevées deux fois par jour et archivées.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="module" src="/js/offres.js"></script>
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <p class="marque"><a href="/">Observatoire PSIE</a></p>
+      <p class="accroche">Les offres du Programme Spécial d'Insertion dans l'Emploi, relevées deux fois par jour et archivées.</p>
+      <p class="statut">Site indépendant, non officiel</p>
+      <nav aria-label="Pages du site">
+        <ul>
+          <li><a href="/" aria-current="page">Offres ouvertes</a></li>
+          <li><a href="/tendances.html">Tendances</a></li>
+          <li><a href="/a-propos.html">À propos</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="contenu">
+      <h1>Offres ouvertes</h1>
+      <noscript>
+        <p class="secours">Cette page a besoin de JavaScript pour afficher les offres. Elles restent consultables directement sur <a href="https://psie.bj/postes-ouverts">psie.bj</a>.</p>
+      </noscript>
+      <p id="chargement" class="chargement">Chargement des offres…</p>
+      <dl id="chiffres" class="chiffres" hidden></dl>
+      <details id="filtres" class="filtres" hidden>
+        <summary>Filtrer les offres</summary>
+        <div class="champs">
+          <label>Secteur <select id="secteur"></select></label>
+          <label>Métier <select id="metier"></select></label>
+          <label>Département <select id="departement"></select></label>
+          <label>Niveau de diplôme <select id="niveau"></select></label>
+        </div>
+      </details>
+      <p id="resultat" class="resultat" aria-live="polite"></p>
+      <div id="liste"></div>
+    </main>
+    <footer class="pied">
+      <p>Dernier relevé : <span data-releve>…</span>. Pour postuler, passer par <a href="https://psie.bj/postes-ouverts">psie.bj</a>.</p>
+      <p><a href="https://github.com/Leloucher95/psie-observatoire">Code et données</a> · <a href="https://t.me/psie_offres">Canal Telegram</a></p>
+    </footer>
+  </body>
+</html>

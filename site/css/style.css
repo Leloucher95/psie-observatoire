@@ -1,0 +1,620 @@
+/* Observatoire PSIE : une colonne, papier chaud, encre foncée, un seul accent vert profond.
+   Aucune police externe ; contrastes WCAG AA vérifiés (texte doux 6,6:1 clair, 6,8:1 sombre). */
+
+:root {
+  color-scheme: light dark;
+  --papier: #f8f5ef;
+  --encre: #1c1a17;
+  --doux: #5c574f;
+  --filet: #e2dcd1;
+  --accent: #1e5b3e;
+  --serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --colonne: 45rem;
+  --cible: 2.75rem; /* 44 px */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papier: #171613;
+    --encre: #ece7de;
+    --doux: #a59e92;
+    --filet: #34302a;
+    --accent: #7cc39b;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font: 1rem/1.55 var(--sans);
+  overflow-wrap: break-word;
+}
+
+.entete,
+main,
+.pied {
+  max-width: var(--colonne);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 2.5rem 0 1.5rem;
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+}
+
+h2 {
+  margin: 3rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.evitement {
+  position: absolute;
+  min-height: var(--cible);
+  left: -100vw;
+  top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--papier);
+  border: 1px solid var(--accent);
+}
+
+.evitement:focus {
+  left: 0.5rem;
+}
+
+/* En-tête et navigation */
+
+.entete {
+  padding-top: 2rem;
+}
+
+.entete p {
+  margin: 0;
+}
+
+.marque {
+  font: 600 1.375rem/1.2 var(--serif);
+}
+
+.marque a {
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.accroche {
+  margin-top: 0.5rem !important;
+  max-width: 36rem;
+  color: var(--doux);
+}
+
+.statut {
+  margin-top: 0.25rem !important;
+  color: var(--doux);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--filet);
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  color: var(--doux);
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--encre);
+}
+
+nav a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 0.45em;
+}
+
+/* Chiffres clés */
+
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 1.5rem;
+  margin: 0 0 2rem;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--filet);
+}
+
+.chiffres div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.chiffres dt {
+  color: var(--doux);
+  font-size: 0.875rem;
+}
+
+.chiffres dd {
+  margin: 0;
+  font: 650 2.5rem/1.1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.chargement,
+.resultat,
+.note {
+  color: var(--doux);
+}
+
+.note {
+  max-width: 38rem;
+  font-size: 0.9375rem;
+}
+
+/* Filtres */
+
+.filtres {
+  border-bottom: 1px solid var(--filet);
+}
+
+.filtres summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--cible);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem 1.5rem;
+  padding: 0.5rem 0 1.5rem;
+}
+
+.champs label {
+  display: grid;
+  gap: 0.375rem;
+  color: var(--doux);
+  font-size: 0.875rem;
+}
+
+select {
+  width: 100%;
+  min-height: var(--cible);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--doux);
+  border-radius: 4px;
+  background: var(--papier);
+  color: var(--encre);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.resultat {
+  margin: 1.5rem 0 0;
+  font-size: 0.9375rem;
+}
+
+/* Liste des offres */
+
+.groupe h2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+  margin-top: 2.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--encre);
+}
+
+.compte {
+  color: var(--doux);
+  font: 400 0.875rem var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.offre {
+  border-bottom: 1px solid var(--filet);
+}
+
+.offre summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  padding: 1rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.offre summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron dessiné en CSS : bas fermé, haut ouvert. */
+.offre summary::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0.4rem 0.25rem 0 0;
+  border-right: 2px solid var(--doux);
+  border-bottom: 2px solid var(--doux);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.offre[open] summary::after {
+  transform: translateY(0.25rem) rotate(-135deg);
+}
+
+.poste {
+  grid-column: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.offre summary:hover .poste {
+  color: var(--accent);
+}
+
+.offre[open] .poste {
+  display: block;
+}
+
+.infos {
+  grid-column: 1;
+  color: var(--doux);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.echeance {
+  white-space: nowrap;
+}
+
+.echeance.proche {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.fiche {
+  padding: 0 0 1.75rem;
+  max-width: 40rem;
+}
+
+.fiche .resume {
+  margin-top: 0;
+}
+
+.fiche h3,
+.details dt {
+  margin: 1.25rem 0 0.25rem;
+  color: var(--doux);
+  font: 600 0.8125rem/1.3 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fiche h3 + p,
+.fiche ul {
+  margin: 0;
+}
+
+.fiche ul {
+  padding-left: 1.25rem;
+}
+
+.fiche li + li {
+  margin-top: 0.25rem;
+}
+
+.details {
+  margin: 0;
+}
+
+.details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.postuler {
+  margin: 1.5rem 0 0;
+}
+
+.postuler a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  font-weight: 600;
+}
+
+.postuler small {
+  display: block;
+  color: var(--doux);
+  font-size: 0.8125rem;
+}
+
+.aucune {
+  padding: 2rem 0;
+  color: var(--doux);
+}
+
+/* Aucune offre ouverte, offres closes, message de secours */
+
+.vide,
+.secours {
+  padding: 1.5rem 0 1rem;
+  border-block: 1px solid var(--filet);
+}
+
+.vide h2,
+.secours h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.closes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.closes li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.closes .poste {
+  font-weight: 500;
+}
+
+/* Tendances : barres mensuelles */
+
+.mensuel {
+  margin: 1rem 0 0;
+}
+
+.barres {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  grid-template-rows: 10rem;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--doux);
+}
+
+.barres li {
+  display: flex;
+  align-items: flex-end;
+}
+
+.barres .valeur {
+  display: block;
+  width: 100%;
+  height: max(2px, calc(var(--h) * 100%));
+  background: var(--accent);
+}
+
+/* Archives partielles : hachures horizontales, lisibles même sur une barre de 4 px. */
+.barres .partielle .valeur,
+.echantillon.partielle {
+  background: repeating-linear-gradient(0deg, var(--accent) 0 2px, transparent 2px 4px);
+}
+
+.annees {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  margin-top: 0.375rem;
+  color: var(--doux);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.annees span {
+  grid-row: 1;
+  grid-column: var(--col) / span 6;
+  border-left: 1px solid var(--filet);
+  padding-left: 0.25rem;
+  white-space: nowrap;
+}
+
+.mensuel figcaption {
+  margin-top: 1rem;
+  color: var(--doux);
+  font-size: 0.875rem;
+}
+
+.mensuel figcaption p {
+  margin: 0.75rem 0 0;
+}
+
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.echantillon {
+  display: inline-block;
+  width: 0.75rem;
+  height: 1rem;
+  background: var(--accent);
+}
+
+.echantillon.manquant {
+  background: none;
+  border: 1px solid var(--doux);
+}
+
+/* Tendances : répartitions */
+
+.repartition ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Nom sur toute la largeur, puis le trait et les nombres sur la même ligne. */
+.repartition li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.repartition .nom {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+
+.repartition .nombre {
+  grid-row: 2;
+  grid-column: 2;
+  color: var(--doux);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.repartition .trait {
+  grid-row: 2;
+  grid-column: 1;
+  width: max(2px, calc(var(--w) * 100%));
+  height: 3px;
+  background: var(--accent);
+}
+
+/* Pages de texte */
+
+.texte .chapeau {
+  font-size: 1.125rem;
+}
+
+.texte ul {
+  padding-left: 1.25rem;
+}
+
+.texte li + li {
+  margin-top: 0.5rem;
+}
+
+/* Pied de page */
+
+.pied {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+  border-top: 1px solid var(--filet);
+  color: var(--doux);
+  font-size: 0.875rem;
+}
+
+.pied p {
+  margin: 0 0 0.5rem;
+}
+
+.pied p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
