@@ -20,8 +20,8 @@ diplômes, villes, rythme de publication.
 | v0.4 | Site public : offres ouvertes avec leur fiche métier, tendances et répartitions | **en ligne** : [psie-observatoire-site.vercel.app](https://psie-observatoire-site.vercel.app/) |
 
 Le [site](https://psie-observatoire-site.vercel.app/) (`site/`) se lit sur téléphone : offres
-ouvertes groupées par date de clôture, filtres, fiche métier en extrait, puis tendances mois par
-mois. L'archive complète reste dans ce dépôt (`data/`).
+ouvertes groupées par jour de clôture, recherche et filtres, fiche métier en extrait, puis
+tendances mois par mois. L'archive complète reste dans ce dépôt (`data/`).
 
 ## Fonctionnement
 
@@ -50,13 +50,15 @@ uv run python -m psie_observatoire backfill   # importe les anciennes vagues (Wa
 uv run python -m psie_observatoire controle   # vérifie qu'aucune coordonnée n'est dans les pages
 uv run python -m psie_observatoire export     # écrit les JSON du site dans site/data/
 uv run pytest
-node --test site/tests/*.test.mjs             # tests de site/js/format.js
+node --test site/tests/*.test.mjs             # tests des fonctions pures de site/js
 uv run ruff check . && uv run ruff format --check .
 ```
 
 ## Site
 
-HTML, CSS et JavaScript sans framework ni dépendance, aucune requête externe. Aperçu local :
+HTML, CSS et JavaScript sans framework ni dépendance, aucune requête externe. Couleurs, polices et
+règles d'affichage : [docs/DESIGN.md](docs/DESIGN.md). Les polices Sofia Sans Extra Condensed et
+Public Sans sont sous licence SIL OFL 1.1 (`site/fonts/`). Aperçu local :
 
 ```bash
 uv run python -m psie_observatoire export

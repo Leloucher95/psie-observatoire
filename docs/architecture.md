@@ -156,10 +156,12 @@ UTF-8, saut de ligne final) :
   ouverts.
 
 Le site (`site/`) est statique, sans framework ni dépendance : trois pages, un CSS, des modules ES
-natifs, aucune requête externe. Le navigateur refait le partage ouvertes/closes et le compte à
-rebours avec l'heure réelle, en heure du Bénin (`js/format.js`, testé par `node --test`) : une
-offre clôturée entre deux relevés disparaît à l'ouverture de la page, ou au retour sur l'onglet
-plus de 5 minutes après son chargement (la page se recharge alors). Une clôture sans heure vaut
+natifs, deux polices servies par le site, aucune requête externe. L'apparence suit
+[DESIGN.md](DESIGN.md). Le navigateur refait le partage ouvertes/closes et le compte à
+rebours avec l'heure réelle, en heure du Bénin (`js/format.js` et `js/selection.js`, testés par
+`node --test`) : une offre disparaît à son heure de clôture, même page ouverte, et « demain »
+devient « aujourd'hui » à minuit. Au retour sur l'onglet plus de 5 minutes après le chargement,
+la page se recharge pour reprendre le dernier relevé. Une clôture sans heure vaut
 jusqu'à 23 h 59 ; l'export écrit toujours l'heure. Si un JSON manque, la page
 affiche un message de secours et un lien vers psie.bj. Le seul lien vers PSIE est
 https://psie.bj/postes-ouverts (« Voir et postuler sur psie.bj », compte PSIE requis).
