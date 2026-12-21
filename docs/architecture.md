@@ -186,7 +186,8 @@ arrêt après 3 refus, cache local `.cache/wayback/` : on peut le relancer sans 
   échoue, rien n'est commité et le run reste en échec. Si `export` échoue, un avertissement
   s'affiche, les anciens JSON du site sont gardés et le relevé est archivé quand même. Si le rebase bute sur
   `data/psie.sqlite` ou `site/data/*.json`, la base est reconstruite par `reprocess` et les JSON
-  réexportés avant le push.
+  réexportés avant le push. Pendant ce rebase, un échec d'`export` garde les JSON distants ; un
+  échec de `reprocess` ou de `controle` abandonne le rebase et fait échouer le run.
 - `ci.yml` : formatage, lint (ruff), tests (pytest) et tests de `site/js/format.js`
   (`node --test`) à chaque push sur `main` et à chaque PR.
 

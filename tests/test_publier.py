@@ -30,6 +30,15 @@ ENV = {
 }
 
 
+FAUX_PSIE = """
+import os, runpy, sys
+if sys.argv[1] == os.environ["ECHEC"]:
+    open("site/data/meta.json", "w").write("abîmé")
+    sys.exit(1)
+runpy.run_module("psie_observatoire", run_name="__main__")
+"""
+
+
 def git(dossier: Path, *args: str) -> str:
     resultat = subprocess.run(
         ["git", *args],
@@ -48,17 +57,27 @@ def psie(dossier: Path, *args: str) -> None:
     )
 
 
-def releve(clone: Path, page: str, nom: str) -> subprocess.CompletedProcess:
-    """Ajoute une page brute, reconstruit la base, réexporte, puis lance publier.sh."""
+def releve(clone: Path, page: str, nom: str, echec: str = "") -> subprocess.CompletedProcess:
+    """Ajoute une page brute, reconstruit la base, réexporte, puis lance publier.sh.
+
+    « echec » : la commande psie_observatoire qui échoue dans publier.sh (abîme un JSON avant).
+    """
     shutil.copy(FIXTURES / page, clone / "data" / "raw" / nom)
     psie(clone, "reprocess")
     psie(clone, "export")
+    env = ENV
+    if echec:
+        faux = clone.parent / "faux.py"
+        faux.write_text(FAUX_PSIE, "utf-8")
+        python = Path(sys.executable).as_posix()
+        env = {**ENV, "ECHEC": echec, "PSIE_COMMANDE": f"{python} {faux.as_posix()}"}
     return subprocess.run(
-        [BASH, "scripts/publier.sh"], cwd=clone, env=ENV, capture_output=True, text=True
+        [BASH, "scripts/publier.sh"], cwd=clone, env=env, capture_output=True, text=True
     )
 
 
-def test_conflit_sur_la_base_et_les_json_reconstruit_et_reexporte(tmp_path):
+def deux_clones(tmp_path: Path) -> tuple[Path, Path, Path]:
+    """Faux dépôt distant avec un premier relevé, et deux clones à jour."""
     distant = tmp_path / "distant.git"
     git(tmp_path, "init", "-q", "--bare", "-b", "main", str(distant))
     a = tmp_path / "a"
@@ -76,7 +95,11 @@ def test_conflit_sur_la_base_et_les_json_reconstruit_et_reexporte(tmp_path):
     git(a, "push", "-q", "-u", "origin", "main")
     b = tmp_path / "b"
     git(tmp_path, "clone", "-q", str(distant), str(b))
+    return distant, a, b
 
+
+def test_conflit_sur_la_base_et_les_json_reconstruit_et_reexporte(tmp_path):
+    distant, a, b = deux_clones(tmp_path)
     premier = releve(a, "offres-2026-12-21.html", "2026-12-21-1632.html")
     assert premier.returncode == 0, premier.stdout + premier.stderr
     second = releve(b, "offres-2026-03-17.html", "2026-12-22-0817.html")  # b est en retard
@@ -99,6 +122,35 @@ def test_conflit_sur_la_base_et_les_json_reconstruit_et_reexporte(tmp_path):
         json.loads((c / "site" / "data" / "stats.json").read_text("utf-8"))["total"]["offres"]
         == 26 + 86
     )
+
+
+def test_export_en_echec_pendant_le_rebase_garde_les_json_distants(tmp_path):
+    distant, a, b = deux_clones(tmp_path)
+    assert releve(a, "offres-2026-12-21.html", "2026-12-21-1632.html").returncode == 0
+    json_distants = git(a, "rev-parse", "HEAD:site/data")
+    second = releve(b, "offres-2026-03-17.html", "2026-12-22-0817.html", echec="export")
+    assert second.returncode == 0, second.stdout + second.stderr
+    assert "::warning::Export" in second.stdout
+
+    assert git(distant, "rev-parse", "main:site/data") == json_distants
+    bruts = git(distant, "ls-tree", "--name-only", "main:data/raw").split()
+    assert "2026-12-22-0817.html" in bruts and "2026-12-21-1632.html" in bruts
+    assert git(b, "status", "--porcelain") == ""
+
+
+@pytest.mark.parametrize("echec", ["reprocess", "controle"])
+def test_reprocess_ou_controle_en_echec_abandonne_le_rebase(tmp_path, echec):
+    distant, a, b = deux_clones(tmp_path)
+    assert releve(a, "offres-2026-12-21.html", "2026-12-21-1632.html").returncode == 0
+    avant = git(distant, "rev-parse", "main")
+    second = releve(b, "offres-2026-03-17.html", "2026-12-22-0817.html", echec=echec)
+    assert second.returncode == 1, second.stdout + second.stderr
+    assert "::error::" in second.stdout and "relevé non poussé" in second.stdout
+
+    assert git(distant, "rev-parse", "main") == avant  # rien n'est poussé
+    assert not (b / ".git" / "rebase-merge").exists()
+    assert (b / "data" / "raw" / "2026-12-22-0817.html").exists()  # le commit local reste
+    assert git(b, "status", "--porcelain") == ""
 
 
 def test_autre_conflit_abandonne_le_rebase(tmp_path):
