@@ -16,3 +16,6 @@ data/quarantaine/
 
 # Base temporaire du reprocess
 data/*.tmp
+
+# Secrets locaux (jeton Telegram) : jamais dans le dépôt
+.env

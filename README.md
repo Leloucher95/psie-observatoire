@@ -15,7 +15,7 @@ diplômes, villes, rythme de publication.
 |---|---|---|
 | v0.1 | Relevé, archive HTML brute, base SQLite, cron GitHub Actions, garde-fous sur les données personnelles | **fait**, en production depuis le 20/12/2026 |
 | Historique | Import des anciennes vagues depuis la Wayback Machine (2021 à 2026) | **fait**, données partielles (voir plus bas) |
-| v0.2 | Alertes Telegram des nouvelles offres | à venir |
+| v0.2 | Alertes Telegram des nouvelles offres | **fait**, en service depuis le 21/12/2026 |
 | v0.3 | Classement des postes par famille de métiers (secteur officiel du site, règles, LLM si besoin) | à venir |
 | v0.4 | Dashboard public | à venir |
 
