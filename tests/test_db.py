@@ -15,7 +15,7 @@ def test_migrations_appliquees_une_seule_fois(tmp_path):
         enregistrer(conn, datetime(2026, 12, 20, 8, tzinfo=UTC), 200, "data/raw/x.html", [])
     conn.close()
     conn = connecter(base)  # rouvrir ne recrée rien et ne rejoue aucune migration
-    assert conn.execute("PRAGMA user_version").fetchone()[0] == DERNIERE == 2
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == DERNIERE == 3
     assert conn.execute("SELECT nb_lignes, fichier_brut FROM releve").fetchall() == [
         (0, "data/raw/x.html")
     ]

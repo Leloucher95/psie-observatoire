@@ -38,7 +38,7 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
 | `parse.py` | Lit le JSON Inertia de l'attribut `data-page` (`props.offers`). Liste vide = résultat normal. `expurger` retire les coordonnées des entreprises. |
 | `normalise.py` | `offer_code`, métier, secteur, diplôme, nombre de postes, lieu, dates de publication et de clôture en heure du Bénin ; appelle `classe.py`. |
 | `classe.py` | Famille, niveau de diplôme et département par règles fixes (fonctions pures). |
-| `db.py` | Connexion, migrations numérotées, enregistrement d'un relevé en une transaction. |
+| `db.py` | Connexion, migrations numérotées, enregistrement d'un relevé (offres et fiches métier) en une transaction. |
 | `pipeline.py` | `executer` (relevé du jour, quarantaine des pages illisibles) et `reconstruire` (reprocess). |
 | `controle.py` | Contrôle avant publication, sans jamais citer la valeur trouvée. |
 | `wayback.py` | Import des anciennes vagues (backfill). |
@@ -51,7 +51,8 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
 - Schéma dans `src/psie_observatoire/migrations/NNN_nom.sql`, appliqué au démarrage : chaque
   fichier dont le numéro dépasse `PRAGMA user_version` est exécuté dans une transaction qui met
   aussi `user_version` à jour. La base n'est jamais supprimée ni recréée.
-- Pour changer le schéma : ajouter `002_….sql`, ne jamais modifier une migration déjà publiée.
+- Pour changer le schéma : ajouter un fichier `NNN_….sql`, ne jamais modifier une migration déjà
+  publiée. Migrations : `001_init`, `002_champs_psie`, `003_metiers`.
 - `releve.fichier_brut` contient le chemin du HTML brut, `data/raw/AAAA-MM-JJ-HHMM.html` (UTC).
 - Les dates `premiere_vue` et `derniere_vue` sont en heure du Bénin (UTC+1).
 
@@ -62,6 +63,22 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
 remplacée que si tous les fichiers ont été relus sans erreur ; `notifiee_le` et le cache
 `classification`, qui ne viennent pas du HTML, sont repris de l'ancienne base (et `notifiee_le`
 de `data/notifiees.txt`). La famille, le niveau de diplôme et le département sont recalculés.
+
+## Fiches métier
+
+Chaque offre de psie.bj embarque la fiche de son métier (`work.*`). `normalise.fiche_metier` en
+tire une ligne de la table `metier` (clé `work.id` ; code, nom, code du secteur, métier
+générique, résumé, activités, qualifications, capacités, diplôme) et `offre.metier_id` y
+renvoie. La table est remplie à chaque relevé et par `reprocess`, depuis les pages déjà
+archivées, sans requête supplémentaire. La dernière fiche vue d'un métier remplace la
+précédente.
+
+- Les textes sont gardés entiers. `activites` et `capacites` sont des tableaux JSON : le texte
+  d'origine est découpé sur « ; », ou ligne par ligne pour les quelques fiches sans « ; ».
+- `controle` examine aussi ces textes : il parcourt toutes les chaînes de chaque offre, fiche
+  métier comprise.
+- La structure du site (liste des métiers, fiche de poste, bouton « Postuler ») est décrite
+  dans [decisions/psie-structure.md](decisions/psie-structure.md).
 
 ## Classement
 
@@ -95,7 +112,7 @@ jamais `reprocess` ni `backfill`.
 
 - Message en texte brut : en-tête « 🆕 N nouvelle(s) offre(s) PSIE », offres groupées par
   secteur, une ligne par offre (poste, nombre de postes, lieu, diplôme, clôture, J-n ; un champ
-  absent est omis), lien vers la fiche si 5 offres ou moins, sinon vers `postes-ouverts`, pied
+  absent est omis), lien vers `postes-ouverts` (une offre n'a pas de page publique), pied
   « Projet indépendant, non officiel. ». Jamais le nom de l'entreprise, qui peut être celui
   d'une personne. Une grosse vague est coupée en messages de 4 000 caractères au plus, entre
   deux offres.

@@ -6,6 +6,7 @@ published_at, work.code, work.degree, work.sector.name.
 """
 
 import hashlib
+import json
 import re
 import sys
 from datetime import date, datetime
@@ -63,6 +64,34 @@ def objet(offre: dict, cle: str) -> dict:
     return valeur if isinstance(valeur, dict) else {}
 
 
+def elements(valeur: str | None) -> list[str]:
+    """Liste d'une fiche métier : éléments séparés par « ; », ou par ligne s'il n'y en a pas."""
+    if not valeur:
+        return []
+    morceaux = valeur.split(";") if ";" in valeur else valeur.splitlines()
+    return [propre for m in morceaux if (propre := texte(m))]
+
+
+def fiche_metier(offre: dict) -> dict | None:
+    """Fiche métier (work.*) embarquée dans une offre ; None si elle n'a pas d'identifiant."""
+    metier = objet(offre, "work")
+    nom = texte(metier.get("name"))
+    if not isinstance(metier.get("id"), int) or not nom:
+        return None
+    return {
+        "id": metier["id"],
+        "code": texte(metier.get("code")),
+        "nom": nom,
+        "secteur_code": texte(objet(metier, "sector").get("code")),
+        "occupation": texte(metier.get("occupation")),
+        "resume": texte(metier.get("resume")),
+        "activites": json.dumps(elements(metier.get("activities")), ensure_ascii=False),
+        "qualifications": (metier.get("qualifications") or "").strip() or None,
+        "capacites": json.dumps(elements(metier.get("capacities")), ensure_ascii=False),
+        "diplome": texte(metier.get("degree")),
+    }
+
+
 def normaliser(offre: dict) -> dict:
     metier = objet(offre, "work")
     poste = texte(offre.get("title")) or texte(metier.get("name"))
@@ -77,6 +106,7 @@ def normaliser(offre: dict) -> dict:
         "lieu": lieu(texte(endroit.get("display_name")) or texte(endroit.get("name"))),
         "date_cloture": horodatage(texte(offre.get("expired_at"))),
         "publiee_le": horodatage(texte(offre.get("published_at"))),
+        "metier_id": metier["id"] if isinstance(metier.get("id"), int) else None,
         "metier_code": texte(metier.get("code")),
         "secteur": texte(objet(metier, "sector").get("name")),
     }

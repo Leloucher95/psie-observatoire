@@ -1,3 +1,4 @@
+import json
 import sqlite3
 
 import pytest
@@ -62,6 +63,36 @@ def test_reconstruction_calcule_le_classement_et_garde_notifiee_le(tmp_path, bru
     assert conn.execute(
         "SELECT famille, niveau_diplome, departement, notifiee_le FROM offre"
     ).fetchall() == [("commerce", "BAC", "Atlantique", "2026-12-21")]
+    conn.close()
+
+
+def test_reconstruction_remplit_les_fiches_metier(tmp_path, page_decembre):
+    brut = tmp_path / "raw"
+    brut.mkdir()
+    (brut / "2026-12-21-1632.html").write_text(page_decembre, "utf-8")
+    base = tmp_path / "psie.sqlite"
+    reconstruire(base, brut)
+    with sqlite3.connect(base) as conn:
+        conn.execute("UPDATE offre SET notifiee_le = '2026-12-21T16:31:06+00:00'")
+    conn.close()
+
+    reconstruire(base, brut)
+    conn = sqlite3.connect(base)
+    assert conn.execute("SELECT count(*), count(notifiee_le) FROM offre").fetchone() == (26, 26)
+    assert conn.execute("SELECT count(*) FROM metier").fetchone() == (18,)
+    assert conn.execute(
+        "SELECT count(*) FROM offre o JOIN metier m ON m.id = o.metier_id"
+        " WHERE m.code = o.metier_code"
+    ).fetchone() == (26,)
+    activites, capacites, resume = conn.execute(
+        "SELECT activites, capacites, resume FROM metier WHERE code = 'ENER 4'"
+    ).fetchone()
+    assert (
+        json.loads(activites)[0]
+        == "Concevoir des modèles théoriques (calcul, simulation, modélisation)"
+    )
+    assert "Rigueur" in json.loads(capacites)
+    assert resume.startswith("L’Ingénieur(e) en énergies")
     conn.close()
 
 

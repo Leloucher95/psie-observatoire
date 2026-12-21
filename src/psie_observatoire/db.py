@@ -43,8 +43,12 @@ def enregistrer(
     statut_http: int | None,
     fichier_brut: str,
     offres: list[dict],
+    metiers: list[dict] = (),
 ) -> None:
-    """Ajoute un relevé (même vide) et met à jour les offres vues, en une transaction."""
+    """Ajoute un relevé (même vide), met à jour les offres vues et leurs fiches métier.
+
+    Une seule transaction ; la dernière fiche vue d'un métier remplace la précédente.
+    """
     jour = moment.astimezone(BENIN).date().isoformat()
     with conn:
         conn.execute(
@@ -53,13 +57,20 @@ def enregistrer(
             (moment.isoformat(timespec="seconds"), statut_http, len(offres), fichier_brut),
         )
         conn.executemany(
+            "INSERT OR REPLACE INTO metier (id, code, nom, secteur_code, occupation, resume,"
+            " activites, qualifications, capacites, diplome) VALUES (:id, :code, :nom,"
+            " :secteur_code, :occupation, :resume, :activites, :qualifications, :capacites,"
+            " :diplome)",
+            metiers,
+        )
+        conn.executemany(
             """
             INSERT INTO offre (code, id_psie, poste, diplome_brut, nb_postes, lieu, date_cloture,
-                               publiee_le, metier_code, secteur, famille, niveau_diplome,
-                               departement, premiere_vue, derniere_vue)
+                               publiee_le, metier_code, metier_id, secteur, famille,
+                               niveau_diplome, departement, premiere_vue, derniere_vue)
             VALUES (:code, :id_psie, :poste, :diplome_brut, :nb_postes, :lieu, :date_cloture,
-                    :publiee_le, :metier_code, :secteur, :famille, :niveau_diplome,
-                    :departement, :jour, :jour)
+                    :publiee_le, :metier_code, :metier_id, :secteur, :famille,
+                    :niveau_diplome, :departement, :jour, :jour)
             ON CONFLICT (code) DO UPDATE SET
               id_psie = excluded.id_psie,
               poste = excluded.poste,
@@ -69,6 +80,7 @@ def enregistrer(
               date_cloture = excluded.date_cloture,
               publiee_le = excluded.publiee_le,
               metier_code = excluded.metier_code,
+              metier_id = excluded.metier_id,
               secteur = excluded.secteur,
               famille = excluded.famille,
               niveau_diplome = excluded.niveau_diplome,

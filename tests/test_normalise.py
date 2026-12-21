@@ -1,7 +1,7 @@
 import pytest
 from conftest import OFFRE
 
-from psie_observatoire.normalise import horodatage, lieu, normaliser
+from psie_observatoire.normalise import elements, fiche_metier, horodatage, lieu, normaliser
 from psie_observatoire.parse import ErreurParsing, lire_offres
 
 
@@ -15,6 +15,7 @@ def test_offre_synthetique():
         "lieu": "Abomey-Calavi",
         "date_cloture": "2026-12-26T17:30+01:00",
         "publiee_le": "2026-12-22T09:00+01:00",
+        "metier_id": 7,
         "metier_code": "COM 01",
         "secteur": "Commerce et distribution",
         "famille": "commerce",
@@ -33,6 +34,7 @@ def test_vraie_offre(page_offres):
         "lieu": "Parakou, 1er arrondissement",
         "date_cloture": "2026-03-20T17:30+01:00",
         "publiee_le": "2026-03-16T01:09+01:00",
+        "metier_id": 512,
         "metier_code": "GCTP 04",
         "secteur": "Génie Civil et Travaux Publics",
         "famille": "BTP",
@@ -92,3 +94,45 @@ def test_code_absent_donne_une_empreinte_stable():
 def test_poste_absent():
     with pytest.raises(ErreurParsing, match="intitulé"):
         normaliser({"offer_code": "X", "work": None})
+
+
+def test_fiche_metier():
+    assert fiche_metier(OFFRE) == {
+        "id": 7,
+        "code": "COM 01",
+        "nom": "Agent commercial",
+        "secteur_code": "ACOM",
+        "occupation": "Métier Technicien en action commerciale",
+        "resume": "Vend les produits de l'entreprise.",
+        "activites": '["Prospecter des clients", "Présenter les produits"]',
+        "qualifications": "Techniques de vente\n;Négociation",
+        "capacites": '["Rigueur", "Sens du contact"]',
+        "diplome": "BAC",
+    }
+    assert fiche_metier({**OFFRE, "work": None}) is None
+    assert fiche_metier({**OFFRE, "work": {"name": "Sans identifiant"}}) is None
+
+
+@pytest.mark.parametrize(
+    ("texte", "attendu"),
+    [
+        (
+            "Rigueur ;Sens du travail en équipe;Flexible",
+            ["Rigueur", "Sens du travail en équipe", "Flexible"],
+        ),
+        ("Planifier\n;Contrôler la\nréception\n;", ["Planifier", "Contrôler la réception"]),
+        ("Rigueur\nMéthode\n", ["Rigueur", "Méthode"]),  # quelques fiches n'ont pas de « ; »
+        ("Autonomie", ["Autonomie"]),
+        (None, []),
+    ],
+)
+def test_elements(texte, attendu):
+    assert elements(texte) == attendu
+
+
+def test_metiers_de_la_vraie_page_de_decembre(page_decembre):
+    brutes = lire_offres(page_decembre)
+    metiers = {m["id"]: m for o in brutes if (m := fiche_metier(o))}
+    assert (len(brutes), len(metiers)) == (26, 18)
+    assert all(m["nom"] and m["code"] and m["secteur_code"] for m in metiers.values())
+    assert all(normaliser(o)["metier_id"] in metiers for o in brutes)

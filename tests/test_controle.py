@@ -24,6 +24,18 @@ def test_page_non_expurgee_refusee_sans_citer_les_valeurs():
     assert not any("exemple.bj" in p or "97 12" in p for p in problemes)
 
 
+def test_coordonnees_dans_la_fiche_metier_refusees_sans_les_citer():
+    metier = {**OFFRE["work"], "activities": "Écrire à rh@exemple.bj\n;Appeler le 97 12 34 56"}
+    offre = {**OFFRE, "work": metier, "company": {"id": 9, "name": "Exemple SARL"}}
+    problemes = controler_page(page_avec([offre]), "x.html")
+    assert problemes == [
+        "x.html : offre 0, adresse e-mail",
+        "x.html : offre 0, numéro de téléphone",
+    ]
+    assert not any("exemple.bj" in p or "97 12" in p for p in problemes)
+    assert controler_page(expurger(page_avec([offre])), "x.html") == []
+
+
 def test_numero_dans_le_sigle_refuse():
     offre = {**OFFRE, "company": {"id": 1, "code": "E124447", "sigle": "SIGLE 97123456"}}
     assert controler_page(page_avec([offre]), "x.html") == [

@@ -6,14 +6,16 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from .db import connecter, enregistrer
-from .normalise import normaliser
+from .normalise import fiche_metier, normaliser
 from .notifie import notifiees
 from .parse import ErreurParsing, expurger, lire_offres
 from .scrape import sauver_brut, telecharger
 
 
-def offres_de(html: str) -> list[dict]:
-    return [normaliser(o) for o in lire_offres(html)]
+def offres_de(html: str) -> tuple[list[dict], list[dict]]:
+    """Offres normalisées et fiches métier (une par offre qui en porte une) d'une page."""
+    brutes = lire_offres(html)
+    return [normaliser(o) for o in brutes], [m for o in brutes if (m := fiche_metier(o))]
 
 
 def executer(base: Path, dossier_brut: Path, quarantaine: Path | None = None) -> int:
@@ -26,7 +28,7 @@ def executer(base: Path, dossier_brut: Path, quarantaine: Path | None = None) ->
     statut, corps = telecharger()
     page = expurger(corps.decode("utf-8", "replace"))
     try:
-        offres = offres_de(page)
+        offres, metiers = offres_de(page)
     except ErreurParsing as e:
         dossier = quarantaine or dossier_brut.parent / "quarantaine"
         chemin = sauver_brut(page.encode("utf-8"), dossier, moment)
@@ -34,7 +36,7 @@ def executer(base: Path, dossier_brut: Path, quarantaine: Path | None = None) ->
     fichier = sauver_brut(page.encode("utf-8"), dossier_brut, moment)
     print(f"HTML brut : {fichier.as_posix()}")
     with closing(connecter(base)) as conn:
-        enregistrer(conn, moment, statut, fichier.as_posix(), offres)
+        enregistrer(conn, moment, statut, fichier.as_posix(), offres, metiers)
     return len(offres)
 
 
@@ -58,7 +60,7 @@ def reconstruire(base: Path, dossier_brut: Path) -> int:
                 moment = datetime.strptime(fichier.stem, "%Y-%m-%d-%H%M").replace(tzinfo=UTC)
                 html = fichier.read_text("utf-8", "replace")
                 # Seules les réponses 200 sont gardées en brut.
-                enregistrer(conn, moment, 200, fichier.as_posix(), offres_de(html))
+                enregistrer(conn, moment, 200, fichier.as_posix(), *offres_de(html))
             if base.exists():
                 connecter(base).close()  # met l'ancienne base au même schéma
                 conn.execute("ATTACH DATABASE ? AS ancienne", (str(base),))

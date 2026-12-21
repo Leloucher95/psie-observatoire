@@ -24,10 +24,16 @@ OFFRE = {
     "expired_at": "2026-12-26T16:30:00.000000Z",
     "location": {"display_name": "Abomey Calavi ", "name": "abomey-calavi"},
     "work": {
+        "id": 7,
         "code": "COM 01",
         "name": "Agent  commercial",
+        "occupation": "Métier Technicien en action commerciale",
+        "resume": "Vend les produits de l'entreprise.",
+        "qualifications": "Techniques de vente\n;Négociation",
+        "activities": "Prospecter des clients\n;Présenter les produits\n;",
+        "capacities": "Rigueur ;Sens du contact",
         "degree": "BAC",
-        "sector": {"name": "Commerce et distribution"},
+        "sector": {"code": "ACOM", "name": "Commerce et distribution"},
     },
     "company": {
         "id": 9,
@@ -47,3 +53,9 @@ def page_vide() -> str:
 def page_offres() -> str:
     """Vraie page du 17/03/2026 (Wayback Machine), 86 offres, coordonnées des entreprises ôtées."""
     return (FIXTURES / "offres-2026-03-17.html").read_text("utf-8")
+
+
+@pytest.fixture
+def page_decembre() -> str:
+    """Vraie page du 21/12/2026 (relevé de 16:32 UTC), 26 offres pour 18 métiers, expurgée."""
+    return (FIXTURES / "offres-2026-12-21.html").read_text("utf-8")

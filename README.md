@@ -59,7 +59,8 @@ uv run ruff check . && uv run ruff format --check .
 > 20/12/2026.
 
 - **Contenu** : pour chaque offre, le poste, le code métier et le secteur, le diplôme, le nombre de
-  postes, le lieu, la date de publication et la date de clôture, avec un lien vers la page de l'offre.
+  postes, le lieu, la date de publication et la date de clôture, ainsi que la fiche de son métier
+  (résumé, activités, qualifications, capacités).
 - **Données personnelles** : la page de psie.bj contient dans son code source la fiche complète des
   entreprises (e-mail, téléphone, adresse, numéros d'identification), alors qu'elle n'en affiche qu'une
   partie. Ces coordonnées sont retirées **avant** tout archivage ; seuls l'identifiant, le code, le nom,
