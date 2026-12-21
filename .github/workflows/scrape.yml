@@ -54,4 +54,5 @@ jobs:
       # Si ce push échoue, les offres repartiront au relevé suivant : doublon possible, accepté.
       - name: Commiter les notifications
         continue-on-error: true # les données du relevé sont déjà poussées
-        run: bash scripts/publier.sh "data: notifications du $(date -u +'%Y-%m-%d %H:%M') UTC"
+        run: |
+          bash scripts/publier.sh "data: notifications du $(date -u +'%Y-%m-%d %H:%M') UTC"
