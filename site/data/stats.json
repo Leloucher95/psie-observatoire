@@ -1,0 +1,506 @@
+{
+ "par_commune": [
+  {
+   "nom": "Cotonou",
+   "offres": 753,
+   "postes": 1025
+  },
+  {
+   "nom": "Abomey-Calavi",
+   "offres": 291,
+   "postes": 422
+  },
+  {
+   "nom": "Parakou",
+   "offres": 58,
+   "postes": 76
+  },
+  {
+   "nom": "Godomey",
+   "offres": 30,
+   "postes": 41
+  },
+  {
+   "nom": "Porto-Novo",
+   "offres": 26,
+   "postes": 40
+  },
+  {
+   "nom": "Bohicon II",
+   "offres": 24,
+   "postes": 31
+  },
+  {
+   "nom": "Glo-Djigbé",
+   "offres": 23,
+   "postes": 283
+  },
+  {
+   "nom": "Allada",
+   "offres": 15,
+   "postes": 29
+  },
+  {
+   "nom": "Bohicon I",
+   "offres": 14,
+   "postes": 19
+  },
+  {
+   "nom": "Grand-Popo",
+   "offres": 13,
+   "postes": 18
+  },
+  {
+   "nom": "Sèmè-Kpodji",
+   "offres": 13,
+   "postes": 17
+  },
+  {
+   "nom": "Djougou I",
+   "offres": 9,
+   "postes": 9
+  },
+  {
+   "nom": "Dassa I",
+   "offres": 8,
+   "postes": 34
+  },
+  {
+   "nom": "Agblangandan",
+   "offres": 7,
+   "postes": 8
+  },
+  {
+   "nom": "Natitingou III",
+   "offres": 7,
+   "postes": 12
+  }
+ ],
+ "par_departement": [
+  {
+   "nom": "Littoral",
+   "offres": 753,
+   "postes": 1025
+  },
+  {
+   "nom": "Atlantique",
+   "offres": 415,
+   "postes": 843
+  },
+  {
+   "nom": "Borgou",
+   "offres": 70,
+   "postes": 95
+  },
+  {
+   "nom": "Ouémé",
+   "offres": 67,
+   "postes": 93
+  },
+  {
+   "nom": "Zou",
+   "offres": 61,
+   "postes": 87
+  },
+  {
+   "nom": "Mono",
+   "offres": 25,
+   "postes": 38
+  },
+  {
+   "nom": "Collines",
+   "offres": 16,
+   "postes": 45
+  },
+  {
+   "nom": "Atacora",
+   "offres": 13,
+   "postes": 19
+  },
+  {
+   "nom": "Donga",
+   "offres": 12,
+   "postes": 12
+  },
+  {
+   "nom": "Non précisé",
+   "offres": 11,
+   "postes": 17
+  },
+  {
+   "nom": "Couffo",
+   "offres": 9,
+   "postes": 19
+  },
+  {
+   "nom": "Plateau",
+   "offres": 9,
+   "postes": 11
+  },
+  {
+   "nom": "Alibori",
+   "offres": 4,
+   "postes": 7
+  }
+ ],
+ "par_famille": [
+  {
+   "nom": "commerce",
+   "offres": 423,
+   "postes": 615
+  },
+  {
+   "nom": "informatique",
+   "offres": 236,
+   "postes": 341
+  },
+  {
+   "nom": "comptabilité-gestion",
+   "offres": 165,
+   "postes": 211
+  },
+  {
+   "nom": "secrétariat",
+   "offres": 163,
+   "postes": 184
+  },
+  {
+   "nom": "BTP",
+   "offres": 107,
+   "postes": 149
+  },
+  {
+   "nom": "administration",
+   "offres": 84,
+   "postes": 92
+  },
+  {
+   "nom": "agro-industrie",
+   "offres": 57,
+   "postes": 114
+  },
+  {
+   "nom": "économie-statistiques",
+   "offres": 47,
+   "postes": 57
+  },
+  {
+   "nom": "hôtellerie-tourisme",
+   "offres": 42,
+   "postes": 68
+  },
+  {
+   "nom": "industrie",
+   "offres": 36,
+   "postes": 299
+  },
+  {
+   "nom": "hygiène-assainissement",
+   "offres": 32,
+   "postes": 38
+  },
+  {
+   "nom": "énergie",
+   "offres": 32,
+   "postes": 65
+  },
+  {
+   "nom": "logistique",
+   "offres": 29,
+   "postes": 61
+  },
+  {
+   "nom": "banque-finance",
+   "offres": 10,
+   "postes": 12
+  },
+  {
+   "nom": "entrepreneuriat",
+   "offres": 1,
+   "postes": 4
+  },
+  {
+   "nom": "environnement-santé",
+   "offres": 1,
+   "postes": 1
+  }
+ ],
+ "par_metier": [
+  {
+   "nom": "Chargé de prospection commerciale",
+   "offres": 331,
+   "postes": 484
+  },
+  {
+   "nom": "Technicien(ne)/ Technicienne d'exploitation informatique Technicien(ne)/ Technicienne système informatique",
+   "offres": 145,
+   "postes": 215
+  },
+  {
+   "nom": "Secrétaire de direction",
+   "offres": 107,
+   "postes": 117
+  },
+  {
+   "nom": "Superviseur d’opérations comptables et financières",
+   "offres": 81,
+   "postes": 116
+  },
+  {
+   "nom": "Ingénieur(e) / Ingénieur(e)e d'études BTP",
+   "offres": 73,
+   "postes": 93
+  },
+  {
+   "nom": "Secrétaire polyvalent / polyvalente",
+   "offres": 55,
+   "postes": 57
+  },
+  {
+   "nom": "Développeur",
+   "offres": 46,
+   "postes": 58
+  },
+  {
+   "nom": "Agent / Agente spécialisé de production/fabrication en industrie alimentaire",
+   "offres": 38,
+   "postes": 92
+  },
+  {
+   "nom": "Assistant commercial / Assistante commerciale",
+   "offres": 37,
+   "postes": 60
+  },
+  {
+   "nom": "Responsable administratif, comptable et financier / Responsable administrative, comptable et financière",
+   "offres": 37,
+   "postes": 41
+  },
+  {
+   "nom": "Chef cellule juridique",
+   "offres": 35,
+   "postes": 39
+  },
+  {
+   "nom": "Assistant Comptable d'entreprise",
+   "offres": 34,
+   "postes": 40
+  },
+  {
+   "nom": "Chargé d’opérations administratives et juridiques",
+   "offres": 30,
+   "postes": 32
+  },
+  {
+   "nom": "Collaborateur commercial / Collaboratrice commerciale",
+   "offres": 29,
+   "postes": 44
+  },
+  {
+   "nom": "Technicien(ne)en Hôtellerie-restauration et tourisme",
+   "offres": 28,
+   "postes": 50
+  }
+ ],
+ "par_mois": [
+  {
+   "fiable": false,
+   "mois": "2021-08",
+   "offres": 43,
+   "postes": 51
+  },
+  {
+   "fiable": false,
+   "mois": "2023-01",
+   "offres": 61,
+   "postes": 80
+  },
+  {
+   "fiable": false,
+   "mois": "2023-02",
+   "offres": 59,
+   "postes": 99
+  },
+  {
+   "fiable": false,
+   "mois": "2023-05",
+   "offres": 48,
+   "postes": 68
+  },
+  {
+   "fiable": false,
+   "mois": "2023-06",
+   "offres": 52,
+   "postes": 68
+  },
+  {
+   "fiable": false,
+   "mois": "2024-02",
+   "offres": 32,
+   "postes": 64
+  },
+  {
+   "fiable": false,
+   "mois": "2024-05",
+   "offres": 26,
+   "postes": 163
+  },
+  {
+   "fiable": false,
+   "mois": "2024-06",
+   "offres": 56,
+   "postes": 165
+  },
+  {
+   "fiable": false,
+   "mois": "2024-07",
+   "offres": 66,
+   "postes": 89
+  },
+  {
+   "fiable": false,
+   "mois": "2024-08",
+   "offres": 23,
+   "postes": 30
+  },
+  {
+   "fiable": false,
+   "mois": "2024-09",
+   "offres": 74,
+   "postes": 98
+  },
+  {
+   "fiable": false,
+   "mois": "2024-10",
+   "offres": 1,
+   "postes": 2
+  },
+  {
+   "fiable": false,
+   "mois": "2024-11",
+   "offres": 28,
+   "postes": 61
+  },
+  {
+   "fiable": false,
+   "mois": "2024-12",
+   "offres": 61,
+   "postes": 101
+  },
+  {
+   "fiable": false,
+   "mois": "2025-01",
+   "offres": 54,
+   "postes": 77
+  },
+  {
+   "fiable": false,
+   "mois": "2025-05",
+   "offres": 39,
+   "postes": 49
+  },
+  {
+   "fiable": false,
+   "mois": "2025-06",
+   "offres": 38,
+   "postes": 50
+  },
+  {
+   "fiable": false,
+   "mois": "2025-07",
+   "offres": 139,
+   "postes": 221
+  },
+  {
+   "fiable": false,
+   "mois": "2025-09",
+   "offres": 239,
+   "postes": 300
+  },
+  {
+   "fiable": false,
+   "mois": "2025-11",
+   "offres": 49,
+   "postes": 82
+  },
+  {
+   "fiable": false,
+   "mois": "2026-01",
+   "offres": 41,
+   "postes": 56
+  },
+  {
+   "fiable": false,
+   "mois": "2026-02",
+   "offres": 40,
+   "postes": 57
+  },
+  {
+   "fiable": false,
+   "mois": "2026-03",
+   "offres": 86,
+   "postes": 113
+  },
+  {
+   "fiable": false,
+   "mois": "2026-04",
+   "offres": 30,
+   "postes": 40
+  },
+  {
+   "fiable": false,
+   "mois": "2026-05",
+   "offres": 49,
+   "postes": 91
+  },
+  {
+   "fiable": false,
+   "mois": "2026-08",
+   "offres": 4,
+   "postes": 8
+  },
+  {
+   "fiable": false,
+   "mois": "2026-09",
+   "offres": 1,
+   "postes": 1
+  },
+  {
+   "fiable": true,
+   "mois": "2026-12",
+   "offres": 26,
+   "postes": 27
+  }
+ ],
+ "par_niveau": [
+  {
+   "nom": "BAC+3",
+   "offres": 602,
+   "postes": 867
+  },
+  {
+   "nom": "BAC+2",
+   "offres": 341,
+   "postes": 474
+  },
+  {
+   "nom": "BAC",
+   "offres": 238,
+   "postes": 637
+  },
+  {
+   "nom": "BAC+5",
+   "offres": 229,
+   "postes": 266
+  },
+  {
+   "nom": "BAC+4",
+   "offres": 55,
+   "postes": 67
+  }
+ ],
+ "total": {
+  "offres": 1465,
+  "postes": 2311
+ }
+}
