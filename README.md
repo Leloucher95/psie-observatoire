@@ -17,11 +17,11 @@ diplômes, villes, rythme de publication.
 | Historique | Import des anciennes vagues depuis la Wayback Machine (2021 à 2026) | **fait**, données partielles (voir plus bas) |
 | v0.2 | Alertes Telegram des nouvelles offres | **fait**, en service depuis le 21/12/2026 |
 | v0.3 | Classement des postes par famille de métiers, niveau de diplôme et département (règles fixes, sans LLM) | **fait** le 21/12/2026 |
-| v0.4 | Site public : offres ouvertes avec leur fiche métier, tendances et répartitions | **site prêt**, mise en ligne par le propriétaire |
+| v0.4 | Site public : offres ouvertes avec leur fiche métier, tendances et répartitions | **en ligne** : [psie-observatoire-site.vercel.app](https://psie-observatoire-site.vercel.app/) |
 
-Le site (`site/`) se lit sur téléphone : offres ouvertes groupées par date de clôture, filtres,
-fiche métier en extrait, puis tendances mois par mois. L'archive complète reste dans ce dépôt
-(`data/`).
+Le [site](https://psie-observatoire-site.vercel.app/) (`site/`) se lit sur téléphone : offres
+ouvertes groupées par date de clôture, filtres, fiche métier en extrait, puis tendances mois par
+mois. L'archive complète reste dans ce dépôt (`data/`).
 
 ## Fonctionnement
 
