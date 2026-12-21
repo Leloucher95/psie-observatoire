@@ -1,4 +1,4 @@
-// Tests des fonctions pures de js/format.js : node --test site/tests/
+// Tests des fonctions pures de js/format.js : node --test site/tests/*.test.mjs
 import assert from "node:assert/strict";
 import { test } from "node:test";
 

@@ -206,13 +206,8 @@ function afficherAucune(offres, meta) {
         `${vague} Prochain relevé prévu ${moment(prochainReleve(maintenant), maintenant)} `,
         "(heure du Bénin).",
       ),
-      el(
-        "p",
-        {},
-        "Pour être prévenu de la prochaine vague, suivez le canal Telegram ",
-        el("a", { href: TELEGRAM }, "@psie_offres"),
-        ".",
-      ),
+      el("p", {}, "Pour être prévenu de la prochaine vague :"),
+      el("p", { class: "postuler" }, el("a", { href: TELEGRAM }, "Suivre le canal Telegram @psie_offres →")),
     ),
     closes.length
       ? el(
@@ -235,6 +230,12 @@ function afficherAucune(offres, meta) {
       : null,
   );
 }
+
+// Onglet retrouvé plus de 5 min après le chargement (téléphone) : on recharge, pour que les offres
+// clôturées entre-temps disparaissent.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && Date.now() - maintenant > 5 * 60 * 1000) location.reload();
+});
 
 try {
   const [{ offres }, metiers, meta] = await Promise.all([

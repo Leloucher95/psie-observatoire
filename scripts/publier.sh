@@ -26,6 +26,7 @@ if ! git pull --rebase; then
   git checkout --ours -- $conflits
   $psie reprocess
   $psie export
+  $psie controle
   git add data/psie.sqlite site/data
   GIT_EDITOR=true git rebase --continue
 fi

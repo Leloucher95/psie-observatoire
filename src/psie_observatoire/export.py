@@ -12,6 +12,7 @@ from contextlib import closing
 from datetime import datetime
 from pathlib import Path
 
+from . import BENIN
 from .db import connecter
 
 DEBUT_RELEVES_DIRECTS = "2026-12-20"  # avant : vagues retrouvées sur la Wayback Machine, partielles
@@ -25,6 +26,12 @@ OFFRE = """SELECT code, poste, metier_id, metier_code, famille, secteur,
     niveau_diplome AS niveau, diplome_brut AS diplome, nb_postes AS postes, lieu, departement,
     publiee_le, date_cloture AS cloture_le
     FROM offre WHERE date_cloture IS NOT NULL"""
+
+
+def cloture(valeur: str) -> datetime:
+    """Une date seule (sans heure) vaut jusqu'à 23 h 59 au Bénin, comme dans notifie."""
+    moment = datetime.fromisoformat(valeur)
+    return moment if moment.tzinfo else moment.replace(hour=23, minute=59, tzinfo=BENIN)
 
 
 def ecrire(dossier: Path, nom: str, donnees) -> None:
@@ -108,12 +115,12 @@ def exporter(base: Path, sortie: Path, maintenant: datetime) -> dict[str, int]:
     """Écrit offres.json, metiers.json, stats.json et meta.json dans sortie."""
     with closing(connecter(base)) as conn:
         conn.row_factory = sqlite3.Row
-        offres = sorted(
-            (dict(r) for r in conn.execute(OFFRE)),
-            key=lambda o: (datetime.fromisoformat(o["cloture_le"]), o["code"]),
-        )
-        ouvertes = [o for o in offres if datetime.fromisoformat(o["cloture_le"]) > maintenant]
-        closes = [o for o in offres if datetime.fromisoformat(o["cloture_le"]) <= maintenant]
+        offres = [dict(r) for r in conn.execute(OFFRE)]
+        for o in offres:  # heure toujours explicite : le navigateur la lit sans ambiguïté
+            o["cloture_le"] = cloture(o["cloture_le"]).isoformat(timespec="minutes")
+        offres.sort(key=lambda o: (cloture(o["cloture_le"]), o["code"]))
+        ouvertes = [o for o in offres if cloture(o["cloture_le"]) > maintenant]
+        closes = [o for o in offres if cloture(o["cloture_le"]) <= maintenant]
         exportees = closes[-NB_CLOSES:] + ouvertes
         metiers = {}
         for i in sorted({o["metier_id"] for o in exportees if o["metier_id"] is not None}):

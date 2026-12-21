@@ -25,12 +25,12 @@ export function secours() {
     "section",
     { class: "secours", role: "alert" },
     el("h2", {}, "Les données n'ont pas pu être chargées"),
+    el("p", {}, "Réessayez dans un instant. Les offres restent consultables directement sur psie.bj."),
     el(
       "p",
-      {},
-      "Réessayez dans un instant. Les offres restent consultables directement sur ",
-      el("a", { href: PSIE }, "psie.bj"),
-      ".",
+      { class: "postuler" },
+      el("a", { href: PSIE }, "Voir et postuler sur psie.bj →"),
+      el("small", {}, "compte PSIE requis pour postuler"),
     ),
   );
   const chargement = document.getElementById("chargement");

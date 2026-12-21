@@ -118,7 +118,7 @@ h2 {
 /* En-tête et navigation */
 
 .entete {
-  padding-top: 2rem;
+  padding-top: 1.5rem;
 }
 
 .entete p {
@@ -130,6 +130,9 @@ h2 {
 }
 
 .marque a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
   color: var(--encre);
   text-decoration: none;
 }
@@ -185,6 +188,17 @@ nav a[aria-current="page"] {
   margin: 0 0 2rem;
   padding: 1.5rem 0;
   border-block: 1px solid var(--filet);
+}
+
+/* Sur téléphone, la prochaine clôture (« aujourd'hui ») prend toute la ligne : pas de mot coupé. */
+@media (max-width: 30rem) {
+  .chiffres {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .chiffres div:nth-child(3) {
+    grid-column: 1 / -1;
+  }
 }
 
 .chiffres div {
@@ -390,6 +404,12 @@ select {
 .details dd {
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+.details dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
 }
 
 .postuler {
@@ -604,7 +624,7 @@ select {
   margin: 0 0 0.5rem;
 }
 
-.pied p:last-child a {
+.pied a {
   display: inline-flex;
   align-items: center;
   min-height: var(--cible);

@@ -13,8 +13,9 @@ psie.bj ──► scrape ──► expurger ──► parse ──► normalise 
                         fiche entreprise)
 ```
 
-Avant tout commit, `controle` revérifie `data/raw/`, `tests/fixtures/` et les JSON du site
-(`site/data/`) : ni e-mail, ni téléphone, ni champ d'entreprise hors de la liste blanche.
+Avant tout commit, `controle` revérifie `data/raw/` et `tests/fixtures/` (ni e-mail, ni
+téléphone, ni champ d'entreprise hors de la liste blanche) ainsi que les JSON du site
+(`site/data/`, lisibles, ni e-mail ni téléphone).
 
 ### Données personnelles
 
@@ -157,7 +158,9 @@ UTF-8, saut de ligne final) :
 Le site (`site/`) est statique, sans framework ni dépendance : trois pages, un CSS, des modules ES
 natifs, aucune requête externe. Le navigateur refait le partage ouvertes/closes et le compte à
 rebours avec l'heure réelle, en heure du Bénin (`js/format.js`, testé par `node --test`) : une
-offre clôturée entre deux relevés disparaît à son heure de clôture. Si un JSON manque, la page
+offre clôturée entre deux relevés disparaît à l'ouverture de la page, ou au retour sur l'onglet
+plus de 5 minutes après son chargement (la page se recharge alors). Une clôture sans heure vaut
+jusqu'à 23 h 59 ; l'export écrit toujours l'heure. Si un JSON manque, la page
 affiche un message de secours et un lien vers psie.bj. Le seul lien vers PSIE est
 https://psie.bj/postes-ouverts (« Voir et postuler sur psie.bj », compte PSIE requis).
 

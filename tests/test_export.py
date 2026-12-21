@@ -239,3 +239,13 @@ def test_base_vide(tmp_path):
         "nb_ouvertes": 0,
         "postes_ouverts": 0,
     }
+
+
+def test_cloture_sans_heure_ouverte_jusqu_au_soir(tmp_path):
+    base = base_avec(tmp_path, [offre("AUJOURDHUI", "2026-12-21"), offre("HIER", "2026-12-20")])
+    sortie, compte = exporte(tmp_path, base)  # 19 h au Bénin le 21
+    assert compte["ouvertes"] == 1
+    assert [(o["code"], o["cloture_le"]) for o in lire(sortie, "offres")["offres"]] == [
+        ("HIER", "2026-12-20T23:59+01:00"),
+        ("AUJOURDHUI", "2026-12-21T23:59+01:00"),  # heure explicite : le navigateur lit bien
+    ]
