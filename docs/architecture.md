@@ -41,8 +41,9 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
 | `pipeline.py` | `executer` (relevé du jour, quarantaine des pages illisibles) et `reconstruire` (reprocess). |
 | `controle.py` | Contrôle avant publication, sans jamais citer la valeur trouvée. |
 | `wayback.py` | Import des anciennes vagues (backfill). |
-| `__main__.py` | `python -m psie_observatoire run`, `reprocess`, `backfill` ou `controle`. |
-| `scripts/publier.sh` | Commit et push du relevé ; reconstruit la base en cas de conflit sur `data/psie.sqlite`. |
+| `notifie.py` | Alertes Telegram des nouvelles offres ouvertes (v0.2). |
+| `__main__.py` | `python -m psie_observatoire run`, `reprocess`, `backfill`, `controle` ou `notifie`. |
+| `scripts/publier.sh` | Commit et push de `data/` (message en argument facultatif) ; reconstruit la base en cas de conflit sur `data/psie.sqlite`. |
 
 ## Base de données
 
@@ -60,6 +61,35 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
 remplacée que si tous les fichiers ont été relus sans erreur ; les colonnes qui ne viennent pas
 du HTML (notification, famille, cache LLM) sont reprises de l'ancienne base.
 
+## Notifie (alertes Telegram)
+
+`python -m psie_observatoire notifie` publie sur un canal Telegram public les offres à notifier :
+jamais notifiées (`notifiee_le` vide et code absent de `data/notifiees.txt`), vues le jour (heure
+du Bénin) du dernier relevé, et dont la clôture est à venir. Les offres importées de la Wayback
+Machine sont closes : elles ne sont jamais notifiées. Seul `scrape.yml` appelle cette commande,
+jamais `reprocess` ni `backfill`.
+
+- Message en texte brut : en-tête « 🆕 N nouvelle(s) offre(s) PSIE », offres groupées par
+  secteur, une ligne par offre (poste, nombre de postes, lieu, diplôme, clôture, J-n ; un champ
+  absent est omis), lien vers la fiche si 5 offres ou moins, sinon vers `postes-ouverts`, pied
+  « Projet indépendant, non officiel. ». Jamais le nom de l'entreprise, qui peut être celui
+  d'une personne. Une grosse vague est coupée en messages de 4 000 caractères au plus, entre
+  deux offres.
+- **Au moins une fois** : une offre n'est marquée qu'après l'envoi réussi du message qui la
+  contient. Si un envoi échoue en route, seules les offres des messages déjà partis sont
+  marquées ; les autres repartent au relevé suivant. Un doublon rare (push refusé après un
+  envoi, par exemple) vaut mieux qu'une offre manquée.
+- `data/notifiees.txt` : une ligne « code<TAB>date ISO » par offre notifiée, en ajout seul et
+  fusionné par `merge=union` (`.gitattributes`). Il survit à une reconstruction de la base :
+  `reprocess` reprend `notifiee_le` de l'ancienne base puis de ce fichier.
+- Secrets `TELEGRAM_BOT_TOKEN` et `TELEGRAM_CHAT_ID` en variables d'environnement. Absents :
+  avertissement, rien n'est envoyé, code 0. Un échec (jeton invalide, Telegram injoignable)
+  donne un avertissement `::warning::` qui ne cite jamais le jeton ni l'URL de l'API, et le
+  code 0 : le relevé n'échoue jamais à cause de Telegram. 429 : attente de `retry_after`
+  (60 s au plus) ; 429 et erreurs 5xx : 3 essais.
+- `--dry-run` affiche les messages sans rien envoyer ni marquer ; `--test` envoie
+  « ✅ Observatoire PSIE : canal relié ».
+
 ## Anciennes vagues (backfill)
 
 `python -m psie_observatoire backfill` (`wayback.py`) récupère les copies de la page faites par
@@ -70,10 +100,13 @@ arrêt après 3 refus, cache local `.cache/wayback/` : on peut le relancer sans 
 ## Automatisation (`.github/workflows/`)
 
 - `scrape.yml` : cron `0 8,16 * * *` (9 h et 17 h au Bénin) et lancement manuel
-  (`workflow_dispatch`). Un seul run à la fois (`concurrency`), `contents: write`. Étapes :
-  `run`, puis `controle`, puis `scripts/publier.sh`. Le commit est fait même si le relevé est
-  vide ; si `run` ou `controle` échoue, rien n'est commité et le run reste en échec. Si le rebase
-  bute sur `data/psie.sqlite`, la base est reconstruite par `reprocess` avant le push.
+  (`workflow_dispatch`, avec l'entrée booléenne `telegram_test`). Un seul run à la fois
+  (`concurrency`), `contents: write`. Étapes : `run`, puis `controle`, puis `scripts/publier.sh`
+  (les données sont poussées d'abord), puis `notifie` (`notifie --test` si `telegram_test`,
+  `continue-on-error`), puis `scripts/publier.sh "data: notifications du …"`, sans effet si
+  rien n'a été marqué. Le commit du relevé est fait même s'il est vide ; si `run` ou `controle`
+  échoue, rien n'est commité et le run reste en échec. Si le rebase bute sur `data/psie.sqlite`,
+  la base est reconstruite par `reprocess` avant le push.
 - `ci.yml` : formatage, lint (ruff) et tests (pytest) à chaque push sur `main` et à chaque PR.
 
 Si Cloudflare bloque GitHub Actions : voir [decisions/repli-vps.md](decisions/repli-vps.md).

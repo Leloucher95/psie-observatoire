@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Commite le relevé (data/) et le pousse. Utilisé par scrape.yml et par le repli VPS.
+# Argument facultatif : le message de commit (par défaut « data: relevé du … UTC »).
 # Si le rebase bute sur data/psie.sqlite (binaire, modifié des deux côtés), on garde une version
 # quelconque puis on la reconstruit depuis data/raw/, qui contient alors les deux relevés.
 set -euo pipefail
@@ -9,7 +10,7 @@ if git diff --cached --quiet; then
   echo "Rien à commiter."
   exit 0
 fi
-git commit -m "data: relevé du $(date -u +'%Y-%m-%d %H:%M') UTC"
+git commit -m "${1:-data: relevé du $(date -u +'%Y-%m-%d %H:%M') UTC}"
 
 if ! git pull --rebase; then
   conflits=$(git diff --name-only --diff-filter=U)

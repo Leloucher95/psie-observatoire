@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 8,16 * * *" # 9 h et 17 h au Bénin (UTC+1)
   workflow_dispatch: # lancement manuel, pour tester que psie.bj répond depuis GitHub Actions
+    inputs:
+      telegram_test:
+        description: "Envoyer le message de contrôle sur Telegram au lieu des offres"
+        type: boolean
+        default: false
 
 concurrency:
   group: scrape
@@ -35,3 +40,18 @@ jobs:
           git config user.name "${{ github.actor }}"
           git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
           bash scripts/publier.sh
+
+      # Après le push des données : un échec Telegram ne fait jamais échouer le relevé.
+      # Sans les secrets, le pas se saute avec un avertissement.
+      - name: Notifier sur Telegram
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: uv run --locked python -m psie_observatoire notifie ${{ inputs.telegram_test && '--test' || '' }}
+
+      # Offres marquées (data/notifiees.txt, base) ; rien à commiter si aucune n'a été envoyée.
+      # Si ce push échoue, les offres repartiront au relevé suivant : doublon possible, accepté.
+      - name: Commiter les notifications
+        continue-on-error: true # les données du relevé sont déjà poussées
+        run: bash scripts/publier.sh "data: notifications du $(date -u +'%Y-%m-%d %H:%M') UTC"

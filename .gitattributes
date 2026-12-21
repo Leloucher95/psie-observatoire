@@ -4,3 +4,5 @@ tests/fixtures/*.html -text
 *.sqlite binary
 # Scripts shell toujours en LF (bash refuse les fins de ligne CRLF)
 *.sh text eol=lf
+# Journal des notifications en ajout seul : les ajouts des deux côtés se fusionnent sans conflit
+data/notifiees.txt merge=union

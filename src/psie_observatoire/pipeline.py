@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .db import connecter, enregistrer
 from .normalise import normaliser
+from .notifie import notifiees
 from .parse import ErreurParsing, expurger, lire_offres
 from .scrape import sauver_brut, telecharger
 
@@ -42,7 +43,8 @@ def reconstruire(base: Path, dossier_brut: Path) -> int:
 
     N'envoie jamais de notification. data/psie.sqlite n'est remplacée que si tout a réussi ;
     les colonnes qui ne viennent pas du HTML (notifiee_le, famille, cache LLM) sont reprises
-    de l'ancienne base pour ne pas renotifier ni reclasser.
+    de l'ancienne base pour ne pas renotifier ni reclasser, et notifiee_le aussi de
+    notifiees.txt (à côté de la base), qui survit à un conflit sur la base.
     """
     temporaire = base.with_name(base.name + ".tmp")
     temporaire.unlink(missing_ok=True)
@@ -73,6 +75,11 @@ def reconstruire(base: Path, dossier_brut: Path) -> int:
                         """
                     )
                 conn.execute("DETACH DATABASE ancienne")
+            with conn:
+                conn.executemany(
+                    "UPDATE offre SET notifiee_le = COALESCE(notifiee_le, ?) WHERE code = ?",
+                    [(q, c) for c, q in notifiees(base.with_name("notifiees.txt")).items()],
+                )
         os.replace(temporaire, base)
     except BaseException:
         temporaire.unlink(missing_ok=True)

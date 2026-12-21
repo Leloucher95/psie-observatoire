@@ -1,11 +1,15 @@
-"""Point d'entrée : python -m psie_observatoire run | reprocess | backfill | controle."""
+"""Point d'entrée : python -m psie_observatoire run | reprocess | backfill | controle | notifie."""
 
 import argparse
 import os
 import sys
+from contextlib import closing
+from datetime import UTC, datetime
 from pathlib import Path
 
 from .controle import controler
+from .db import connecter
+from .notifie import TEST, EchecTelegram, envoyer, formater, marquer, offres_a_notifier
 from .parse import ErreurParsing
 from .pipeline import executer, reconstruire
 from .scrape import Bloque, EchecReseau
@@ -23,6 +27,46 @@ def erreur(message: str) -> None:
     print(prefixe + message, file=sys.stderr)
 
 
+def avertir(message: str) -> None:
+    prefixe = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "Avertissement : "
+    print(prefixe + message, file=sys.stderr)
+
+
+def notifier(dry_run: bool, test: bool) -> int:
+    """Publie les nouvelles offres sur Telegram. Ne fait jamais échouer le relevé : code 0."""
+    jeton = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not dry_run and not (jeton and chat_id):
+        avertir("TELEGRAM_BOT_TOKEN ou TELEGRAM_CHAT_ID absent : aucune notification envoyée.")
+        return 0
+    maintenant = datetime.now(UTC)
+    with closing(connecter(BASE)) as conn:
+        if test:
+            messages = [(TEST, [])]
+        else:
+            messages = formater(offres_a_notifier(conn, maintenant), maintenant)
+        if not messages:
+            print("Aucune nouvelle offre à notifier.")
+        for numero, (texte, codes) in enumerate(messages, 1):
+            if dry_run:
+                print(
+                    f"--- message {numero}/{len(messages)} ({len(texte)} caractères) ---\n{texte}"
+                )
+                continue
+            try:
+                envoyer(texte, jeton, chat_id)
+            except EchecTelegram as e:
+                avertir(
+                    f"{e} {numero - 1}/{len(messages)} message(s) envoyé(s) ; "
+                    "les offres restantes repartiront au relevé suivant."
+                )
+                return 0
+            if codes:  # seulement après l'envoi réussi ; --test ne marque rien
+                marquer(conn, codes, datetime.now(UTC))
+            print(f"Message {numero}/{len(messages)} envoyé ({len(codes)} offre(s)).")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="psie_observatoire")
     commande = parser.add_subparsers(dest="commande", required=True)
@@ -30,7 +74,13 @@ def main() -> int:
     commande.add_parser("reprocess", help="reconstruit la base depuis data/raw/")
     commande.add_parser("backfill", help="importe les anciennes vagues de la Wayback Machine")
     commande.add_parser("controle", help="vérifie qu'aucune coordonnée n'est publiée")
+    notifie = commande.add_parser("notifie", help="publie les nouvelles offres sur Telegram")
+    notifie.add_argument("--dry-run", action="store_true", help="affiche sans envoyer ni marquer")
+    notifie.add_argument("--test", action="store_true", help="envoie un message de contrôle")
     args = parser.parse_args()
+
+    if args.commande == "notifie":
+        return notifier(args.dry_run, args.test)
 
     if args.commande == "controle":
         problemes = controler(A_CONTROLER)
