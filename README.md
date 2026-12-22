@@ -18,6 +18,7 @@ diplômes, villes, rythme de publication.
 | v0.2 | Alertes Telegram des nouvelles offres | **fait**, en service depuis le 21/12/2026 |
 | v0.3 | Classement des postes par famille de métiers, niveau de diplôme et département (règles fixes, sans LLM) | **fait** le 21/12/2026 |
 | v0.4 | Site public : offres ouvertes avec leur fiche métier, tendances et répartitions | **en ligne** : [psie-observatoire-site.vercel.app](https://psie-observatoire-site.vercel.app/) |
+| v0.5 | Bot Telegram : alertes par domaine en message privé, relevés déclenchés à l'heure | **code prêt**, déploiement sur le VPS à faire |
 
 Le [site](https://psie-observatoire-site.vercel.app/) (`site/`) se lit sur téléphone : offres
 ouvertes groupées par jour de clôture, recherche et filtres, fiche métier en extrait, puis
@@ -25,7 +26,8 @@ tendances mois par mois. L'archive complète reste dans ce dépôt (`data/`).
 
 ## Fonctionnement
 
-GitHub Actions lance le relevé vers 9 h 17 et 17 h 17 (heure du Bénin). Chaque passage :
+Le bot lance le relevé dans GitHub Actions à 9 h 17 et 17 h 17 (heure du Bénin) ; un cron GitHub
+prend le relais s'il ne l'a pas fait. Chaque passage :
 
 1. télécharge la page de psie.bj (une seule requête, User-Agent qui nomme ce projet) ;
 2. retire les coordonnées des entreprises, puis garde la page dans `data/raw/` ;
@@ -33,7 +35,7 @@ GitHub Actions lance le relevé vers 9 h 17 et 17 h 17 (heure du Bénin). Chaque
 4. exporte les JSON du site dans `site/data/` ;
 5. vérifie qu'aucune coordonnée n'est restée dans les données, puis commite et pousse.
 
-L'historique git est l'archive : chaque commit est le relevé du moment, sans serveur ni base à payer.
+L'historique git est l'archive : chaque commit est le relevé du moment, sans base à payer.
 Si le site change sa page, `reprocess` reconstruit toute la base depuis les pages gardées.
 Détails dans [docs/architecture.md](docs/architecture.md) ; les choix techniques sont notés dans
 [docs/decisions/journal.md](docs/decisions/journal.md).
@@ -49,6 +51,7 @@ uv run python -m psie_observatoire reprocess  # reconstruit la base depuis data/
 uv run python -m psie_observatoire backfill   # importe les anciennes vagues (Wayback Machine)
 uv run python -m psie_observatoire controle   # vérifie qu'aucune coordonnée n'est dans les pages
 uv run python -m psie_observatoire export     # écrit les JSON du site dans site/data/
+uv run python -m psie_observatoire bot        # bot Telegram (variables dans docs/bot.md)
 uv run pytest
 node --test site/tests/*.test.mjs             # tests des fonctions pures de site/js
 uv run ruff check . && uv run ruff format --check .
@@ -69,6 +72,13 @@ Mise en ligne : un projet Vercel relié à ce dépôt, dossier racine `site`, sa
 ni framework (`site/vercel.json` fixe les en-têtes). Chaque relevé commite de nouveaux JSON, donc
 redéploie le site. Pour postuler, le site renvoie toujours vers
 [psie.bj/postes-ouverts](https://psie.bj/postes-ouverts).
+
+## Bot Telegram
+
+[@psie_observatoire_bot](https://t.me/psie_observatoire_bot) : on coche ses domaines, on reçoit en
+message privé les offres ouvertes qui y correspondent. Le bot ne garde que l'identifiant Telegram,
+les domaines et la liste des offres déjà envoyées ; `/stop` efface tout. Variables, déploiement et
+sauvegarde : [docs/bot.md](docs/bot.md).
 
 ## Données
 

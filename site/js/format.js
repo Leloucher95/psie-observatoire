@@ -7,7 +7,7 @@ const JOUR = 24 * HEURE;
 const RELEVES_UTC = [
   [8, 17],
   [16, 17],
-]; // cron de .github/workflows/scrape.yml : « 17 8,16 * * * »
+]; // CRENEAUX de src/psie_observatoire/bot.py
 
 const auBenin = (instant) => new Date(instant.getTime() + HEURE);
 const jourBenin = (instant) => Math.floor(auBenin(instant).getTime() / JOUR);

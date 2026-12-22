@@ -4,7 +4,7 @@
 
 Deux fois par jour, GitHub Actions relève psie.bj, garde la page brute et met à jour une base
 SQLite. Les deux sont commitées : le dépôt est l'archive, chaque commit est le relevé du moment,
-et rien n'est hébergé ni payé.
+et l'archive ne demande aucun serveur. Seul le bot Telegram (v0.5) tourne à part, sur un VPS.
 
 ```
 psie.bj ──► scrape ──► expurger ──► parse ──► normalise ──┬─► data/raw/AAAA-MM-JJ-HHMM.html ──► db ──► data/psie.sqlite
@@ -45,7 +45,8 @@ données, ce qui permet de les tester sur des fichiers et de retraiter tout l'hi
 | `wayback.py` | Import des anciennes vagues (backfill). |
 | `notifie.py` | Alertes Telegram des nouvelles offres ouvertes (v0.2). |
 | `export.py` | JSON du site public dans `site/data/` (v0.4). |
-| `__main__.py` | `python -m psie_observatoire run`, `reprocess`, `backfill`, `controle`, `notifie` ou `export`. |
+| `bot.py` | Bot Telegram d'abonnement par domaine et déclenchement des relevés (v0.5), service séparé. |
+| `__main__.py` | `python -m psie_observatoire run`, `reprocess`, `backfill`, `controle`, `notifie`, `export` ou `bot`. |
 | `scripts/publier.sh` | Commit et push de `data/` et `site/data/` (message en argument facultatif) ; reconstruit la base et réexporte les JSON en cas de conflit sur `data/psie.sqlite` ou `site/data/*.json`. |
 
 ## Base de données
@@ -170,6 +171,22 @@ https://psie.bj/postes-ouverts (« Voir et postuler sur psie.bj », compte PSIE 
 aucun style ni script en ligne), cache de 5 min sur `/data/`. Vercel sert `site/` tel quel, sans
 commande de build.
 
+## Bot Telegram (v0.5)
+
+```
+GitHub (site/data/meta.json, offres.json) ──► bot (VPS) ──► messages privés Telegram
+GitHub Actions (scrape.yml)               ◄── bot : workflow_dispatch à 08:17 et 16:17 UTC
+```
+
+`python -m psie_observatoire bot` (`bot.py`) est un seul processus et un seul fil. Chaque tour
+relit les JSON publics (toutes les 5 min), tient le créneau de relevé, écoute Telegram
+(`getUpdates`, 5 s), puis envoie les alertes dues. Le bot n'écrit rien dans le dépôt et n'ouvre
+aucun port. Les messages viennent de `notifie.formater`, comme ceux du canal.
+
+Les abonnés sont dans une base SQLite à part (volume `/donnees`), sans lien avec
+`data/psie.sqlite` ni ses migrations. L'image (`bot/Dockerfile`) ne contient que le paquet Python.
+Variables, déploiement, règles d'envoi et sauvegarde : [bot.md](bot.md).
+
 ## Anciennes vagues (backfill)
 
 `python -m psie_observatoire backfill` (`wayback.py`) récupère les copies de la page faites par
@@ -179,8 +196,9 @@ arrêt après 3 refus, cache local `.cache/wayback/` : on peut le relancer sans 
 
 ## Automatisation (`.github/workflows/`)
 
-- `scrape.yml` : cron `17 8,16 * * *` (9 h 17 et 17 h 17 au Bénin, minute creuse) et lancement manuel
-  (`workflow_dispatch`, avec l'entrée booléenne `telegram_test`). Un seul run à la fois
+- `scrape.yml` : lancé par le bot à 08:17 et 16:17 UTC (`workflow_dispatch`, qui sert aussi au
+  lancement manuel, avec l'entrée booléenne `telegram_test`). Secours : cron `47 8,16 * * *`, dont
+  le job `garde` arrête tout si `meta.json` a moins de 3 h. Un seul run à la fois
   (`concurrency`), `contents: write`. Étapes : `run`, puis `export`, puis `controle`, puis `scripts/publier.sh`
   (les données sont poussées d'abord), puis `notifie` (`notifie --test` si `telegram_test`,
   `continue-on-error`), puis `scripts/publier.sh "data: notifications du …"`, sans effet si
@@ -191,7 +209,8 @@ arrêt après 3 refus, cache local `.cache/wayback/` : on peut le relancer sans 
   réexportés avant le push. Pendant ce rebase, un échec d'`export` garde les JSON distants ; un
   échec de `reprocess` ou de `controle` abandonne le rebase et fait échouer le run.
 - `ci.yml` : formatage, lint (ruff), tests (pytest) et tests de `site/js/format.js`
-  (`node --test`) à chaque push sur `main` et à chaque PR.
+  (`node --test`) à chaque push sur `main` et à chaque PR ; construit aussi l'image du bot et
+  vérifie qu'elle démarre sans être root et s'arrête sur SIGTERM.
 
 Si Cloudflare bloque GitHub Actions : voir [decisions/repli-vps.md](decisions/repli-vps.md).
 Les autres choix sont notés dans [decisions/journal.md](decisions/journal.md).

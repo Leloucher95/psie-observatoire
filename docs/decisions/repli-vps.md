@@ -15,7 +15,8 @@ JSON en cas de conflit sur `data/psie.sqlite` ou `site/data/*.json`.
 2. Régler l'identité du propriétaire dans le clone :
    `git config user.name "…"` et `git config user.email "<id>+<login>@users.noreply.github.com"`.
 3. Copier le script ci-dessous dans `~/psie-releve.sh`, puis `chmod +x ~/psie-releve.sh`.
-4. Désactiver le `schedule` de `scrape.yml` (garder `workflow_dispatch`) pour éviter deux relevés.
+4. Désactiver le `schedule` de `scrape.yml` (garder `workflow_dispatch`) et retirer `GITHUB_TOKEN` du
+   bot ([../bot.md](../bot.md)), pour éviter deux relevés.
 5. `crontab -e`, puis ajouter la ligne (heure UTC du serveur, 9 h et 17 h au Bénin) :
 
 ```cron
