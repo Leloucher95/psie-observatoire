@@ -1,5 +1,5 @@
 """Point d'entrée : python -m psie_observatoire run | reprocess | backfill | controle | notifie |
-export."""
+export | bot."""
 
 import argparse
 import os
@@ -8,6 +8,7 @@ from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
+from .bot import lancer
 from .controle import controler
 from .db import connecter
 from .export import exporter
@@ -81,7 +82,11 @@ def main() -> int:
     notifie = commande.add_parser("notifie", help="publie les nouvelles offres sur Telegram")
     notifie.add_argument("--dry-run", action="store_true", help="affiche sans envoyer ni marquer")
     notifie.add_argument("--test", action="store_true", help="envoie un message de contrôle")
+    commande.add_parser("bot", help="lance le bot Telegram d'abonnement (service permanent)")
     args = parser.parse_args()
+
+    if args.commande == "bot":
+        return lancer()
 
     if args.commande == "notifie":
         return notifier(args.dry_run, args.test)

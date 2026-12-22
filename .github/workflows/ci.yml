@@ -20,3 +20,18 @@ jobs:
       - run: uv run ruff check .
       - run: uv run pytest
       - run: node --test site/tests/*.test.mjs
+
+  image-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f bot/Dockerfile -t psie-bot .
+      # Sans réseau ni vrai jeton : démarre, écrit dans /donnees sans être root, s'arrête sur SIGTERM.
+      - run: |
+          docker run -d --name bot --network none -e TELEGRAM_BOT_TOKEN=faux psie-bot
+          sleep 5
+          docker exec bot sh -c 'test "$(id -u)" != 0 && test -s /donnees/abonnes.sqlite'
+          docker stop bot
+          docker logs bot
+          test "$(docker inspect -f '{{.State.ExitCode}}' bot)" = 0

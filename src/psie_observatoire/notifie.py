@@ -25,6 +25,10 @@ TEST = "✅ Observatoire PSIE : canal relié"
 class EchecTelegram(Exception):
     """Envoi impossible. Le message ne contient jamais le jeton ni l'URL de l'API."""
 
+    def __init__(self, message: str, code: int | None = None):
+        super().__init__(message)
+        self.code = code  # statut HTTP, None si Telegram est injoignable
+
 
 def notifiees(fichier: Path = NOTIFIEES) -> dict[str, str]:
     """Codes déjà notifiés (code -> date ISO), lus dans le fichier « code<TAB>date »."""
@@ -83,7 +87,9 @@ def _ligne(offre: sqlite3.Row, maintenant: datetime) -> str:
     return "• " + " · ".join(morceaux)
 
 
-def formater(offres: list[sqlite3.Row], maintenant: datetime) -> list[tuple[str, list[str]]]:
+def formater(
+    offres: list[sqlite3.Row], maintenant: datetime, entete: str | None = None
+) -> list[tuple[str, list[str]]]:
     """Messages en texte brut de LIMITE caractères au plus, coupés entre deux offres.
 
     Chaque message porte l'en-tête, le pied et les codes des offres qu'il contient.
@@ -92,7 +98,7 @@ def formater(offres: list[sqlite3.Row], maintenant: datetime) -> list[tuple[str,
     if not n:
         return []
     s = "s" if n > 1 else ""
-    entete = f"🆕 {n} nouvelle{s} offre{s} PSIE"
+    entete = entete or f"🆕 {n} nouvelle{s} offre{s} PSIE"
     pied = [LISTE, PIED]  # show-offer/{id} répond 500 aux visiteurs : lien vers la liste
     messages: list[tuple[str, list[str]]] = []
     corps: list[str] = []
@@ -117,9 +123,9 @@ def formater(offres: list[sqlite3.Row], maintenant: datetime) -> list[tuple[str,
     return messages
 
 
-def _attente(erreur: HTTPError) -> int:
+def _attente(erreur: HTTPError, maximum: int = 60) -> int:
     try:
-        return min(int(json.loads(erreur.read())["parameters"]["retry_after"]), 60)
+        return min(int(json.loads(erreur.read())["parameters"]["retry_after"]), maximum)
     except Exception:
         return 5
 
@@ -146,7 +152,7 @@ def envoyer(texte: str, jeton: str, chat_id: str, ouvrir=urlopen) -> None:
                 break
         except Exception:  # réseau, URL invalide : le message peut citer l'URL, donc le jeton
             raise EchecTelegram("Telegram injoignable.") from None
-    raise EchecTelegram(f"Telegram a refusé le message (HTTP {code}).")
+    raise EchecTelegram(f"Telegram a refusé le message (HTTP {code}).", code)
 
 
 def marquer(
