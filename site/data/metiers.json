@@ -89,29 +89,6 @@
   "resume": "Technicien(ne)supérieur spécialisé en Génie civil, le Contrôleur principal de chantier prépare, planifie et supervise les conducteurs de chantiers dans la réalisation de travaux neufs ou de maintenance dans le domaine du bâtiment, des travaux publics et des infrastructures. Dans ce sens, il lui est attribué de suivre et au besoin d’établir le dimensionnement de l’ouvrage à l’aide de programmes…",
   "secteur_code": "GCTP"
  },
- "210": {
-  "activites": [
-   "Analyser les besoins du client",
-   "Définir un avant-projet",
-   "Analyser les données économiques du projet",
-   "Évaluer le coût des opérations pour un projet",
-   "Élaborer des solutions techniques et financières"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Gestion budgétaire"
-  ],
-  "code": "GCTP 04",
-  "diplome": "BAC+5 en génie civil, BTP tous corps et assimilés",
-  "nom": "Ingénieur(e) / Ingénieur(e)e d'études BTP",
-  "occupation": "Ingénieur(e)(e) en Génie civil et BTP",
-  "resume": "L’Ingénieur(e) élabore des projets d'ouvrage et de construction et étudie les procédés techniques, les modes constructifs, les coûts. Il réalise l'étude d'exécution des travaux et effectue le suivi technique et économique du chantier et coordonne une équipe multi corps sur un projet. L'activité de cet emploi/métier s'exerce au sein de bureaux d'études, cabinets d'architecture, entreprises du…",
-  "secteur_code": "GCTP"
- },
  "249": {
   "activites": [
    "Préparer les éléments constitutifs d'un mandatement",
@@ -386,26 +363,6 @@
   "resume": "Le monteur audiovisuel fait le montage des images et des sons des sujets d’actualité, de magazines et des documentaires à partir des éléments rushes de tournage et d’archives selon le commentaire et ou scénario du journaliste et ou réalisateur, pour les chaines de télévision.",
   "secteur_code": "TICM"
  },
- "503": {
-  "activites": [
-   " Veiller à ce que tous les processus d'ingénierie et de fabrication soient conformes aux règles de santé et de sécurité",
-   " Collaborer avec l'équipe pour assembler et entretenir les presses hydrauliques et les systèmes associés",
-   " Contribuer à la création de dessins détaillés, de spécifications et de plans pour les outils et les matrices utilisés dans la fabrication des ressorts",
-   " Collaborer avec l'équipe pour assembler et entretenir les presses hydrauliques et les systèmes associés",
-   " Contribuer à l'analyse et à l'optimisation des systèmes mécaniques afin de garantir des performances, une fiabilité et une efficacité optimales"
-  ],
-  "capacites": [
-   " Précision, flexibilité et aptitude à résoudre les problèmes",
-   " Connaissances de base sur les matériaux plastiques",
-   " Habile et minutieux"
-  ],
-  "code": "PIAI 04",
-  "diplome": "BAC+5 en génie mécanique",
-  "nom": "Ingénieur Mécanique",
-  "occupation": "Ingénieur Mécatronicien",
-  "resume": "Les ingénieurs en mécanique conçoivent les plans, développent les systèmes et assurent l'assurance qualité de tous les projets finis.",
-  "secteur_code": "PIAI"
- },
  "507": {
   "activites": [
    "Assurer l’enregistrement des transactions financières, facturation et suivi des dépenses",
@@ -518,29 +475,6 @@
   "nom": "Chargé d’opérations administratives et juridiques",
   "occupation": "Technicien (ne) Supérieur spécialisé en Administration et Ressources humaines",
   "resume": "Le/la Technicien(ne) supérieur spécialisé en administration ou gestion des ressources humaines réalise également le suivi administratif de la gestion du personnel (contrats, absences, visites médicales, déclarations aux organismes sociaux, ...) et de la formation continue selon la législation sociale, la réglementation du travail et la politique des ressources humaines de la structure. Il…",
-  "secteur_code": "ADRH"
- },
- "71": {
-  "activites": [
-   "Conduire une politique de ressources humaines",
-   "Réaliser la gestion des ressources humaines",
-   "Piloter des opérations liées à la gestion des emplois et des compétences",
-   "Organiser la concertation et le dialogue social avec les membres du personnel ou leurs représentants",
-   "Contrôler l'application des obligations légales et réglementaires"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Aptitudes communicationnelles et gestion des conflits"
-  ],
-  "code": "ADRH 03",
-  "diplome": "BAC+5 en Administration- Droit - RH ou domaines connexes",
-  "nom": "Responsable administratif et juridique",
-  "occupation": "Administrateur, Gestionnaire des Ressources humaines",
-  "resume": "L’Administrateur/Gestionnaire des Ressources humaines définit et conduit la mise en œuvre de la politique de management et de gestion des ressources humaines (recrutement, rémunération, mobilité, gestion des carrières, ...) de la structure. Il élabore ou supervise la gestion administrative du personnel (dossiers individuels, paie, ...). Il contrôle l'application des obligations légales et…",
   "secteur_code": "ADRH"
  },
  "91": {
