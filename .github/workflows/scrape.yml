@@ -2,9 +2,10 @@ name: scrape
 
 on:
   schedule:
-    # Minute creuse : GitHub retarde ou saute les runs planifiés pile à l'heure ronde.
-    - cron: "17 8,16 * * *" # 9 h 17 et 17 h 17 au Bénin (UTC+1)
-  workflow_dispatch: # lancement manuel, pour tester que psie.bj répond depuis GitHub Actions
+    # Secours : le bot (docs/bot.md) lance le relevé à 08:17 et 16:17 UTC. Ce passage, que GitHub
+    # retarde ou saute parfois, ne fait rien si le dernier relevé a moins de 3 h (job « garde »).
+    - cron: "47 8,16 * * *" # 9 h 47 et 17 h 47 au Bénin (UTC+1)
+  workflow_dispatch: # lancement par le bot, ou manuel : relève toujours
     inputs:
       telegram_test:
         description: "Envoyer le message de contrôle sur Telegram au lieu des offres"
@@ -19,7 +20,28 @@ permissions:
   contents: write
 
 jobs:
+  garde:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      recent: ${{ steps.age.outputs.recent }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # et non le commit du déclenchement : un relevé a pu finir entre-temps
+          sparse-checkout: site/data
+      - id: age
+        run: |
+          dernier=$(jq -r .dernier_releve site/data/meta.json)
+          age=$(($(date +%s) - $(date -d "$dernier" +%s)))
+          echo "Dernier relevé il y a $((age / 60)) min."
+          if [ "$age" -lt 10800 ]; then echo "recent=oui" >> "$GITHUB_OUTPUT"; fi
+
   scrape:
+    needs: garde
+    # « garde » est sauté au lancement manuel ; s'il échoue, on relève quand même.
+    if: ${{ !cancelled() && needs.garde.outputs.recent != 'oui' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
