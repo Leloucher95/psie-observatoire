@@ -250,29 +250,6 @@
   "resume": "L’Ingénieur(e) en énergies et industries énergétiques organise, optimise et supervise des moyens et des procédés de production d’énergies selon des impératifs de sécurité, d’environnement, qualité, coûts, délais, quantité. Il encadre des équipes ou des services et en gérer le budget. Il encadre également d’autres services connexes à la production (maintenance, qualité, ...).",
   "secteur_code": "ENER"
  },
- "458": {
-  "activites": [
-   "Réceptionner les appels téléphoniques",
-   "Renseigner un client",
-   "Réaliser une étude technique et commerciale",
-   "Établir un devis",
-   "Établir un bon de commande"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Déontologie professionnelle"
-  ],
-  "code": "ACOM 01",
-  "diplome": "BAC professionnel en Action commerciale et domaines connexes",
-  "nom": "Assistant / Assistante des ventes",
-  "occupation": "Technicien(ne)en Action commerciale",
-  "resume": "Le/la Technicien(ne) en Action commerciale réalise le traitement commercial et administratif des commandes des clients dans un objectif de qualité (service, coût, délai, ...). Il communique à la clientèle des informations techniques sur les produits/services de l'entreprise. Il prospecte la clientèle et vend des produits/services. L'activité de cet emploi/métier s'exerce au sein d'entreprises…",
-  "secteur_code": "ACOM"
- },
  "463": {
   "activites": [
    "Réceptionner les appels téléphoniques",
@@ -342,27 +319,6 @@
   "resume": "Le/la Technicien(ne) supérieur spécialisé en Action commerciale et en marketing assite le gestionnaire en Action commerciale et en marketing dans la définition et la mise en œuvre de la stratégie commerciale de l'entreprise selon des objectifs de rentabilité économique. Il supervise des équipes de vente et organise et développe l'activité commerciale à l'international ou un type de vente en…",
   "secteur_code": "ACOM"
  },
- "495": {
-  "activites": [
-   "Préparer une station de montage pour la post-production",
-   "Exploiter les fonctions dédiées des logiciels de montage afin d’y gérer les médias et les flux d’entrée/sortie audiovisuels",
-   "Créer un projet de montage approprié dans le logiciel de travail et mettre en place un workflow cohérent avec la nature des rushes fournis et le PAD (Prêt à diffuser) à livrer",
-   "Importer les rushes du projet afin de débuter la post-production",
-   "Importer les images fixes, images et séquences compositées, fichiers graphiques, sons extérieurs au tournage, musiques en vue de leur intégration ultérieure au montage"
-  ],
-  "capacites": [
-   "Sens artistique aigu",
-   "Sens du rythme",
-   "Sens de l’écoute et du dialogue",
-   "Sens du travail en équipe"
-  ],
-  "code": "TICM 01M",
-  "diplome": "BAC+3 en Scénarisation Multimédia",
-  "nom": "Scénariste Multimédia",
-  "occupation": "Monteur audiovisuel",
-  "resume": "Le monteur audiovisuel fait le montage des images et des sons des sujets d’actualité, de magazines et des documentaires à partir des éléments rushes de tournage et d’archives selon le commentaire et ou scénario du journaliste et ou réalisateur, pour les chaines de télévision.",
-  "secteur_code": "TICM"
- },
  "507": {
   "activites": [
    "Assurer l’enregistrement des transactions financières, facturation et suivi des dépenses",
@@ -410,27 +366,6 @@
   "resume": "Le Community manager est un professionnel qui aura en charge la gestion des communautés en ligne de l’Agence nationale d’Identification des Personnes. Ses principales responsabilités incluent la création et la publication de contenu engageant sur les réseaux sociaux, la gestion de l’e-réputation, l’interaction avec les abonnés, la veille informationnelle et la mesure de la performance des…",
   "secteur_code": "ACOM"
  },
- "540": {
-  "activites": [
-   "Surveiller l’embarquement et le débarquement des passagers dans le respect des consignes de sécurité.",
-   "Vérifier la conformité des titres de transport, les annuler et assurer la discipline à bord .",
-   "Veiller à la sécurité des passagers pendant le trajet et intervenir en cas d’incident ou de comportement inapproprié.",
-   "Assister le conducteur dans la gestion des passagers et des itinéraires.",
-   "Servir de relais de communication entre le conducteur, l’administration et les passagers"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible."
-  ],
-  "code": "TLGC 01",
-  "diplome": "BACCALAUREAT toutes séries confondues",
-  "nom": "Contrôleur de bus",
-  "occupation": "Contrôleur de bus",
-  "resume": "Le contrôleur de bus est chargé de vérifier la montée et la descente des passagers tout en s’assurant qu’ils se sont acquittés du paiement de leur transport. Il doit assurer la sécurité, le confort et la discipline des passagers à bord lors des trajets. Le contrôleur travaille en binôme avec le conducteur et veille au respect des règles internes et des procédures de sécurité..",
-  "secteur_code": "TLGC"
- },
  "55": {
   "activites": [
    "Préparer les projets de documents d'embauche d'un salarié",
@@ -476,28 +411,5 @@
   "occupation": "Technicien (ne) Supérieur spécialisé en Administration et Ressources humaines",
   "resume": "Le/la Technicien(ne) supérieur spécialisé en administration ou gestion des ressources humaines réalise également le suivi administratif de la gestion du personnel (contrats, absences, visites médicales, déclarations aux organismes sociaux, ...) et de la formation continue selon la législation sociale, la réglementation du travail et la politique des ressources humaines de la structure. Il…",
   "secteur_code": "ADRH"
- },
- "91": {
-  "activites": [
-   "Ordonnancer le déroulement des travaux et mettre en œuvre les traitements d'exploitation/production des ressources informatiques",
-   "Superviser et vérifier l'état des ressources informatiques, réaliser les sauvegardes et les archivages de données",
-   "Contrôler le fonctionnement d'un outil ou équipement",
-   "Réaliser la maintenance de premier niveau de matériel informatique",
-   "Contrôler le déroulement de travaux"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Gestion budgétaire"
-  ],
-  "code": "TICM 01",
-  "diplome": "BAC+2/3 en génie informatique ou domaine connexe",
-  "nom": "Chef d'exploitation informatique",
-  "occupation": "Technicien(ne)/ Technicienne informatique",
-  "resume": "Le/la Technicien(ne) informatique met en œuvre et assure la disponibilité des ressources physiques (serveurs, disques, automates, ...) et des ressources logiques (logiciels, espaces disques, puissance...) nécessaires au fonctionnement des systèmes de production et d'exploitation informatiques et télécoms de l'entreprise. Surveille le fonctionnement des différents systèmes, réseaux, selon les…",
-  "secteur_code": "TICM"
  }
 }
