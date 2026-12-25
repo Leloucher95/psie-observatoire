@@ -1,26 +1,4 @@
 {
- "1": {
-  "activites": [
-   "Identifier les matières/produits (colorant, ingrédients, silice, terre, ...) nécessaires à la préparation (bains de teinture, composition du verre, ...)",
-   "Prélever, peser et doser les matières/produits (ingrédients, colorants, grains, ...) sur les balances, trémies peseuses, ...",
-   "Suivre l'approvisionnement",
-   "Préparer des arômes, épices, essences (alimentaires, ...)",
-   "Préparer des céréales, grains"
-  ],
-  "capacites": [
-   "Appréciation sensorielle",
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible"
-  ],
-  "code": "IAGRO 01",
-  "diplome": "BAC Professionnel ou technologique en industrie alimentaire ou domaine connexe",
-  "nom": "Agent / Agente spécialisé de production/fabrication en industrie alimentaire",
-  "occupation": "Technicien agro-industriel / Agente de fabrication de production alimentaire",
-  "resume": "L’Agent / Agente de fabrication de production alimentaire surveille et régule une machine ou une ligne automatisée de transformation de produits alimentaires selon les règles d'hygiène et de sécurité et les impératifs de production (qualité, coûts, délais, ...), effectue des contrôles de conformité des matières et des produits en cours de production, réalise des opérations manuelles liées au…",
-  "secteur_code": "IAGRO"
- },
  "104": {
   "activites": [
    "Ordonnancer le déroulement des travaux et mettre en œuvre les traitements d'exploitation/production des ressources informatiques",
@@ -43,28 +21,6 @@
   "occupation": "Technicien(ne)/ Technicienne informatique",
   "resume": "Le/la Technicien(ne) informatique met en œuvre et assure la disponibilité des ressources physiques (serveurs, disques, automates, ...) et des ressources logiques (logiciels, espaces disques, puissance...) nécessaires au fonctionnement des systèmes de production et d'exploitation informatiques et télécoms de l'entreprise. Surveille le fonctionnement des différents systèmes, réseaux, selon les…",
   "secteur_code": "TICM"
- },
- "15": {
-  "activites": [
-   "Définir les données de programmation",
-   "Régler les paramètres des machines et des équipements",
-   "Surveiller l'approvisionnement des machines, des installations et le flux des matières ou des produits",
-   "Surveiller le fonctionnement des machines et des équipements et effectuer des interventions simples en cas d'incident",
-   "Contrôler l'état de conservation d'un produit périssable"
-  ],
-  "capacites": [
-   "Appréciation sensorielle",
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible"
-  ],
-  "code": "IAGRO 02",
-  "diplome": "BTS/DUT en industrie alimentaire ou domaine connexe",
-  "nom": "Technicien(ne)supérieur en en agro-industrie Conducteur/trice de production",
-  "occupation": "Technicien(ne)supérieur en en agro-industrie Conducteur/trice de production",
-  "resume": "Le Technicien(ne)supérieur en en agro-industrie Conducteur/trice de production en industrie alimentaire surveille et régule au sein de l’entreprise, toutes les machines ou les lignes automatisées de transformation de produits alimentaires selon les règles d'hygiène et de sécurité et les impératifs de production (qualité, coûts, délais, ...), effectue l’assurance-qualité des contrôles de…",
-  "secteur_code": "IAGRO"
  },
  "184": {
   "activites": [
