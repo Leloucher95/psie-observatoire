@@ -22,29 +22,6 @@
   "resume": "Le/la Technicien(ne) informatique met en œuvre et assure la disponibilité des ressources physiques (serveurs, disques, automates, ...) et des ressources logiques (logiciels, espaces disques, puissance...) nécessaires au fonctionnement des systèmes de production et d'exploitation informatiques et télécoms de l'entreprise. Surveille le fonctionnement des différents systèmes, réseaux, selon les…",
   "secteur_code": "TICM"
  },
- "184": {
-  "activites": [
-   "Suivre et établir le dimensionnement de l’ouvrage avec des programmes informatiques",
-   "Conduire la réalisation des études de terrain, des enquêtes techniques et des inspections",
-   "Créer et/ou modifier des gammes de maintenance",
-   "Suivre et établir au besoin les dossiers techniques d’intervention",
-   "Mettre à jour les référentiels techniques et les bases de données informatiques"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Gestion budgétaire"
-  ],
-  "code": "GCTP 03",
-  "diplome": "BAC +3 en Génie civil, BTP ou domaines connexes",
-  "nom": "Contrôleur principal de chantier",
-  "occupation": "Contrôleur principal de chantier du BTP",
-  "resume": "Technicien(ne)supérieur spécialisé en Génie civil, le Contrôleur principal de chantier prépare, planifie et supervise les conducteurs de chantiers dans la réalisation de travaux neufs ou de maintenance dans le domaine du bâtiment, des travaux publics et des infrastructures. Dans ce sens, il lui est attribué de suivre et au besoin d’établir le dimensionnement de l’ouvrage à l’aide de programmes…",
-  "secteur_code": "GCTP"
- },
  "249": {
   "activites": [
    "Préparer les éléments constitutifs d'un mandatement",
@@ -136,28 +113,6 @@
   "occupation": "Gestionnaire -Responsable financier et comptable",
   "resume": "Dans une entreprise, le rôle du Directeur comptable est extrêmement important puisque c'est lui qui est chargé de la gestion des comptes. Il est le garant de l'exactitude et de la conformité des écritures comptables de la société pour laquelle il travaille. C'est lui qui organise l'ensemble des opérations de comptabilité et qui supervise le travail de l'équipe comptable. Il établit les…",
   "secteur_code": "C-G"
- },
- "273": {
-  "activites": [
-   "Élaborer les projets de documents de planification et les outils de suivi et d’évaluation de l’organisation jusqu’à leur validation",
-   "Conduire les opérations de suivi et d’évaluation des activités de l’Organisation",
-   "Administrer la base de données de l’organisation conformément aux orientations nationales",
-   "Proposer des méthodes et les outils de traitement de l'information",
-   "Réaliser une veille documentaire (collecte, analyse etc.)"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Aptitudes communicationnelles et gestion des conflits"
-  ],
-  "code": "ESP 01",
-  "diplome": "BAC + 3 en Economie - Statistiques - Planification ou domaines connexes",
-  "nom": "Assistant d’opérations et d’études en Economie - Statistiques - Planification",
-  "occupation": "Technicien(ne) Supérieur spécialisé en Economie-Statistiques - Planification",
-  "resume": "Le/la Technicien(ne) supérieur spécialisé en Economie-Statistiques - Planification conduit le processus d’élaboration des documents de planification et des outils de suivi-évaluation, conduit les opérations de suivi et d’évaluation des activités de l’organisation, réalise l’administration de la base de données. Plus spécifiquement, il fournit des données et éléments de base pour l’analyse…",
-  "secteur_code": "ESP"
  },
  "283": {
   "activites": [
