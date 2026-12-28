@@ -2,13 +2,13 @@
  "par_commune": [
   {
    "nom": "Cotonou",
-   "offres": 753,
-   "postes": 1025
+   "offres": 774,
+   "postes": 1048
   },
   {
    "nom": "Abomey-Calavi",
-   "offres": 291,
-   "postes": 422
+   "offres": 297,
+   "postes": 428
   },
   {
    "nom": "Parakou",
@@ -17,8 +17,8 @@
   },
   {
    "nom": "Godomey",
-   "offres": 30,
-   "postes": 41
+   "offres": 31,
+   "postes": 42
   },
   {
    "nom": "Porto-Novo",
@@ -79,13 +79,13 @@
  "par_departement": [
   {
    "nom": "Littoral",
-   "offres": 753,
-   "postes": 1025
+   "offres": 774,
+   "postes": 1048
   },
   {
    "nom": "Atlantique",
-   "offres": 415,
-   "postes": 843
+   "offres": 422,
+   "postes": 850
   },
   {
    "nom": "Borgou",
@@ -99,8 +99,8 @@
   },
   {
    "nom": "Zou",
-   "offres": 61,
-   "postes": 87
+   "offres": 62,
+   "postes": 88
   },
   {
    "nom": "Mono",
@@ -109,8 +109,8 @@
   },
   {
    "nom": "Collines",
-   "offres": 16,
-   "postes": 45
+   "offres": 17,
+   "postes": 46
   },
   {
    "nom": "Atacora",
@@ -146,43 +146,43 @@
  "par_famille": [
   {
    "nom": "commerce",
-   "offres": 423,
-   "postes": 615
+   "offres": 430,
+   "postes": 623
   },
   {
    "nom": "informatique",
-   "offres": 236,
-   "postes": 341
+   "offres": 240,
+   "postes": 345
   },
   {
    "nom": "comptabilité-gestion",
-   "offres": 165,
-   "postes": 211
+   "offres": 171,
+   "postes": 217
   },
   {
    "nom": "secrétariat",
-   "offres": 163,
-   "postes": 184
+   "offres": 165,
+   "postes": 186
   },
   {
    "nom": "BTP",
-   "offres": 107,
-   "postes": 149
+   "offres": 112,
+   "postes": 155
   },
   {
    "nom": "administration",
-   "offres": 84,
-   "postes": 92
+   "offres": 85,
+   "postes": 93
   },
   {
    "nom": "agro-industrie",
-   "offres": 57,
-   "postes": 114
+   "offres": 58,
+   "postes": 115
   },
   {
    "nom": "économie-statistiques",
-   "offres": 47,
-   "postes": 57
+   "offres": 49,
+   "postes": 59
   },
   {
    "nom": "hôtellerie-tourisme",
@@ -206,8 +206,8 @@
   },
   {
    "nom": "logistique",
-   "offres": 29,
-   "postes": 61
+   "offres": 31,
+   "postes": 63
   },
   {
    "nom": "banque-finance",
@@ -228,33 +228,33 @@
  "par_metier": [
   {
    "nom": "Chargé de prospection commerciale",
-   "offres": 331,
-   "postes": 484
+   "offres": 336,
+   "postes": 490
   },
   {
    "nom": "Technicien(ne)/ Technicienne d'exploitation informatique Technicien(ne)/ Technicienne système informatique",
-   "offres": 145,
-   "postes": 215
+   "offres": 148,
+   "postes": 218
   },
   {
    "nom": "Secrétaire de direction",
-   "offres": 107,
-   "postes": 117
+   "offres": 108,
+   "postes": 118
   },
   {
    "nom": "Superviseur d’opérations comptables et financières",
-   "offres": 81,
-   "postes": 116
+   "offres": 84,
+   "postes": 119
   },
   {
    "nom": "Ingénieur(e) / Ingénieur(e)e d'études BTP",
-   "offres": 73,
-   "postes": 93
+   "offres": 75,
+   "postes": 95
   },
   {
    "nom": "Secrétaire polyvalent / polyvalente",
-   "offres": 55,
-   "postes": 57
+   "offres": 56,
+   "postes": 58
   },
   {
    "nom": "Développeur",
@@ -263,8 +263,13 @@
   },
   {
    "nom": "Agent / Agente spécialisé de production/fabrication en industrie alimentaire",
-   "offres": 38,
-   "postes": 92
+   "offres": 39,
+   "postes": 93
+  },
+  {
+   "nom": "Responsable administratif, comptable et financier / Responsable administrative, comptable et financière",
+   "offres": 39,
+   "postes": 43
   },
   {
    "nom": "Assistant commercial / Assistante commerciale",
@@ -272,8 +277,8 @@
    "postes": 60
   },
   {
-   "nom": "Responsable administratif, comptable et financier / Responsable administrative, comptable et financière",
-   "offres": 37,
+   "nom": "Assistant Comptable d'entreprise",
+   "offres": 35,
    "postes": 41
   },
   {
@@ -282,19 +287,14 @@
    "postes": 39
   },
   {
-   "nom": "Assistant Comptable d'entreprise",
-   "offres": 34,
-   "postes": 40
-  },
-  {
    "nom": "Chargé d’opérations administratives et juridiques",
-   "offres": 30,
-   "postes": 32
+   "offres": 31,
+   "postes": 33
   },
   {
    "nom": "Collaborateur commercial / Collaboratrice commerciale",
-   "offres": 29,
-   "postes": 44
+   "offres": 30,
+   "postes": 45
   },
   {
    "nom": "Technicien(ne)en Hôtellerie-restauration et tourisme",
@@ -468,30 +468,30 @@
   {
    "fiable": true,
    "mois": "2026-12",
-   "offres": 26,
-   "postes": 27
+   "offres": 56,
+   "postes": 59
   }
  ],
  "par_niveau": [
   {
    "nom": "BAC+3",
-   "offres": 602,
-   "postes": 867
+   "offres": 616,
+   "postes": 883
   },
   {
    "nom": "BAC+2",
-   "offres": 341,
-   "postes": 474
+   "offres": 346,
+   "postes": 479
   },
   {
    "nom": "BAC",
-   "offres": 238,
-   "postes": 637
+   "offres": 243,
+   "postes": 642
   },
   {
    "nom": "BAC+5",
-   "offres": 229,
-   "postes": 266
+   "offres": 235,
+   "postes": 272
   },
   {
    "nom": "BAC+4",
@@ -500,7 +500,7 @@
   }
  ],
  "total": {
-  "offres": 1465,
-  "postes": 2311
+  "offres": 1495,
+  "postes": 2343
  }
 }
