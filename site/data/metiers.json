@@ -21,29 +21,6 @@
   "resume": "L’Agent / Agente de fabrication de production alimentaire surveille et régule une machine ou une ligne automatisée de transformation de produits alimentaires selon les règles d'hygiène et de sécurité et les impératifs de production (qualité, coûts, délais, ...), effectue des contrôles de conformité des matières et des produits en cours de production, réalise des opérations manuelles liées au…",
   "secteur_code": "IAGRO"
  },
- "104": {
-  "activites": [
-   "Ordonnancer le déroulement des travaux et mettre en œuvre les traitements d'exploitation/production des ressources informatiques",
-   "Superviser et vérifier l'état des ressources informatiques, réaliser les sauvegardes et les archivages de données",
-   "Contrôler le fonctionnement d'un outil ou équipement",
-   "Réaliser la maintenance de premier niveau de matériel informatique",
-   "Contrôler le déroulement de travaux"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Gestion budgétaire"
-  ],
-  "code": "TICM 01",
-  "diplome": "BAC+2/3 en génie informatique ou domaine connexe",
-  "nom": "Technicien(ne)/ Technicienne d'exploitation informatique Technicien(ne)/ Technicienne système informatique",
-  "occupation": "Technicien(ne)/ Technicienne informatique",
-  "resume": "Le/la Technicien(ne) informatique met en œuvre et assure la disponibilité des ressources physiques (serveurs, disques, automates, ...) et des ressources logiques (logiciels, espaces disques, puissance...) nécessaires au fonctionnement des systèmes de production et d'exploitation informatiques et télécoms de l'entreprise. Surveille le fonctionnement des différents systèmes, réseaux, selon les…",
-  "secteur_code": "TICM"
- },
  "130": {
   "activites": [
    "Exécuter les commandes",
@@ -249,29 +226,6 @@
   "resume": "Le/la Technicien(ne) supérieur spécialisé en comptabilité et gestion supervise, enregistre au besoin et centralise, les données commerciales, industrielles ou financières d'une structure pour établir des balances de comptes, comptes de résultat, bilans, selon les obligations légales. Il contrôle l'exactitude des écritures comptables et rend compte de la situation économique de la structure. Il…",
   "secteur_code": "C-G"
  },
- "262": {
-  "activites": [
-   "Préparer les éléments constitutifs d'un mandatement",
-   "Établir un état de rapprochement bancaire",
-   "Codifier un mandat",
-   "Codifier un titre",
-   "Codifier une facture"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Gestion budgétaire"
-  ],
-  "code": "C-G 03",
-  "diplome": "BAC+3 en comptabilité- gestion",
-  "nom": "Responsable de gestion comptable",
-  "occupation": "Technicien(ne) Supérieur spécialisé en comptabilité-gestion",
-  "resume": "Le/la Technicien(ne) supérieur spécialisé en comptabilité et gestion supervise, enregistre au besoin et centralise, les données commerciales, industrielles ou financières d'une structure pour établir des balances de comptes, comptes de résultat, bilans, selon les obligations légales. Il contrôle l'exactitude des écritures comptables et rend compte de la situation économique de la structure. Il…",
-  "secteur_code": "C-G"
- },
  "269": {
   "activites": [
    "Superviser les procédures de gestion financière",
@@ -363,29 +317,6 @@
   "resume": "L’Ingénieur(e) en Economie-Statistiques – Planification supervise l’élaboration des documents de planification et des outils de suivi-évaluation, supervise les opérations de suivi et d’évaluation des activités de l’organisation, supervise l’administration de la base de données, organise et supervise la mise en œuvre du processus d’analyse et de capitalisation des interventions de l’organisation…",
   "secteur_code": "ESP"
  },
- "283": {
-  "activites": [
-   "Élaborer les documents de planification et les outils de suivi et d’évaluation de l’organisation jusqu’à leur validation",
-   "Superviser les opérations de suivi et d’évaluation des activités de l’Organisation",
-   "Superviser l’administration de la base de données de l’organisation conformément aux orientations nationales",
-   "Organiser et mettre en œuvre le processus d’analyse, superviser les études d’impact et de capitalisation des expériences de l’entreprise",
-   "Définir les méthodes et les outils de traitement de l'information"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Aptitudes communicationnelles et gestion des conflits"
-  ],
-  "code": "ESP 02",
-  "diplome": "BAC + 5 en Economie - Statistiques - Planification ou domaines connexes",
-  "nom": "Responsable d’unité de planification et de suivi-évaluation",
-  "occupation": "Ingénieur(e) en Economie-Statistiques - Planification",
-  "resume": "L’Ingénieur(e) en Economie-Statistiques – Planification supervise l’élaboration des documents de planification et des outils de suivi-évaluation, supervise les opérations de suivi et d’évaluation des activités de l’organisation, supervise l’administration de la base de données, organise et supervise la mise en œuvre du processus d’analyse et de capitalisation des interventions de l’organisation…",
-  "secteur_code": "ESP"
- },
  "299": {
   "activites": [
    "Concevoir des modèles théoriques (calcul, simulation, modélisation)",
@@ -410,29 +341,6 @@
   "resume": "L’Ingénieur(e) en énergies et industries énergétiques organise, optimise et supervise des moyens et des procédés de production d’énergies selon des impératifs de sécurité, d’environnement, qualité, coûts, délais, quantité. Il encadre des équipes ou des services et en gérer le budget. Il encadre également d’autres services connexes à la production (maintenance, qualité, ...).",
   "secteur_code": "ENER"
  },
- "463": {
-  "activites": [
-   "Réceptionner les appels téléphoniques",
-   "Renseigner un client",
-   "Réaliser une étude technique et commerciale",
-   "Établir un devis",
-   "Établir un bon de commande"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Déontologie professionnelle"
-  ],
-  "code": "ACOM 01",
-  "diplome": "BAC professionnel en Action commerciale et domaines connexes",
-  "nom": "Assistant administratif et commercial / Assistante administrative et commerciale",
-  "occupation": "Technicien(ne)en Action commerciale",
-  "resume": "Le/la Technicien(ne) en Action commerciale réalise le traitement commercial et administratif des commandes des clients dans un objectif de qualité (service, coût, délai, ...). Il communique à la clientèle des informations techniques sur les produits/services de l'entreprise. Il prospecte la clientèle et vend des produits/services. L'activité de cet emploi/métier s'exerce au sein d'entreprises…",
-  "secteur_code": "ACOM"
- },
  "472": {
   "activites": [
    "Définir le plan d'action commercial et établir le plan de tournée (ciblage, interlocuteurs, préparation de dossiers techniques)",
@@ -452,29 +360,6 @@
   "code": "ACOM 02",
   "diplome": "BAC +2 en Action commerciale et domaines connexes",
   "nom": "Collaborateur commercial / Collaboratrice commerciale",
-  "occupation": "Technicien(ne) Supérieur en Action commerciale",
-  "resume": "Le/la Technicien(ne) Supérieur en Action commerciale prospecte la clientèle et vend des produits/services. Il prospecte surtout la clientèle d'entreprises utilisatrices ou de revendeurs afin de présenter et de vendre des produits ou des services selon les objectifs commerciaux de la structure. Il réalise le suivi commercial de la clientèle (opérations de fidélisation, enquêtes de satisfaction…",
-  "secteur_code": "ACOM"
- },
- "476": {
-  "activites": [
-   "Définir le plan d'action commercial et établir le plan de tournée (ciblage, interlocuteurs, préparation de dossiers techniques)",
-   "Effectuer une démonstration devant un client ou un public",
-   "Conseiller une clientèle ou un public",
-   "Élaborer des propositions commerciales",
-   "Définir les modalités d'une vente avec un client"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Déontologie professionnelle"
-  ],
-  "code": "ACOM 02",
-  "diplome": "BAC +2 en Action commerciale et domaines connexes",
-  "nom": "Employé commercial / Employée commerciale sédentaire",
   "occupation": "Technicien(ne) Supérieur en Action commerciale",
   "resume": "Le/la Technicien(ne) Supérieur en Action commerciale prospecte la clientèle et vend des produits/services. Il prospecte surtout la clientèle d'entreprises utilisatrices ou de revendeurs afin de présenter et de vendre des produits ou des services selon les objectifs commerciaux de la structure. Il réalise le suivi commercial de la clientèle (opérations de fidélisation, enquêtes de satisfaction…",
   "secteur_code": "ACOM"
@@ -569,32 +454,6 @@
   "resume": "Le monteur audiovisuel fait le montage des images et des sons des sujets d’actualité, de magazines et des documentaires à partir des éléments rushes de tournage et d’archives selon le commentaire et ou scénario du journaliste et ou réalisateur, pour les chaines de télévision.",
   "secteur_code": "TICM"
  },
- "507": {
-  "activites": [
-   "Assurer l’enregistrement des transactions financières, facturation et suivi des dépenses",
-   "Assurer de l'exactitude des enregistrements comptables et leur conformité aux normes comptables en vigueur",
-   "Participer aux travaux d’élaboration des bilans, des comptes de résultats et autres états financiers périodiques",
-   "Contrôler les rapprochements bancaires",
-   "Appuyer le chef service comptabilité dans l’élaboration des projets de budgets"
-  ],
-  "capacites": [
-   "Rigueur et méthode",
-   "Aptitude managériale et leadership",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Gestion budgétaire Réactivité et disponibilité",
-   "Discrétion et aisance relationnelle et sens de la négociation",
-   "Aptitude à organiser et à travailler sous pression."
-  ],
-  "code": "C-G 03",
-  "diplome": "BAC +3 Comptabilité, Finance, Audit ou Contrôle de Gestion.",
-  "nom": "Gestionnaire Comptable",
-  "occupation": "Gestionnaire Comptable",
-  "resume": "Sous l’autorité du chef service comptabilité et finance, le Gestionnaire- comptable a pour mission d’assurer la gestion des opérations comptables de l’Agence, incluant le suivi des finances, la préparation des états financiers conformément aux normes comptables en vigueur.",
-  "secteur_code": "C-G"
- },
  "522": {
   "activites": [
    "Création et planification de contenus pour les médias sociaux",
@@ -639,52 +498,6 @@
   "nom": "Assistant de la Personne Responsable des Marchés Publics (PRMP)",
   "occupation": "Assistant de la Personne Responsable des Marchés Publics (Ass-PRMP)",
   "resume": "L’assistant de la Personne Responsable des Marchés Publics (Ass-PRMP) est chargé d’assister la PRMP dans la mise en œuvre de la procédure de passation jusqu’à l’attribution, l’approbation définitive et l’exécution du marché. Il assure le suivi de l’exécution physique et financière des marchés passés sous la responsabilité de la PRMP en collaboration avec la Direction de l’Administration et des…",
-  "secteur_code": "ADRH"
- },
- "55": {
-  "activites": [
-   "Préparer les projets de documents d'embauche d'un salarié",
-   "Administrer des dossiers individuels de salariés",
-   "Réaliser des déclarations réglementaires",
-   "Collecter les besoins en formation du personnel",
-   "Renseigner le personnel sur la législation sociale et les spécificités de l'entreprise"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Aptitudes communicationnelles et gestion des conflits"
-  ],
-  "code": "ADRH 01",
-  "diplome": "BAC +2 en Administration- Ressources humaines (RH) ou domaines connexes",
-  "nom": "Assistant / Assistante de service formation",
-  "occupation": "Technicien(ne) Supérieur en Administration et Ressources humaines",
-  "resume": "Le/la Technicien(ne) supérieur en administration ou gestion des ressources humaines effectue sous contrôle, le suivi administratif de la gestion du personnel (contrats, absences, visites médicales, déclarations aux organismes sociaux, ...) et de la formation continue selon la législation sociale, la réglementation du travail et la politique des ressources humaines de la structure. Il collecte…",
-  "secteur_code": "ADRH"
- },
- "58": {
-  "activites": [
-   "Réaliser un suivi administratif des opérations de gestion des ressources humaines",
-   "Suivre des actions de formation, de mobilité ou de reclassement",
-   "Réaliser des entretiens de recrutement",
-   "Effectuer un suivi administratif des obligations liées aux Instances Représentatives du Personnel (IRP)",
-   "Elaborer les différents projets d’actes administratifs et les contrats de travail"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Aptitudes communicationnelles et gestion des conflits"
-  ],
-  "code": "ADRH 02",
-  "diplome": "BAC +3 en Administration- Ressources humaines (RH) ou domaines connexes",
-  "nom": "Chargé d’opérations administratives et juridiques",
-  "occupation": "Technicien (ne) Supérieur spécialisé en Administration et Ressources humaines",
-  "resume": "Le/la Technicien(ne) supérieur spécialisé en administration ou gestion des ressources humaines réalise également le suivi administratif de la gestion du personnel (contrats, absences, visites médicales, déclarations aux organismes sociaux, ...) et de la formation continue selon la législation sociale, la réglementation du travail et la politique des ressources humaines de la structure. Il…",
   "secteur_code": "ADRH"
  },
  "75": {
