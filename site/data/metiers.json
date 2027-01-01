@@ -1,26 +1,4 @@
 {
- "1": {
-  "activites": [
-   "Identifier les matières/produits (colorant, ingrédients, silice, terre, ...) nécessaires à la préparation (bains de teinture, composition du verre, ...)",
-   "Prélever, peser et doser les matières/produits (ingrédients, colorants, grains, ...) sur les balances, trémies peseuses, ...",
-   "Suivre l'approvisionnement",
-   "Préparer des arômes, épices, essences (alimentaires, ...)",
-   "Préparer des céréales, grains"
-  ],
-  "capacites": [
-   "Appréciation sensorielle",
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible"
-  ],
-  "code": "IAGRO 01",
-  "diplome": "BAC Professionnel ou technologique en industrie alimentaire ou domaine connexe",
-  "nom": "Agent / Agente spécialisé de production/fabrication en industrie alimentaire",
-  "occupation": "Technicien agro-industriel / Agente de fabrication de production alimentaire",
-  "resume": "L’Agent / Agente de fabrication de production alimentaire surveille et régule une machine ou une ligne automatisée de transformation de produits alimentaires selon les règles d'hygiène et de sécurité et les impératifs de production (qualité, coûts, délais, ...), effectue des contrôles de conformité des matières et des produits en cours de production, réalise des opérations manuelles liées au…",
-  "secteur_code": "IAGRO"
- },
  "130": {
   "activites": [
    "Exécuter les commandes",
@@ -43,28 +21,6 @@
   "resume": "Le Technicien(ne) en transport et logistique réalise les mouvements du matériel roulant selon la densité du trafic et des véhicules disponibles. Il exécute le planning d'affectation des conducteurs sur son réseau ou sa zone d'intervention, procède à la réalisation du transport, identifie les anomalies et propose les mesures correctives. Il respecte le réseau ou un équipement d'exploitation et…",
   "secteur_code": "TLGC"
  },
- "158": {
-  "activites": [
-   "Planifier le traitement des commandes",
-   "Contrôler la réception des commandes",
-   "Planifier l'activité du personnel",
-   "Suivre la gestion des zones de stockage",
-   "Contrôler la gestion des stocks"
-  ],
-  "capacites": [
-   "Rigueur et méthode",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management"
-  ],
-  "code": "TLGC 03",
-  "diplome": "BAC +3 en en transport et logistique ou domaines connexes",
-  "nom": "Technicien(ne)/ Technicienne supérieur logistique transport",
-  "occupation": "Technicien(ne)supérieur spécialisé en en transport et logistique",
-  "resume": "Le/la Technicien(ne) supérieur spécialisé en transport et logistique planifie, organise et contrôle tout ou partie des opérations logistiques (réception, stockage, préparation de commandes, approvisionnement, expédition de marchandises, produits, ...) d'un site (plate-forme logistique, unité de production, ...) ou d'un service, selon les impératifs (délais, qualité, coûts, ...), la…",
-  "secteur_code": "TLGC"
- },
  "183": {
   "activites": [
    "Suivre et établir le dimensionnement de l’ouvrage avec des programmes informatiques",
@@ -84,29 +40,6 @@
   "code": "GCTP 03",
   "diplome": "BAC +3 en Génie civil, BTP ou domaines connexes",
   "nom": "Contrôleur de chantier du BTP",
-  "occupation": "Contrôleur principal de chantier du BTP",
-  "resume": "Technicien(ne)supérieur spécialisé en Génie civil, le Contrôleur principal de chantier prépare, planifie et supervise les conducteurs de chantiers dans la réalisation de travaux neufs ou de maintenance dans le domaine du bâtiment, des travaux publics et des infrastructures. Dans ce sens, il lui est attribué de suivre et au besoin d’établir le dimensionnement de l’ouvrage à l’aide de programmes…",
-  "secteur_code": "GCTP"
- },
- "186": {
-  "activites": [
-   "Suivre et établir le dimensionnement de l’ouvrage avec des programmes informatiques",
-   "Conduire la réalisation des études de terrain, des enquêtes techniques et des inspections",
-   "Créer et/ou modifier des gammes de maintenance",
-   "Suivre et établir au besoin les dossiers techniques d’intervention",
-   "Mettre à jour les référentiels techniques et les bases de données informatiques"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Gestion budgétaire"
-  ],
-  "code": "GCTP 03",
-  "diplome": "BAC +3 en Génie civil, BTP ou domaines connexes",
-  "nom": "Conducteur principal de travaux",
   "occupation": "Contrôleur principal de chantier du BTP",
   "resume": "Technicien(ne)supérieur spécialisé en Génie civil, le Contrôleur principal de chantier prépare, planifie et supervise les conducteurs de chantiers dans la réalisation de travaux neufs ou de maintenance dans le domaine du bâtiment, des travaux publics et des infrastructures. Dans ce sens, il lui est attribué de suivre et au besoin d’établir le dimensionnement de l’ouvrage à l’aide de programmes…",
   "secteur_code": "GCTP"
@@ -180,52 +113,6 @@
   "resume": "L’Ingénieur(e) élabore des projets d'ouvrage et de construction et étudie les procédés techniques, les modes constructifs, les coûts. Il réalise l'étude d'exécution des travaux et effectue le suivi technique et économique du chantier et coordonne une équipe multi corps sur un projet. L'activité de cet emploi/métier s'exerce au sein de bureaux d'études, cabinets d'architecture, entreprises du…",
   "secteur_code": "GCTP"
  },
- "220": {
-  "activites": [
-   "Enregistrer des opérations comptables",
-   "Établir des déclarations fiscales et sociales",
-   "Réaliser un suivi de trésorerie",
-   "Établir un état de rapprochement bancaire",
-   "Réaliser des opérations de suivi des paiements"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Gestion budgétaire"
-  ],
-  "code": "C-G 01",
-  "diplome": "BAC pro comptabilité - gestion",
-  "nom": "Comptable général / générale",
-  "occupation": "Comptable",
-  "resume": "Le/la Technicien(ne) en comptabilité-gestion, le/la comptable réalise les opérations de gestion administrative et comptable (enregistrement d'écritures, suivi de trésorerie, facturation, gestion administrative du personnel, frappe de devis, ...) d'une structure selon les règles de comptabilité générale. Il peut réaliser des documents de synthèse comptable, concevoir des outils de suivi de…",
-  "secteur_code": "C-G"
- },
- "249": {
-  "activites": [
-   "Préparer les éléments constitutifs d'un mandatement",
-   "Établir un état de rapprochement bancaire",
-   "Codifier un mandat",
-   "Codifier un titre",
-   "Codifier une facture"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Gestion budgétaire"
-  ],
-  "code": "C-G 03",
-  "diplome": "BAC+3 en comptabilité- gestion",
-  "nom": "Superviseur d’opérations comptables et financières",
-  "occupation": "Technicien(ne) Supérieur spécialisé en comptabilité-gestion",
-  "resume": "Le/la Technicien(ne) supérieur spécialisé en comptabilité et gestion supervise, enregistre au besoin et centralise, les données commerciales, industrielles ou financières d'une structure pour établir des balances de comptes, comptes de résultat, bilans, selon les obligations légales. Il contrôle l'exactitude des écritures comptables et rend compte de la situation économique de la structure. Il…",
-  "secteur_code": "C-G"
- },
  "269": {
   "activites": [
    "Superviser les procédures de gestion financière",
@@ -249,51 +136,6 @@
   "resume": "Dans une entreprise, le rôle du Directeur comptable est extrêmement important puisque c'est lui qui est chargé de la gestion des comptes. Il est le garant de l'exactitude et de la conformité des écritures comptables de la société pour laquelle il travaille. C'est lui qui organise l'ensemble des opérations de comptabilité et qui supervise le travail de l'équipe comptable. Il établit les…",
   "secteur_code": "C-G"
  },
- "272": {
-  "activites": [
-   "Superviser les procédures de gestion financière",
-   "Superviser les procédures de gestion administrative",
-   "Élaborer et présenter un budget prévisionnel",
-   "Effectuer des ajustements budgétaires",
-   "Suivre l'évolution des résultats financiers d'une structure"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Gestion budgétaire"
-  ],
-  "code": "C-G 04",
-  "diplome": "Master pro, diplôme d'école de commerce, Diplôme Supérieur de Comptabilité et de Gestion -DSCG-, ...) en économie, finance, contrôle de gestion, audit",
-  "nom": "Auditeur interne",
-  "occupation": "Gestionnaire -Responsable financier et comptable",
-  "resume": "Dans une entreprise, le rôle du Directeur comptable est extrêmement important puisque c'est lui qui est chargé de la gestion des comptes. Il est le garant de l'exactitude et de la conformité des écritures comptables de la société pour laquelle il travaille. C'est lui qui organise l'ensemble des opérations de comptabilité et qui supervise le travail de l'équipe comptable. Il établit les…",
-  "secteur_code": "C-G"
- },
- "273": {
-  "activites": [
-   "Élaborer les projets de documents de planification et les outils de suivi et d’évaluation de l’organisation jusqu’à leur validation",
-   "Conduire les opérations de suivi et d’évaluation des activités de l’Organisation",
-   "Administrer la base de données de l’organisation conformément aux orientations nationales",
-   "Proposer des méthodes et les outils de traitement de l'information",
-   "Réaliser une veille documentaire (collecte, analyse etc.)"
-  ],
-  "capacites": [
-   "Rigueur",
-   "Sens du travail en équipe Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Aptitudes communicationnelles et gestion des conflits"
-  ],
-  "code": "ESP 01",
-  "diplome": "BAC + 3 en Economie - Statistiques - Planification ou domaines connexes",
-  "nom": "Assistant d’opérations et d’études en Economie - Statistiques - Planification",
-  "occupation": "Technicien(ne) Supérieur spécialisé en Economie-Statistiques - Planification",
-  "resume": "Le/la Technicien(ne) supérieur spécialisé en Economie-Statistiques - Planification conduit le processus d’élaboration des documents de planification et des outils de suivi-évaluation, conduit les opérations de suivi et d’évaluation des activités de l’organisation, réalise l’administration de la base de données. Plus spécifiquement, il fournit des données et éléments de base pour l’analyse…",
-  "secteur_code": "ESP"
- },
  "279": {
   "activites": [
    "Élaborer les documents de planification et les outils de suivi et d’évaluation de l’organisation jusqu’à leur validation",
@@ -316,30 +158,6 @@
   "occupation": "Ingénieur(e) en Economie-Statistiques - Planification",
   "resume": "L’Ingénieur(e) en Economie-Statistiques – Planification supervise l’élaboration des documents de planification et des outils de suivi-évaluation, supervise les opérations de suivi et d’évaluation des activités de l’organisation, supervise l’administration de la base de données, organise et supervise la mise en œuvre du processus d’analyse et de capitalisation des interventions de l’organisation…",
   "secteur_code": "ESP"
- },
- "299": {
-  "activites": [
-   "Concevoir des modèles théoriques (calcul, simulation, modélisation)",
-   "Concevoir des modes opératoires, des procédés de production énergétiques",
-   "Définir les méthodes, les moyens d'études et de conception et leur mise en œuvre",
-   "Superviser la conformité des interventions et du fonctionnement des équipements, matériels et installations (réceptions, tests, essais, réglages, ...)",
-   "Analyser des données de maintenance"
-  ],
-  "capacites": [
-   "Appréciation sensorielle",
-   "Rigueur",
-   "Sens du travail en équipe",
-   "Vigilant / attentif",
-   "Flexible",
-   "Management",
-   "Gestion budgétaire"
-  ],
-  "code": "ENER 4",
-  "diplome": "Ingénieur (BAC +4/5) en génie énergétique ou domaines connexes",
-  "nom": "Directeur / Directrice de bureau d'études en industrie des énergies",
-  "occupation": "Métier Ingénieur(e) en énergies et industries énergétiques",
-  "resume": "L’Ingénieur(e) en énergies et industries énergétiques organise, optimise et supervise des moyens et des procédés de production d’énergies selon des impératifs de sécurité, d’environnement, qualité, coûts, délais, quantité. Il encadre des équipes ou des services et en gérer le budget. Il encadre également d’autres services connexes à la production (maintenance, qualité, ...).",
-  "secteur_code": "ENER"
  },
  "472": {
   "activites": [
@@ -474,31 +292,6 @@
   "occupation": "Community Manager",
   "resume": "Le Community manager est un professionnel qui aura en charge la gestion des communautés en ligne de l’Agence nationale d’Identification des Personnes. Ses principales responsabilités incluent la création et la publication de contenu engageant sur les réseaux sociaux, la gestion de l’e-réputation, l’interaction avec les abonnés, la veille informationnelle et la mesure de la performance des…",
   "secteur_code": "ACOM"
- },
- "542": {
-  "activites": [
-   "Élaborer et de mettre périodiquement à jour, les procédures de passation des marchés conformément aux dispositions en vigueur",
-   "Élaborer annuellement et de mettre à jour le plan de passation des marchés publics",
-   "Organiser les appels à concurrence, le dépouillement et l’analyse des offres",
-   "Élaborer et de faire approuver les contrats de marchés publics avant leur signature",
-   "Notifier les résultats d’évaluation aux soumissionnaires dans le délai"
-  ],
-  "capacites": [
-   "Être de nationalité béninoise",
-   "Avoir une aisance opérationnelle des outils digitaux et bureautiques, notamment la suite MS Office",
-   "Avoir une aisance rédactionnelle et orale en français",
-   "Avoir une bonne connaissance de la déontologie administrative",
-   "Avoir des capacités à prendre des initiatives, à résoudre des problèmes",
-   "Avoir une sensibilité élevée à la gestion axée sur les résultats",
-   "Avoir une grande capacité dans la gestion du temps",
-   "Être immédiatement disponible"
-  ],
-  "code": "ADRH 02",
-  "diplome": "BAC+3 en administration, option gestion des Marchés publics ou équivalent ;",
-  "nom": "Assistant de la Personne Responsable des Marchés Publics (PRMP)",
-  "occupation": "Assistant de la Personne Responsable des Marchés Publics (Ass-PRMP)",
-  "resume": "L’assistant de la Personne Responsable des Marchés Publics (Ass-PRMP) est chargé d’assister la PRMP dans la mise en œuvre de la procédure de passation jusqu’à l’attribution, l’approbation définitive et l’exécution du marché. Il assure le suivi de l’exécution physique et financière des marchés passés sous la responsabilité de la PRMP en collaboration avec la Direction de l’Administration et des…",
-  "secteur_code": "ADRH"
  },
  "75": {
   "activites": [
